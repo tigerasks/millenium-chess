@@ -272,6 +272,10 @@
   height: var(--area-h);
 }
 
+.player--rotated {
+  transform: rotate(180deg);
+}
+
 .player__notice {
   font-size: 13px;
   color: var(--gold);

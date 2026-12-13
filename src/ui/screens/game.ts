@@ -62,6 +62,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   const art = deps.art ?? NO_ART;
   const config = session.config;
   const local = config.mode === 'local';
+  const faceToFace = local && config.local?.orientation === 'face-to-face';
   const passAndPlay = local && config.local?.orientation === 'pass-and-play';
 
   const screen = document.createElement('div');
@@ -73,6 +74,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     w: new PlayerArea('w', SIDE_NAMES.w, art),
     b: new PlayerArea('b', SIDE_NAMES.b, art),
   };
+  if (faceToFace) areas.b.element.classList.add('player--rotated');
 
   const topSlot = document.createElement('div');
   topSlot.className = 'game__slot game__slot--top';
@@ -102,7 +104,8 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   const transient = new Set<DialogHandle>();
 
   /** Where a dialog aimed at `color` appears (FR-27: Black's half, rotated). */
-  function placementFor(_color: Color): { placement: DialogPlacement; rotated: boolean } {
+  function placementFor(color: Color): { placement: DialogPlacement; rotated: boolean } {
+    if (faceToFace && color === 'b') return { placement: 'top', rotated: true };
     return { placement: 'center', rotated: false };
   }
 
@@ -253,6 +256,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
       selected: input.selected,
       targets: input.targets,
       turned: bottomColor === 'b',
+      upsideDownColor: faceToFace ? 'b' : undefined,
     });
   }
 
@@ -332,6 +336,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
       host: screen,
       title: text.headline,
       message: text.reason,
+      mirrored: faceToFace,
       className: 'dialog--game-over',
       actions: endActions(() => {
         gameOverDialog?.close();
