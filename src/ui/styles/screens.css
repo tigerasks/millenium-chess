@@ -268,6 +268,26 @@
   margin-right: 4px;
 }
 
+/* Action bar */
+
+.actions {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: var(--actions-h);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.actions__button {
+  border-color: transparent;
+  background: transparent;
+}
+
+.actions__button[aria-pressed='true'] {
+  color: var(--gold);
+}
+
 /* Home and setup screens */
 
 .screen {
