@@ -1,0 +1,56 @@
+export type Color = 'w' | 'b';
+export type PieceType = 'k' | 'q' | 'r' | 'b' | 'n' | 'p';
+export type PromotionPiece = 'q' | 'r' | 'b' | 'n';
+export type Mode = 'computer' | 'local';
+export type Orientation = 'pass-and-play' | 'face-to-face';
+export type RankId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+export type ColourChoice = 'w' | 'b' | 'random';
+/** Long algebraic move, e.g. "e2e4" or "e7e8q". */
+export type UciMove = string;
+/** Board square, e.g. "e4". */
+export type Square = string;
+
+export interface TimeControl {
+  baseMinutes: number;
+  incrementSeconds: number;
+}
+
+export interface ClockSnapshot {
+  wMs: number;
+  bMs: number;
+}
+
+export type EndReason =
+  | 'checkmate'
+  | 'stalemate'
+  | 'threefold'
+  | 'fifty-move'
+  | 'insufficient'
+  | 'timeout'
+  | 'timeout-vs-insufficient'
+  | 'resignation'
+  | 'agreement';
+
+export type GameResult = '1-0' | '0-1' | '1/2-1/2';
+
+export interface Outcome {
+  result: GameResult;
+  reason: EndReason;
+  winner?: Color;
+}
+
+export interface GameConfig {
+  mode: Mode;
+  timeControl: TimeControl;
+  computer?: { rank: RankId; humanColor: Color; colourChoice: ColourChoice };
+  local?: { orientation: Orientation };
+}
+
+export interface Piece {
+  color: Color;
+  type: PieceType;
+}
+
+export function opposite(color: Color): Color {
+  return color === 'w' ? 'b' : 'w';
+}

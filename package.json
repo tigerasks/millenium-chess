@@ -16,7 +16,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:e2e": "VITE_TEST_HOOKS=1 npm run build && playwright test",
-    "lint": "eslint .",
+    "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json"
   },
