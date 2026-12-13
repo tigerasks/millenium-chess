@@ -32,6 +32,7 @@ function startGame(config: GameConfig): void {
     session: current,
     onRematch: () => startGame(current.config),
     onNewGame: () => startGame(current.config),
+    onHome: () => startGame(current.config),
   });
   current.start();
 }

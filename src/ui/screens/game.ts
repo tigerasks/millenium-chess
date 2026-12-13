@@ -1,15 +1,18 @@
 import type { GameSession, SessionState } from '../../app/session';
 import { capturedPieces, materialLead } from '../../core/material';
 import { SIDE_NAMES } from '../../core/roster';
-import type { Color, Outcome, Square } from '../../core/types';
+import { opposite, type Color, type Outcome, type Square } from '../../core/types';
 import { BoardView } from '../board/board';
 import { BoardInput } from '../board/input';
 import { NO_ART, type ArtSource } from '../board/tokens';
+import { ActionBar } from '../parts/action-bar';
 import {
   showDialog,
+  showMenu,
   showPromotionPicker,
   type DialogAction,
   type DialogHandle,
+  type DialogPlacement,
   type PromotionPicker,
 } from '../parts/dialogs';
 import { MoveList } from '../parts/move-list';
@@ -21,24 +24,52 @@ export interface GameScreenDeps {
   art?: ArtSource;
   onRematch: () => void;
   onNewGame: () => void;
+  onHome: () => void;
 }
 
-/** Mounts the game screen for a started session. Returns an unmount function. */
+function iconButton(id: string, label: string, icon: string, onClick: () => void): HTMLElement {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'btn btn--icon';
+  button.dataset['action'] = id;
+  button.setAttribute('aria-label', label);
+  button.title = label;
+  button.textContent = icon;
+  button.addEventListener('click', onClick);
+  return button;
+}
+
+function textButton(id: string, label: string, onClick: () => void, primary = false): HTMLElement {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = `btn btn--small${primary ? ' btn--primary' : ''}`;
+  button.dataset['action'] = id;
+  button.textContent = label;
+  button.addEventListener('click', onClick);
+  return button;
+}
+
+/** Mounts the game screen for a session. Returns an unmount function. */
 export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   const { session } = deps;
   const art = deps.art ?? NO_ART;
-  const bottomColor: Color = 'w';
-  const topColor: Color = 'b';
+  const config = session.config;
+  const local = config.mode === 'local';
 
   const screen = document.createElement('div');
   screen.className = 'game';
+  screen.dataset['mode'] = config.mode;
+  if (config.local) screen.dataset['orientation'] = config.local.orientation;
 
   const areas: Record<Color, PlayerArea> = {
     w: new PlayerArea('w', SIDE_NAMES.w, art),
     b: new PlayerArea('b', SIDE_NAMES.b, art),
   };
-  areas[topColor].element.classList.add('player--top');
-  areas[bottomColor].element.classList.add('player--bottom');
+
+  const topSlot = document.createElement('div');
+  topSlot.className = 'game__slot game__slot--top';
+  const bottomSlot = document.createElement('div');
+  bottomSlot.className = 'game__slot game__slot--bottom';
 
   const board = new BoardView(art);
   const boardWrap = document.createElement('div');
@@ -46,14 +77,52 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   boardWrap.append(board.element);
 
   const moveList = new MoveList();
+  const actionBar = new ActionBar([
+    { id: 'menu', label: 'Menu', icon: '⋯', onClick: () => openMainMenu() },
+  ]);
 
-  screen.append(areas[topColor].element, boardWrap, areas[bottomColor].element, moveList.element);
+  screen.append(topSlot, boardWrap, bottomSlot, moveList.element, actionBar.element);
   root.replaceChildren(screen);
 
+  const bottomColor: Color = 'w';
   let picker: PromotionPicker | null = null;
   let gameOverDialog: DialogHandle | null = null;
   let banner: HTMLElement | null = null;
   let frame = 0;
+  let extrasKey = '';
+  const transient = new Set<DialogHandle>();
+
+  /** Where a dialog aimed at `color` appears (FR-27: Black's half, rotated). */
+  function placementFor(_color: Color): { placement: DialogPlacement; rotated: boolean } {
+    return { placement: 'center', rotated: false };
+  }
+
+  function track(handle: DialogHandle): DialogHandle {
+    transient.add(handle);
+    const close = handle.close;
+    return {
+      element: handle.element,
+      close: () => {
+        transient.delete(handle);
+        close();
+      },
+    };
+  }
+
+  function closeTransient(): void {
+    for (const handle of transient) handle.close();
+    transient.clear();
+  }
+
+  function placeAreas(): void {
+    const topColor = opposite(bottomColor);
+    topSlot.replaceChildren(areas[topColor].element);
+    bottomSlot.replaceChildren(areas[bottomColor].element);
+    areas[topColor].element.classList.add('player--top');
+    areas[topColor].element.classList.remove('player--bottom');
+    areas[bottomColor].element.classList.add('player--bottom');
+    areas[bottomColor].element.classList.remove('player--top');
+  }
 
   const input = new BoardInput(board, {
     canSelect: (square) => {
@@ -72,13 +141,98 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
       return;
     }
     const color = session.state.turn;
-    const opened = showPromotionPicker({ host: screen, color, art });
+    const opened = showPromotionPicker({ host: screen, color, art, ...placementFor(color) });
     picker = opened;
     void opened.choice.then((piece) => {
       if (picker === opened) picker = null;
       if (piece) session.submitHumanMove(`${from}${to}${piece}`);
       else renderBoard(session.state);
     });
+  }
+
+  function confirmResign(color: Color): void {
+    const handle = track(
+      showDialog({
+        host: screen,
+        title: 'Resign?',
+        message: `${SIDE_NAMES[color]} resigns the game.`,
+        ...placementFor(color),
+        onDismiss: () => {},
+        actions: [
+          {
+            id: 'confirm-resign',
+            label: 'Resign',
+            primary: true,
+            onSelect: () => {
+              handle.close();
+              session.resign(color);
+            },
+          },
+          { id: 'cancel', label: 'Cancel', onSelect: () => handle.close() },
+        ],
+      }),
+    );
+  }
+
+  function openPlayerMenu(color: Color): void {
+    track(
+      showMenu({
+        host: screen,
+        title: SIDE_NAMES[color],
+        ...placementFor(color),
+        items: [
+          {
+            id: 'resign',
+            label: 'Resign',
+            disabled: !session.canResign(color),
+            onSelect: () => confirmResign(color),
+          },
+          {
+            id: 'offer-draw',
+            label: 'Offer draw',
+            disabled: !session.canOfferDraw(color),
+            onSelect: () => session.offerDraw(color),
+          },
+        ],
+      }),
+    );
+  }
+
+  function openMainMenu(): void {
+    track(
+      showMenu({
+        host: screen,
+        title: 'Menu',
+        items: [
+          { id: 'export-pgn', label: 'Export PGN', disabled: true, onSelect: () => {} },
+          { id: 'new-game', label: 'New game', onSelect: () => deps.onNewGame() },
+          { id: 'home', label: 'Home', onSelect: () => deps.onHome() },
+        ],
+      }),
+    );
+  }
+
+  function renderExtras(state: SessionState): void {
+    if (!local) return;
+    const key = `${state.status}|${state.drawOffer ?? ''}`;
+    if (key === extrasKey) return;
+    extrasKey = key;
+    for (const color of ['w', 'b'] as const) {
+      const area = areas[color];
+      const answering = state.status === 'playing' && state.drawOffer === opposite(color);
+      area.setNotice(answering ? 'Draw offered' : null);
+      area.element.classList.toggle('player--answering', answering);
+      if (answering) {
+        area.extra.replaceChildren(
+          textButton('accept-draw', 'Accept', () => session.respondDraw(true), true),
+          textButton('decline-draw', 'Decline', () => session.respondDraw(false)),
+        );
+      } else {
+        area.extra.replaceChildren(
+          iconButton('player-menu', `${SIDE_NAMES[color]} menu`, '⋯', () => openPlayerMenu(color)),
+        );
+      }
+    }
   }
 
   function renderBoard(state: SessionState): void {
@@ -89,7 +243,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
       checkSquare: state.inCheck ? session.position.kingSquare(state.turn) : undefined,
       selected: input.selected,
       targets: input.targets,
-      turned: false,
+      turned: bottomColor === 'b',
     });
   }
 
@@ -115,6 +269,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     }
     renderBoard(state);
     renderPlayers(state);
+    renderExtras(state);
     moveList.update(state.history);
     if (state.runningClock !== null) startClockLoop();
   }
@@ -145,8 +300,9 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   function showGameOver(outcome: Outcome): void {
     picker?.close();
     picker = null;
+    closeTransient();
     input.clear();
-    const text = describeOutcome(outcome, session.config);
+    const text = describeOutcome(outcome, config);
     gameOverDialog = showDialog({
       host: screen,
       title: text.headline,
@@ -168,19 +324,18 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     label.textContent = 'Game over';
     banner.append(label);
     for (const action of endActions()) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'btn';
-      button.textContent = action.label;
-      button.disabled = action.disabled ?? false;
-      if (action.id) button.dataset['action'] = action.id;
-      button.addEventListener('click', action.onSelect);
+      const button = textButton(action.id ?? '', action.label, action.onSelect);
+      (button as HTMLButtonElement).disabled = action.disabled ?? false;
       banner.append(button);
     }
-    moveList.element.after(banner);
+    actionBar.element.replaceWith(banner);
   }
 
-  const unsubscribers = [session.on('change', render), session.on('gameOver', showGameOver)];
+  placeAreas();
+  const unsubscribers = [
+    session.on('change', render),
+    session.on('gameOver', showGameOver),
+  ];
 
   render(session.state);
   const initialOutcome = session.state.outcome;
@@ -190,8 +345,8 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     for (const off of unsubscribers) off();
     if (frame !== 0) cancelAnimationFrame(frame);
     picker?.close();
+    closeTransient();
     gameOverDialog?.close();
-    banner?.remove();
     input.dispose();
     screen.remove();
   };
