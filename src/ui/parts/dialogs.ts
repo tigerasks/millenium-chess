@@ -106,6 +106,35 @@ export function showDialog(options: DialogOptions): DialogHandle {
   return { element: overlay, close };
 }
 
+/** A dismissable list of actions; choosing one closes the menu first. */
+export function showMenu(options: {
+  host: HTMLElement;
+  title: string;
+  items: DialogAction[];
+  placement?: DialogPlacement;
+  rotated?: boolean;
+}): DialogHandle {
+  let handle: DialogHandle | null = null;
+  const items = options.items.map((item) => ({
+    ...item,
+    onSelect: () => {
+      handle?.close();
+      item.onSelect();
+    },
+  }));
+  const dialogOptions: DialogOptions = {
+    host: options.host,
+    title: options.title,
+    actions: items,
+    placement: options.placement ?? 'center',
+    className: 'dialog--menu',
+    onDismiss: () => {},
+  };
+  if (options.rotated) dialogOptions.rotated = true;
+  handle = showDialog(dialogOptions);
+  return handle;
+}
+
 export interface PromotionPicker {
   /** Resolves with the chosen piece, or null when dismissed or closed. */
   readonly choice: Promise<PromotionPiece | null>;

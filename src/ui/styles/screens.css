@@ -288,6 +288,11 @@
   color: var(--gold);
 }
 
+.dialog--menu .dialog__actions {
+  flex-direction: column;
+  align-items: stretch;
+}
+
 /* Home and setup screens */
 
 .screen {
