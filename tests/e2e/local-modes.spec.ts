@@ -160,7 +160,7 @@ test.describe('face-to-face', () => {
     const over = page.locator('.dialog--game-over');
     await expect(over.locator('[data-action="rematch"]')).toBeEnabled();
     await expect(over.locator('[data-action="new-game"]')).toBeEnabled();
-    await expect(over.locator('[data-action="export-pgn"]')).toBeDisabled();
+    await expect(over.locator('[data-action="export-pgn"]')).toBeEnabled();
     await expect(over.locator('[data-action="view-board"]')).toBeEnabled();
     // Shared overlays show their text both ways up in face-to-face mode.
     await expect(over.locator('.dialog__title')).toHaveCount(2);

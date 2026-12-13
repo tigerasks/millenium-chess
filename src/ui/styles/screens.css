@@ -520,3 +520,8 @@
   border-radius: 4px;
   background: var(--panel);
 }
+
+[data-action='sound'][aria-pressed='false'] {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}

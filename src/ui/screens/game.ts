@@ -1,4 +1,5 @@
 import type { GameSession, SessionState } from '../../app/session';
+import { soundForMove, type SoundEvent } from '../../audio/sounds';
 import { capturedPieces, materialLead } from '../../core/material';
 import { getRank } from '../../core/ranks';
 import { ROSTER, SIDE_NAMES } from '../../core/roster';
@@ -18,11 +19,20 @@ import {
 } from '../parts/dialogs';
 import { MoveList } from '../parts/move-list';
 import { describeOutcome } from '../parts/outcome-text';
+import { showExportDialog } from '../parts/pgn-export';
 import { PlayerArea } from '../parts/player-area';
+
+/** Sound playback plus the remembered mute choice (FR-30). */
+export interface SoundControl {
+  readonly muted: boolean;
+  setMuted(muted: boolean): void;
+  play(event: SoundEvent): void;
+}
 
 export interface GameScreenDeps {
   session: GameSession;
   art?: ArtSource;
+  sound?: SoundControl;
   onRematch: () => void;
   onNewGame: () => void;
   onHome: () => void;
@@ -103,6 +113,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
       ? [{ id: 'flip', label: 'Flip board', icon: '\u21C5', onClick: () => session.flip() }]
       : []),
     { id: 'pause', label: 'Pause', icon: '\u275A\u275A', onClick: () => session.pause() },
+    { id: 'sound', label: 'Sound', icon: '\u266A', onClick: () => toggleMute() },
     { id: 'menu', label: 'Menu', icon: '\u22EF', onClick: () => openMainMenu() },
   ]);
 
@@ -233,6 +244,20 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     );
   }
 
+  function isMuted(): boolean {
+    return deps.sound?.muted ?? true;
+  }
+
+  function toggleMute(): void {
+    deps.sound?.setMuted(!isMuted());
+    extrasKey = '';
+    render(session.state);
+  }
+
+  function openExport(): void {
+    track(showExportDialog({ host: screen, getPgn: () => session.exportPgn(new Date()) }));
+  }
+
   function openMainMenu(): void {
     track(
       showMenu({
@@ -249,7 +274,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
                 },
               ]
             : []),
-          { id: 'export-pgn', label: 'Export PGN', disabled: true, onSelect: () => {} },
+          { id: 'export-pgn', label: 'Export PGN', onSelect: () => openExport() },
           { id: 'new-game', label: 'New game', onSelect: () => deps.onNewGame() },
           { id: 'home', label: 'Home', onSelect: () => deps.onHome() },
         ],
@@ -259,7 +284,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
 
   function renderExtras(state: SessionState): void {
     if (!local) return;
-    const key = `${state.status}|${state.drawOffer ?? ''}|${session.canUndo()}|${session.canPause()}`;
+    const key = `${state.status}|${state.drawOffer ?? ''}|${session.canUndo()}|${session.canPause()}|${isMuted()}`;
     if (key === extrasKey) return;
     extrasKey = key;
     for (const color of ['w', 'b'] as const) {
@@ -280,7 +305,9 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
           (undo as HTMLButtonElement).disabled = !session.canUndo();
           const pause = iconButton('pause', 'Pause', '\u275A\u275A', () => session.pause());
           (pause as HTMLButtonElement).disabled = !session.canPause();
-          controls.push(undo, pause);
+          const sound = iconButton('sound', 'Sound', '\u266A', () => toggleMute());
+          sound.setAttribute('aria-pressed', String(!isMuted()));
+          controls.push(undo, pause, sound);
         }
         controls.push(
           iconButton('player-menu', `${SIDE_NAMES[color]} menu`, '\u22EF', () =>
@@ -335,6 +362,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     renderExtras(state);
     actionBar.setDisabled('undo', !session.canUndo());
     actionBar.setDisabled('pause', !session.canPause());
+    actionBar.setPressed('sound', !isMuted(), isMuted() ? 'Sound off' : 'Sound on');
     renderPause(state);
     moveList.update(state.history);
     if (state.runningClock !== null) startClockLoop();
@@ -398,7 +426,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     const actions: DialogAction[] = [
       { id: 'rematch', label: 'Rematch', primary: true, onSelect: () => deps.onRematch() },
       { id: 'new-game', label: 'New game', onSelect: () => deps.onNewGame() },
-      { id: 'export-pgn', label: 'Export PGN', disabled: true, onSelect: () => {} },
+      { id: 'export-pgn', label: 'Export PGN', onSelect: () => openExport() },
     ];
     if (onViewBoard) actions.push({ id: 'view-board', label: 'View board', onSelect: onViewBoard });
     return actions;
@@ -440,7 +468,16 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   }
 
   placeAreas();
-  const unsubscribers = [session.on('change', render), session.on('gameOver', showGameOver)];
+  const unsubscribers = [
+    session.on('change', render),
+    session.on('gameOver', showGameOver),
+    session.on('move', (move) => {
+      const event = soundForMove(move);
+      if (event) deps.sound?.play(event);
+    }),
+    session.on('gameOver', () => deps.sound?.play('gameEnd')),
+    session.on('lowTime', () => deps.sound?.play('lowTime')),
+  ];
 
   // FR-24: pause when the page is hidden (screen locked, tab switched, app backgrounded).
   const pauseIfHidden = (): void => {

@@ -290,4 +290,18 @@ describe('GameSession (local)', () => {
       expect(session.state.runningClock).toBe('b');
     });
   });
+
+  it('exports the game as PGN', () => {
+    const session = new GameSession(LOCAL_10_0, {
+      now: () => Date.now(),
+      random: seededRandom(1),
+      site: 'https://example.test/',
+    });
+    session.start();
+    for (const move of ['f2f3', 'e7e5', 'g2g4', 'd8h4']) session.submitHumanMove(move);
+    const pgn = session.exportPgn(new Date(2026, 0, 2));
+    expect(pgn).toContain('[Site "https://example.test/"]');
+    expect(pgn).toContain('[Date "2026.01.02"]');
+    expect(pgn).toContain('1. f3 e5 2. g4 Qh4# 0-1');
+  });
 });
