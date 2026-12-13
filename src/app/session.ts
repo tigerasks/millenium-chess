@@ -1,0 +1,269 @@
+import { Clock, baseTimeMs, incrementMs } from '../core/clock';
+import { Game, START_FEN, type MoveRecord } from '../core/game';
+import { detectBoardOutcome, timeoutOutcome } from '../core/outcome';
+import type { RandomSource } from '../core/random';
+import type { ClockSnapshot, Color, GameConfig, Outcome, UciMove } from '../core/types';
+import { isAbortError, type PlayerController } from '../players/controller';
+import { HumanController } from '../players/human';
+
+export const LOW_TIME_MS = 10_000;
+
+export type SessionStatus = 'playing' | 'over';
+
+export interface SessionState {
+  fen: string;
+  turn: Color;
+  history: readonly MoveRecord[];
+  lastMove?: MoveRecord;
+  clock: ClockSnapshot;
+  runningClock: Color | null;
+  clockStarted: boolean;
+  status: SessionStatus;
+  outcome?: Outcome;
+  inCheck: boolean;
+}
+
+export interface SessionEvents {
+  change: SessionState;
+  move: MoveRecord;
+  gameOver: Outcome;
+  lowTime: Color;
+}
+
+export interface SessionDeps {
+  now: () => number;
+  random: RandomSource;
+}
+
+type Listener<K extends keyof SessionEvents> = (event: SessionEvents[K]) => void;
+type ListenerMap = { [K in keyof SessionEvents]: Set<Listener<K>> };
+
+function createControllers(): Record<Color, PlayerController> {
+  return { w: new HumanController(), b: new HumanController() };
+}
+
+/** Owns one game. The only thing that changes game state; the UI calls it and listens. */
+export class GameSession {
+  readonly config: GameConfig;
+  private readonly deps: SessionDeps;
+  private game: Game;
+  private readonly clock: Clock;
+  private readonly controllers: Record<Color, PlayerController>;
+  private status: SessionStatus = 'playing';
+  private outcome: Outcome | undefined;
+  private clockStarted = false;
+  private lowTimeWarned: Record<Color, boolean> = { w: false, b: false };
+  private request: AbortController | null = null;
+  private flagTimer: ReturnType<typeof setTimeout> | null = null;
+  private lowTimeTimer: ReturnType<typeof setTimeout> | null = null;
+  private started = false;
+  private disposed = false;
+  private readonly listeners: ListenerMap = {
+    change: new Set(),
+    move: new Set(),
+    gameOver: new Set(),
+    lowTime: new Set(),
+  };
+
+  constructor(config: GameConfig, deps: SessionDeps) {
+    this.config = config;
+    this.deps = deps;
+    this.game = new Game();
+    this.clock = Clock.fromTimeControl(config.timeControl);
+    this.controllers = createControllers();
+  }
+
+  get state(): SessionState {
+    const now = this.deps.now();
+    const state: SessionState = {
+      fen: this.game.fen,
+      turn: this.game.turn,
+      history: this.game.history,
+      clock: this.clock.snapshot(now),
+      runningClock: this.clock.running,
+      clockStarted: this.clockStarted,
+      status: this.status,
+      inCheck: this.game.inCheck(),
+    };
+    const lastMove = this.game.lastMove;
+    if (lastMove) state.lastMove = lastMove;
+    if (this.outcome) state.outcome = this.outcome;
+    return state;
+  }
+
+  /** The underlying game, for read-only queries such as legal targets. */
+  get position(): Game {
+    return this.game;
+  }
+
+  controllerKind(color: Color): PlayerController['kind'] {
+    return this.controllers[color].kind;
+  }
+
+  on<K extends keyof SessionEvents>(event: K, fn: Listener<K>): () => void {
+    this.listeners[event].add(fn);
+    return () => this.listeners[event].delete(fn);
+  }
+
+  start(): void {
+    if (this.started || this.disposed) return;
+    this.started = true;
+    this.requestNextMove();
+    this.emitChange();
+  }
+
+  /** True when a human may move the side to move right now (FR-8). */
+  canHumanMove(): boolean {
+    return (
+      this.started && this.status === 'playing' && this.controllers[this.game.turn].kind === 'human'
+    );
+  }
+
+  /** Applies a human move. Returns false if it is illegal or not allowed now. */
+  submitHumanMove(move: UciMove): boolean {
+    if (!this.canHumanMove() || !this.game.isLegal(move)) return false;
+    return this.applyMove(move);
+  }
+
+  /** Re-checks the running clock; the UI calls this every frame as a guard. */
+  checkTime(): void {
+    if (this.status !== 'playing') return;
+    const running = this.clock.running;
+    if (running === null) return;
+    const remaining = this.clock.remaining(running, this.deps.now());
+    if (remaining <= 0) {
+      this.endGame(timeoutOutcome(running, this.game));
+    } else if (remaining < LOW_TIME_MS && !this.lowTimeWarned[running]) {
+      this.lowTimeWarned[running] = true;
+      this.emit('lowTime', running);
+    }
+  }
+
+  /** Test hook: sets both clocks; the running side keeps running from now. */
+  setClock(snapshot: ClockSnapshot): void {
+    const running = this.clock.running;
+    this.clock.restore(snapshot);
+    if (running !== null) this.clock.start(running, this.deps.now());
+    this.scheduleTimers();
+    this.emitChange();
+  }
+
+  /** Test hook: restarts the current game from a FEN with fresh clocks. */
+  loadPosition(fen: string = START_FEN): void {
+    this.cancelRequest();
+    this.clearTimers();
+    this.game = new Game(fen);
+    const base = baseTimeMs(this.config.timeControl);
+    this.clock.restore({ wMs: base, bMs: base });
+    this.status = 'playing';
+    this.outcome = undefined;
+    this.clockStarted = false;
+    this.lowTimeWarned = { w: false, b: false };
+    this.requestNextMove();
+    this.emitChange();
+  }
+
+  dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.cancelRequest();
+    this.clearTimers();
+    this.controllers.w.dispose();
+    this.controllers.b.dispose();
+    for (const set of Object.values(this.listeners)) set.clear();
+  }
+
+  private applyMove(move: UciMove): boolean {
+    const record = this.game.apply(move);
+    if (!record) return false;
+    this.cancelRequest();
+    this.clock.switchAfterMove(record.color, incrementMs(this.config.timeControl), this.deps.now());
+    this.clockStarted = true;
+    this.emit('move', record);
+    const outcome = detectBoardOutcome(this.game);
+    if (outcome) {
+      this.endGame(outcome);
+      return true;
+    }
+    this.scheduleTimers();
+    this.requestNextMove();
+    this.emitChange();
+    return true;
+  }
+
+  private endGame(outcome: Outcome): void {
+    if (this.status === 'over') return;
+    this.status = 'over';
+    this.outcome = outcome;
+    this.clock.stop(this.deps.now());
+    this.cancelRequest();
+    this.clearTimers();
+    this.emit('gameOver', outcome);
+    this.emitChange();
+  }
+
+  private requestNextMove(): void {
+    if (this.status !== 'playing' || this.disposed) return;
+    this.cancelRequest();
+    const color = this.game.turn;
+    const request = new AbortController();
+    this.request = request;
+    const ctx = {
+      fen: this.game.fen,
+      movesUci: this.game.movesUci,
+      myClockMs: this.clock.remaining(color, this.deps.now()),
+      incrementMs: incrementMs(this.config.timeControl),
+    };
+    this.controllers[color].requestMove(ctx, request.signal).then(
+      (move) => {
+        if (request.signal.aborted || this.request !== request) return;
+        if (!this.applyMove(move)) {
+          console.warn(`Controller for ${color} returned an illegal move: ${move}`);
+        }
+      },
+      (error: unknown) => {
+        if (!isAbortError(error)) console.error(error);
+      },
+    );
+  }
+
+  private cancelRequest(): void {
+    const request = this.request;
+    this.request = null;
+    request?.abort();
+  }
+
+  private scheduleTimers(): void {
+    this.clearTimers();
+    const running = this.clock.running;
+    if (running === null || this.status !== 'playing') return;
+    const remaining = this.clock.remaining(running, this.deps.now());
+    this.flagTimer = setTimeout(() => this.onTimer(), remaining);
+    if (!this.lowTimeWarned[running]) {
+      this.lowTimeTimer = setTimeout(
+        () => this.onTimer(),
+        Math.max(0, remaining - LOW_TIME_MS + 1),
+      );
+    }
+  }
+
+  private onTimer(): void {
+    this.checkTime();
+    this.scheduleTimers();
+  }
+
+  private clearTimers(): void {
+    if (this.flagTimer !== null) clearTimeout(this.flagTimer);
+    if (this.lowTimeTimer !== null) clearTimeout(this.lowTimeTimer);
+    this.flagTimer = null;
+    this.lowTimeTimer = null;
+  }
+
+  private emitChange(): void {
+    this.emit('change', this.state);
+  }
+
+  private emit<K extends keyof SessionEvents>(event: K, payload: SessionEvents[K]): void {
+    for (const fn of this.listeners[event]) fn(payload);
+  }
+}
