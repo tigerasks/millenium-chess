@@ -102,6 +102,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     ...(computer
       ? [{ id: 'flip', label: 'Flip board', icon: '\u21C5', onClick: () => session.flip() }]
       : []),
+    { id: 'pause', label: 'Pause', icon: '\u275A\u275A', onClick: () => session.pause() },
     { id: 'menu', label: 'Menu', icon: '\u22EF', onClick: () => openMainMenu() },
   ]);
 
@@ -118,6 +119,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   let bottomColor: Color = baseBottomColor();
   let picker: PromotionPicker | null = null;
   let gameOverDialog: DialogHandle | null = null;
+  let pauseDialog: DialogHandle | null = null;
   let banner: HTMLElement | null = null;
   let frame = 0;
   let turnTimer: ReturnType<typeof setTimeout> | null = null;
@@ -257,7 +259,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
 
   function renderExtras(state: SessionState): void {
     if (!local) return;
-    const key = `${state.status}|${state.drawOffer ?? ''}|${session.canUndo()}`;
+    const key = `${state.status}|${state.drawOffer ?? ''}|${session.canUndo()}|${session.canPause()}`;
     if (key === extrasKey) return;
     extrasKey = key;
     for (const color of ['w', 'b'] as const) {
@@ -276,7 +278,9 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
         if (faceToFace && color === 'b') {
           const undo = iconButton('undo', 'Undo', '\u21B6', () => session.undo());
           (undo as HTMLButtonElement).disabled = !session.canUndo();
-          controls.push(undo);
+          const pause = iconButton('pause', 'Pause', '\u275A\u275A', () => session.pause());
+          (pause as HTMLButtonElement).disabled = !session.canPause();
+          controls.push(undo, pause);
         }
         controls.push(
           iconButton('player-menu', `${SIDE_NAMES[color]} menu`, '\u22EF', () =>
@@ -329,8 +333,35 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     renderPlayers(state);
     renderExtras(state);
     actionBar.setDisabled('undo', !session.canUndo());
+    actionBar.setDisabled('pause', !session.canPause());
+    renderPause(state);
     moveList.update(state.history);
     if (state.runningClock !== null) startClockLoop();
+  }
+
+  /** FR-24: while paused, an overlay hides the board so it can't be studied for free. */
+  function renderPause(state: SessionState): void {
+    const paused = state.paused && state.status === 'playing';
+    screen.classList.toggle('game--paused', paused);
+    if (paused && !pauseDialog) {
+      picker?.close();
+      picker = null;
+      closeTransient();
+      input.clear();
+      pauseDialog = showDialog({
+        host: screen,
+        title: 'Paused',
+        message: 'The clocks are stopped.',
+        mirrored: faceToFace,
+        className: 'dialog--pause',
+        actions: [
+          { id: 'resume', label: 'Resume', primary: true, onSelect: () => session.resume() },
+        ],
+      });
+    } else if (!paused && pauseDialog) {
+      pauseDialog.close();
+      pauseDialog = null;
+    }
   }
 
   function scheduleTurn(): void {
@@ -425,6 +456,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     picker?.close();
     closeTransient();
     gameOverDialog?.close();
+    pauseDialog?.close();
     input.dispose();
     screen.remove();
   };
