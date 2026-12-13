@@ -112,12 +112,25 @@ export class GameSession {
     lowTime: new Set(),
   };
 
-  constructor(config: GameConfig, deps: SessionDeps) {
+  /** Starts a new game, or resumes `restore` in the paused state (FR-25). */
+  constructor(config: GameConfig, deps: SessionDeps, restore?: SavedGame) {
     this.config = config;
     this.deps = deps;
     this.game = new Game();
     this.clock = Clock.fromTimeControl(config.timeControl);
     this.clockSnapshots = [this.clock.snapshot(deps.now())];
+    if (restore) {
+      const game = Game.fromMoves(restore.movesUci);
+      if (!game) throw new Error('Saved game contains an illegal move');
+      this.game = game;
+      this.clockSnapshots = restore.clockSnapshots.map((s) => ({ ...s }));
+      this.clock.restore(restore.currentClock);
+      this.clockStarted = restore.clockStarted;
+      this.lowTimeWarned = { ...restore.lowTimeWarned };
+      this.flipped = restore.flipped;
+      this.drawOfferBlocked = { ...restore.drawOfferBlocked };
+      this.paused = true;
+    }
     this.controllers = createControllers(config, deps);
   }
 
