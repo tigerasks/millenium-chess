@@ -32,6 +32,7 @@ const app = new App({
   random: () => random(),
   art: NO_ART,
   engineHost,
+  site: `${window.location.origin}${window.location.pathname}`,
 });
 app.showHome();
 

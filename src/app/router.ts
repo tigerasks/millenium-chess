@@ -29,6 +29,8 @@ export interface AppDeps {
   random: RandomSource;
   art: ArtSource;
   engineHost: EngineHost;
+  /** Page URL without query string (PGN Site tag). */
+  site: string;
 }
 
 export const ENGINE_FAILED_MESSAGE = "The computer opponent couldn't load on this device.";
@@ -206,6 +208,7 @@ export class App {
         random: this.deps.random,
         engine: config.mode === 'computer' ? this.engine : null,
         persist: this.persistence,
+        site: this.deps.site,
       },
       restore,
     );
