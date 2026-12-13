@@ -12,6 +12,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--gap);
+  justify-content: center;
   min-height: 100dvh;
   padding: 8px 0;
   overflow: hidden;
