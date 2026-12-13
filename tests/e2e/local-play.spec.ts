@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { clock, dialog, drag, pieceOn, square, startLocalGame, tap, tapMoves } from './helpers';
 
 test.beforeEach(async ({ page }) => {

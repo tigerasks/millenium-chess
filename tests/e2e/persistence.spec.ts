@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { area, startComputerGame, startLocalGame, tapMoves, waitForSession } from './helpers';
 
 const GAME_KEY = 'millennium-chess/v1/game';
