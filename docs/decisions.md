@@ -1,0 +1,41 @@
+# Decisions log
+
+This is the source of truth for what's settled and why. The details live in the spec documents; each entry points to them rather than repeating them.
+
+## Resolved
+
+| ID | Decision | Rationale | Details in |
+|---|---|---|---|
+| D-1 | Standard FIDE chess; pieces are themed visuals with no special abilities | Keeps scope small; the engine works unchanged | 01 §2–3 |
+| D-2 | Piece roster: Yugi's side vs Marik's side (Battle City). Black uses Dark Marik's manga cards (Viser Des, Helpoemer, Lava Golem) | Most iconic manga picks; master/apprentice pairing on White (Dark Magician rook > Dark Magician Girl bishop) | 01 §5.1 |
+| D-3 | Pieces that come in pairs or eights are monsters or faceless groups, never named people | Avoids two copies of one character on the board | 01 §5.1 |
+| D-4 | Static site on GitHub Pages; fully client-side | Free and simple to share. No custom headers, so single-threaded engine only | 02 §1, §12 |
+| D-5 | Mobile-first; also works on desktop | Owner's main device is a phone | FR-31 |
+| D-6 | Clock for both sides, including the computer. Default 10+0, configurable, optional increment | Owner's request | FR-4, FR-15–18 |
+| D-7 | 10 strength levels modelled on chess.com's "Play Coach" ladder (100 → 3200; owner's screenshots, Dec 2026) | Named levels are easier to choose than a raw rating | 01 §5.2, 02 §7 |
+| D-8 | Official card art, supplied by the owner as files. The agent never downloads art. Placeholders as fallback | Owner's choice. Known risk: a takedown notice; keeping the art swappable limits the damage | FR-11, 02 §9 |
+| D-9 | Modes: vs Computer, and Local two-player (Face-to-face or Pass-and-play) | Owner's request | FR-3, FR-27, FR-28 |
+| D-10 | Colour vs Computer: White / Black / Random | Owner's request | FR-2 |
+| D-11 | In scope: undo, move list, PGN export, sounds, board flip, resume. Hints out of scope | Owner's choice | 01 §3, §6 |
+| D-12 | Undo takes back to the human's turn vs Computer, one move in local games; clocks restored | Simple and fair; can't be used to gain time | FR-23 |
+| D-13 | Pause button, plus automatic pause when the page is hidden; resumed games start paused | Locking a phone shouldn't lose a game on time | FR-24, FR-25 |
+| D-14 | Sounds are synthesised in code; no audio files | No assets to source and no further IP questions | FR-30, 02 §10 |
+| D-15 | Manual flip only vs Computer | Local orientation is set by the mode | FR-26 |
+| D-16 | PGN export: standard tags, share sheet → download fallback, plus copy | Works on phones and desktop | FR-29 |
+| D-17 | Face-to-face: the far player's clock, buttons and dialogs are rotated too | Like a physical clock between two players | FR-27 |
+| D-18 | Resign in all modes; draw offers only in local games; automatic draws always apply | The computer can't negotiate | FR-19, FR-21, FR-22 |
+| D-19 | Egyptian / Millennium visual theme | Fits the Battle City / Egyptian Gods setting | FR-32 |
+| D-20 | Theme details: sandstone/lapis board, gold highlights, Eye of Wdjat icon; no Yu-Gi-Oh! logo or font | Owner approved the proposal | 02 §8.4 |
+| D-21 | Themed rank names: Hobbyist, Ghoul, Rare Hunter, **Duelist (default)**, Finalist, Tomb Keeper, Millennium Bearer, High Priest, King of Games, Pharaoh | Owner wanted "Duelist" as the default and "Hobbyist" at the bottom | 01 §5.2 |
+| D-22 | Working title "Millennium Chess" (used in the title, PGN Event tag and filenames) | Placeholder; can be changed with a find-and-replace before handoff | 01, 02 |
+| D-23 | Stack: Vite + TypeScript, chess.js, Stockfish lite single-threaded WASM, no UI framework. Online play out of v1, with a PlayerController seam for it | Light, static-host friendly; online play can be added later without a rewrite | 02 §1, §4 |
+| D-24 | Repository licensed GPL-3.0 | Required because the app ships Stockfish (GPL-3.0) | 02 §2 |
+| D-25 | Pieces are medallion tokens with a small chess-glyph badge | Card art alone doesn't show piece type; the badge keeps the game playable | FR-11, 02 §8.5 |
+| D-26 | No clock runs before White's first move | Lets players set the phone down and get ready | FR-15 |
+| D-27 | Pausing hides the board | Stops pause being used as free thinking time | FR-24 |
+| D-28 | Captured pieces and material lead shown next to each clock | Standard in chess apps; cheap to build | FR-13 |
+| D-29 | Weakened ranks (1–5) use depth limits plus random choice among top engine lines, with a human-feel delay; ranks 6–9 use UCI_Elo; Pharaoh plays at full strength | Stockfish can't limit itself below ≈1320 | 02 §7 |
+
+## Open questions
+
+None.
