@@ -27,6 +27,13 @@ export interface GameScreenDeps {
   onHome: () => void;
 }
 
+/** Duration of a piece move animation; the pass-and-play turn waits for it (FR-28). */
+const MOVE_ANIMATION_MS = 150;
+
+function prefersReducedMotion(): boolean {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 function iconButton(id: string, label: string, icon: string, onClick: () => void): HTMLElement {
   const button = document.createElement('button');
   button.type = 'button';
@@ -55,6 +62,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   const art = deps.art ?? NO_ART;
   const config = session.config;
   const local = config.mode === 'local';
+  const passAndPlay = local && config.local?.orientation === 'pass-and-play';
 
   const screen = document.createElement('div');
   screen.className = 'game';
@@ -84,11 +92,12 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   screen.append(topSlot, boardWrap, bottomSlot, moveList.element, actionBar.element);
   root.replaceChildren(screen);
 
-  const bottomColor: Color = 'w';
+  let bottomColor: Color = passAndPlay ? session.state.turn : 'w';
   let picker: PromotionPicker | null = null;
   let gameOverDialog: DialogHandle | null = null;
   let banner: HTMLElement | null = null;
   let frame = 0;
+  let turnTimer: ReturnType<typeof setTimeout> | null = null;
   let extrasKey = '';
   const transient = new Set<DialogHandle>();
 
@@ -274,6 +283,22 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     if (state.runningClock !== null) startClockLoop();
   }
 
+  function scheduleTurn(): void {
+    if (!passAndPlay) return;
+    if (turnTimer !== null) clearTimeout(turnTimer);
+    turnTimer = setTimeout(
+      () => {
+        turnTimer = null;
+        const next = session.state.turn;
+        if (next === bottomColor) return;
+        bottomColor = next;
+        placeAreas();
+        renderBoard(session.state);
+      },
+      prefersReducedMotion() ? 0 : MOVE_ANIMATION_MS,
+    );
+  }
+
   function startClockLoop(): void {
     if (frame !== 0) return;
     const tick = (): void => {
@@ -334,6 +359,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   placeAreas();
   const unsubscribers = [
     session.on('change', render),
+    session.on('move', scheduleTurn),
     session.on('gameOver', showGameOver),
   ];
 
@@ -344,6 +370,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   return () => {
     for (const off of unsubscribers) off();
     if (frame !== 0) cancelAnimationFrame(frame);
+    if (turnTimer !== null) clearTimeout(turnTimer);
     picker?.close();
     closeTransient();
     gameOverDialog?.close();
