@@ -251,4 +251,43 @@ describe('GameSession (local)', () => {
       expect(session.canUndo()).toBe(false);
     });
   });
+
+  describe('pause', () => {
+    it('freezes both clocks and blocks input until resumed', () => {
+      const session = createSession();
+      session.submitHumanMove('e2e4');
+      vi.advanceTimersByTime(1000);
+      session.pause();
+      const frozen = session.state.clock;
+      vi.advanceTimersByTime(2000);
+      expect(session.state.clock).toEqual(frozen);
+      expect(session.state.paused).toBe(true);
+      expect(session.canHumanMove()).toBe(false);
+      expect(session.submitHumanMove('e7e5')).toBe(false);
+      session.resume();
+      vi.advanceTimersByTime(500);
+      expect(session.state.clock.bMs).toBe(frozen.bMs - 500);
+      expect(session.submitHumanMove('e7e5')).toBe(true);
+    });
+
+    it('does not flag while paused', () => {
+      const session = createSession();
+      session.submitHumanMove('e2e4');
+      session.setClock({ wMs: 600_000, bMs: 1000 });
+      session.pause();
+      vi.advanceTimersByTime(5000);
+      expect(session.state.status).toBe('playing');
+    });
+
+    it('keeps clocks stopped when undoing while paused', () => {
+      const session = createSession();
+      session.submitHumanMove('e2e4');
+      session.submitHumanMove('e7e5');
+      session.pause();
+      session.undo();
+      expect(session.state.runningClock).toBeNull();
+      session.resume();
+      expect(session.state.runningClock).toBe('b');
+    });
+  });
 });

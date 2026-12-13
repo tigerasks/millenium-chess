@@ -184,4 +184,23 @@ describe('GameSession (computer)', () => {
       expect(session.state.turn).toBe('b');
     });
   });
+
+  it('cancels the search on pause and searches afresh on resume', async () => {
+    const engine = scriptedEngine(['e7e5', 'c7c5'], 1000);
+    const session = new GameSession(computerConfig('w'), {
+      now: () => Date.now(),
+      random: seededRandom(1),
+      engine,
+    });
+    session.start();
+    session.submitHumanMove('e2e4');
+    await vi.advanceTimersByTimeAsync(400);
+    session.pause();
+    expect(engine.sent.at(-1)).toBe('stop');
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(session.state.history).toHaveLength(1);
+    session.resume();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(session.state.history.map((m) => m.san)).toEqual(['e4', 'c5']);
+  });
 });
