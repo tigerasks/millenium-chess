@@ -1,6 +1,8 @@
 import type { UciMove } from '../core/types';
 
 export interface MoveRequest {
+  /** Position the game started from (the standard start unless loaded from a FEN). */
+  startFen: string;
   fen: string;
   movesUci: UciMove[];
   myClockMs: number;

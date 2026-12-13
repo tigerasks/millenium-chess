@@ -7,6 +7,7 @@ import {
   timeoutOutcome,
 } from '../core/outcome';
 import type { RandomSource } from '../core/random';
+import { getRank } from '../core/ranks';
 import {
   opposite,
   type ClockSnapshot,
@@ -15,7 +16,9 @@ import {
   type Outcome,
   type UciMove,
 } from '../core/types';
+import type { EngineClient } from '../engine/worker-client';
 import { isAbortError, type PlayerController } from '../players/controller';
+import { EngineController } from '../players/engine';
 import { HumanController } from '../players/human';
 
 export const LOW_TIME_MS = 10_000;
@@ -36,6 +39,8 @@ export interface SessionState {
   /** The side with a pending draw offer (FR-22). */
   drawOffer?: Color;
   drawOfferBlocked: Record<Color, boolean>;
+  /** Board turned by the Flip button (FR-26, computer games only). */
+  flipped: boolean;
 }
 
 export interface SessionEvents {
@@ -48,13 +53,25 @@ export interface SessionEvents {
 export interface SessionDeps {
   now: () => number;
   random: RandomSource;
+  /** Required for games against the computer. */
+  engine?: EngineClient | null;
 }
 
 type Listener<K extends keyof SessionEvents> = (event: SessionEvents[K]) => void;
 type ListenerMap = { [K in keyof SessionEvents]: Set<Listener<K>> };
 
-function createControllers(): Record<Color, PlayerController> {
-  return { w: new HumanController(), b: new HumanController() };
+function createControllers(config: GameConfig, deps: SessionDeps): Record<Color, PlayerController> {
+  const computer = config.computer;
+  if (config.mode !== 'computer' || !computer) {
+    return { w: new HumanController(), b: new HumanController() };
+  }
+  if (!deps.engine) throw new Error('A game against the computer needs an engine');
+  const engine = new EngineController(deps.engine, getRank(computer.rank), {
+    random: deps.random,
+    now: deps.now,
+  });
+  const human = new HumanController();
+  return computer.humanColor === 'w' ? { w: human, b: engine } : { w: engine, b: human };
 }
 
 /** Owns one game. The only thing that changes game state; the UI calls it and listens. */
@@ -70,6 +87,7 @@ export class GameSession {
   private lowTimeWarned: Record<Color, boolean> = { w: false, b: false };
   private drawOffer: Color | undefined;
   private drawOfferBlocked: Record<Color, boolean> = { w: false, b: false };
+  private flipped = false;
   private request: AbortController | null = null;
   private flagTimer: ReturnType<typeof setTimeout> | null = null;
   private lowTimeTimer: ReturnType<typeof setTimeout> | null = null;
@@ -87,7 +105,7 @@ export class GameSession {
     this.deps = deps;
     this.game = new Game();
     this.clock = Clock.fromTimeControl(config.timeControl);
-    this.controllers = createControllers();
+    this.controllers = createControllers(config, deps);
   }
 
   get state(): SessionState {
@@ -102,6 +120,7 @@ export class GameSession {
       status: this.status,
       inCheck: this.game.inCheck(),
       drawOfferBlocked: { ...this.drawOfferBlocked },
+      flipped: this.flipped,
     };
     const lastMove = this.game.lastMove;
     if (lastMove) state.lastMove = lastMove;
@@ -142,6 +161,13 @@ export class GameSession {
   submitHumanMove(move: UciMove): boolean {
     if (!this.canHumanMove() || !this.game.isLegal(move)) return false;
     return this.applyMove(move);
+  }
+
+  /** FR-26: turns the board 180°; computer games only. */
+  flip(): void {
+    if (this.config.mode !== 'computer') return;
+    this.flipped = !this.flipped;
+    this.emitChange();
   }
 
   /** FR-21: vs Computer only the human may resign. */
@@ -279,6 +305,7 @@ export class GameSession {
     const request = new AbortController();
     this.request = request;
     const ctx = {
+      startFen: this.game.startFen,
       fen: this.game.fen,
       movesUci: this.game.movesUci,
       myClockMs: this.clock.remaining(color, this.deps.now()),

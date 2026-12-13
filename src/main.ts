@@ -2,6 +2,7 @@ import './ui/styles/tokens.css';
 import './ui/styles/base.css';
 import './ui/styles/board.css';
 import './ui/styles/screens.css';
+import { EngineHost } from './app/engine-host';
 import { App } from './app/router';
 import type { RandomSource } from './core/random';
 import type { KeyValueStore } from './core/storage';
@@ -21,12 +22,16 @@ function browserStore(): KeyValueStore {
   }
 }
 
+const engineHost = new EngineHost(import.meta.env.BASE_URL);
+engineHost.start();
+
 const app = new App({
   root,
   store: browserStore(),
   now: () => performance.now(),
   random: () => random(),
   art: NO_ART,
+  engineHost,
 });
 app.showHome();
 
@@ -37,6 +42,7 @@ if (import.meta.env.VITE_TEST_HOOKS === '1') {
       setRandom: (next) => {
         random = next;
       },
+      failEngine: () => engineHost.start('missing-engine.js'),
     }),
   );
 }
