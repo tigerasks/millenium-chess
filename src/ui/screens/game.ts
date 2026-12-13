@@ -284,7 +284,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
 
   function renderExtras(state: SessionState): void {
     if (!local) return;
-    const key = `${state.status}|${state.drawOffer ?? ''}|${session.canUndo()}|${session.canPause()}|${isMuted()}`;
+    const key = `${state.status}|${state.drawOffer ?? ''}|${session.canUndo()}|${session.canPause()}`;
     if (key === extrasKey) return;
     extrasKey = key;
     for (const color of ['w', 'b'] as const) {
@@ -305,9 +305,8 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
           (undo as HTMLButtonElement).disabled = !session.canUndo();
           const pause = iconButton('pause', 'Pause', '\u275A\u275A', () => session.pause());
           (pause as HTMLButtonElement).disabled = !session.canPause();
-          const sound = iconButton('sound', 'Sound', '\u266A', () => toggleMute());
-          sound.setAttribute('aria-pressed', String(!isMuted()));
-          controls.push(undo, pause, sound);
+          // Mute is device-wide, so it stays on the main action bar only.
+          controls.push(undo, pause);
         }
         controls.push(
           iconButton('player-menu', `${SIDE_NAMES[color]} menu`, '\u22EF', () =>
