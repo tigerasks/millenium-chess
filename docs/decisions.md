@@ -13,7 +13,7 @@ This is the source of truth for what's settled and why. The details live in the 
 | D-5 | Mobile-first; also works on desktop | Owner's main device is a phone | FR-31 |
 | D-6 | Clock for both sides, including the computer. Default 10+0, configurable, optional increment | Owner's request | FR-4, FR-15–18 |
 | D-7 | 10 strength levels modelled on chess.com's "Play Coach" ladder (100 → 3200; owner's screenshots, Dec 2026) | Named levels are easier to choose than a raw rating | 01 §5.2, 02 §7 |
-| D-8 | Official card art, supplied by the owner as files. The agent never downloads art. Placeholders as fallback | Owner's choice. Known risk: a takedown notice; keeping the art swappable limits the damage | FR-11, 02 §9 |
+| D-8 | Official card art, supplied by the owner as files. The agent never downloads art. Placeholders as fallback (download rule superseded by D-30) | Owner's choice. Known risk: a takedown notice; keeping the art swappable limits the damage | FR-11, 02 §9 |
 | D-9 | Modes: vs Computer, and Local two-player (Face-to-face or Pass-and-play) | Owner's request | FR-3, FR-27, FR-28 |
 | D-10 | Colour vs Computer: White / Black / Random | Owner's request | FR-2 |
 | D-11 | In scope: undo, move list, PGN export, sounds, board flip, resume. Hints out of scope | Owner's choice | 01 §3, §6 |
@@ -35,6 +35,7 @@ This is the source of truth for what's settled and why. The details live in the 
 | D-27 | Pausing hides the board | Stops pause being used as free thinking time | FR-24 |
 | D-28 | Captured pieces and material lead shown next to each clock | Standard in chess apps; cheap to build | FR-13 |
 | D-29 | Weakened ranks (1–5) use depth limits plus random choice among top engine lines, with a human-feel delay; ranks 6–9 use UCI_Elo; Pharaoh plays at full strength | Stockfish can't limit itself below ≈1320 | 02 §7 |
+| D-30 | Default piece art is the art-only ("cropped") card images from the YGOPRODeck API, downloaded once, cropped square and committed to `public/pieces/`. The kings and Black's pawns aren't cards, so they use stand-ins: Spirit of the Pharaoh (Yami Yugi), Gravekeeper's Chief (Marik), Gravekeeper's Spy (Ghoul). Supersedes the download ban in D-8 | Owner's request (13 Dec 2026). The owner can still replace any image through the manifest | 02 §9, README |
 
 ## Open questions
 
