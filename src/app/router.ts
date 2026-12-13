@@ -1,6 +1,7 @@
 import type { RandomSource } from '../core/random';
 import {
   clearGame,
+  loadGame,
   loadPrefs,
   saveGame,
   savePrefs,
@@ -53,8 +54,8 @@ export class App {
     this.endSession();
     this.mount('home', (root) =>
       mountHome(root, {
-        hasSavedGame: false,
-        onResume: () => {},
+        hasSavedGame: loadGame(this.deps.store) !== null,
+        onResume: () => void this.resumeGame(),
         onPlayComputer: () => void this.openComputer(),
         onPlayFriend: () => this.showSetupLocal(),
       }),
@@ -130,6 +131,17 @@ export class App {
         { id: 'close', label: 'Close', onSelect: () => handle.close() },
       ],
     });
+  }
+
+  /** FR-25: resume the saved game in the paused state. */
+  private async resumeGame(): Promise<void> {
+    const saved = loadGame(this.deps.store);
+    if (!saved) {
+      this.showHome();
+      return;
+    }
+    if (saved.config.mode === 'computer' && !(await this.ensureEngine())) return;
+    this.startGame(saved.config, saved);
   }
 
   private readonly persistence: GamePersistence = {
