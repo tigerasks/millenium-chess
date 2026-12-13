@@ -104,5 +104,7 @@ export function isRankId(value: unknown): value is RankId {
 
 /** Think-time budget: min(cap, max(100, myClock / 30 + 0.8 × increment)). */
 export function moveBudgetMs(rank: Rank, myClockMs: number, incrementMs: number): number {
-  return Math.round(Math.min(rank.moveTimeCapMs, Math.max(100, myClockMs / 30 + 0.8 * incrementMs)));
+  return Math.round(
+    Math.min(rank.moveTimeCapMs, Math.max(100, myClockMs / 30 + 0.8 * incrementMs)),
+  );
 }

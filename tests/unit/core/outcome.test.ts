@@ -68,7 +68,11 @@ describe('timeoutOutcome', () => {
   });
 
   it('Black flagging gives White the win from the start position', () => {
-    expect(timeoutOutcome('b', new Game())).toEqual({ result: '1-0', reason: 'timeout', winner: 'w' });
+    expect(timeoutOutcome('b', new Game())).toEqual({
+      result: '1-0',
+      reason: 'timeout',
+      winner: 'w',
+    });
   });
 });
 

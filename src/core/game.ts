@@ -32,7 +32,9 @@ export interface PlacedPiece extends Piece {
 
 const UCI_PATTERN = /^([a-h][1-8])([a-h][1-8])([qrbn])?$/;
 
-export function parseUci(uci: UciMove): { from: Square; to: Square; promotion?: PromotionPiece } | null {
+export function parseUci(
+  uci: UciMove,
+): { from: Square; to: Square; promotion?: PromotionPiece } | null {
   const match = UCI_PATTERN.exec(uci);
   if (!match) return null;
   const [, from, to, promotion] = match;

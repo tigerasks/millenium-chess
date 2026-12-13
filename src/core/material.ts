@@ -40,7 +40,9 @@ export function materialBalance(pieces: readonly PlacedPiece[]): number {
 }
 
 /** The side ahead and by how much, or null when material is level (FR-13). */
-export function materialLead(pieces: readonly PlacedPiece[]): { color: Color; amount: number } | null {
+export function materialLead(
+  pieces: readonly PlacedPiece[],
+): { color: Color; amount: number } | null {
   const balance = materialBalance(pieces);
   if (balance === 0) return null;
   return { color: balance > 0 ? 'w' : 'b', amount: Math.abs(balance) };

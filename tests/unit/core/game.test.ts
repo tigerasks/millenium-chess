@@ -24,7 +24,12 @@ describe('Game', () => {
 
   it('lists legal targets from a square', () => {
     const game = new Game();
-    expect(game.legalTargets('e2').map((t) => t.to).sort()).toEqual(['e3', 'e4']);
+    expect(
+      game
+        .legalTargets('e2')
+        .map((t) => t.to)
+        .sort(),
+    ).toEqual(['e3', 'e4']);
     expect(game.legalTargets('e1')).toEqual([]);
   });
 
