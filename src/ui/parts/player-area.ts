@@ -20,6 +20,8 @@ export class PlayerArea {
   private readonly labelEl: HTMLElement;
   private readonly capturedEl: HTMLElement;
   private readonly leadEl: HTMLElement;
+  private readonly materialEl: HTMLElement;
+  private readonly noticeEl: HTMLElement;
   private readonly clockEl: HTMLElement;
   private capturedKey = '';
 
@@ -42,12 +44,17 @@ export class PlayerArea {
     this.labelEl.className = 'player__label';
     const material = document.createElement('div');
     material.className = 'player__material';
+    this.materialEl = material;
+    this.noticeEl = document.createElement('div');
+    this.noticeEl.className = 'player__notice';
+    this.noticeEl.setAttribute('role', 'status');
+    this.noticeEl.hidden = true;
     this.capturedEl = document.createElement('span');
     this.capturedEl.className = 'player__captured';
     this.leadEl = document.createElement('span');
     this.leadEl.className = 'player__lead';
     material.append(this.capturedEl, this.leadEl);
-    info.append(this.labelEl, material);
+    info.append(this.labelEl, material, this.noticeEl);
 
     this.extra = document.createElement('div');
     this.extra.className = 'player__extra';
@@ -64,6 +71,13 @@ export class PlayerArea {
   setLabel(label: string): void {
     this.labelEl.textContent = label;
     this.clockEl.setAttribute('aria-label', `${label} clock`);
+  }
+
+  /** Shows a short message in place of the captured pieces, or restores them with null. */
+  setNotice(text: string | null): void {
+    this.noticeEl.textContent = text ?? '';
+    this.noticeEl.hidden = text === null;
+    this.materialEl.hidden = text !== null;
   }
 
   update(state: PlayerAreaState): void {
