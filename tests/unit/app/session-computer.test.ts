@@ -128,4 +128,60 @@ describe('GameSession (computer)', () => {
     await vi.advanceTimersByTimeAsync(5000);
     expect(session.state.history).toHaveLength(1);
   });
+
+  describe('undo', () => {
+    function humanWhite(moves: string[], thinkMs = 500) {
+      const engine = scriptedEngine(moves, thinkMs);
+      const session = new GameSession(computerConfig('w'), {
+        now: () => Date.now(),
+        random: seededRandom(1),
+        engine,
+      });
+      session.start();
+      return { session, engine };
+    }
+
+    it("takes back the computer's reply and the human's move", async () => {
+      const { session } = humanWhite(['e7e5']);
+      expect(session.canUndo()).toBe(false);
+      session.submitHumanMove('e2e4');
+      await vi.advanceTimersByTimeAsync(500);
+      session.undo();
+      expect(session.state.history).toHaveLength(0);
+      expect(session.state.turn).toBe('w');
+      expect(session.state.runningClock).toBeNull();
+    });
+
+    it('cancels a running search and takes back only the human move', async () => {
+      const { session, engine } = humanWhite(['e7e5', 'b8c6'], 2000);
+      session.submitHumanMove('e2e4');
+      await vi.advanceTimersByTimeAsync(2000);
+      session.submitHumanMove('g1f3');
+      await vi.advanceTimersByTimeAsync(300);
+      session.undo();
+      expect(engine.sent.at(-1)).toBe('stop');
+      expect(session.state.history.map((m) => m.san)).toEqual(['e4', 'e5']);
+      expect(session.state.turn).toBe('w');
+      expect(session.state.runningClock).toBe('w');
+      await vi.advanceTimersByTimeAsync(5000);
+      expect(session.state.history).toHaveLength(2);
+    });
+
+    it('waits for the human to move when the computer opened', async () => {
+      const engine = scriptedEngine(['d2d4', 'c1f4']);
+      const session = new GameSession(computerConfig('b'), {
+        now: () => Date.now(),
+        random: seededRandom(1),
+        engine,
+      });
+      session.start();
+      await vi.advanceTimersByTimeAsync(500);
+      expect(session.canUndo()).toBe(false);
+      session.submitHumanMove('d7d5');
+      await vi.advanceTimersByTimeAsync(500);
+      session.undo();
+      expect(session.state.history.map((m) => m.san)).toEqual(['d4']);
+      expect(session.state.turn).toBe('b');
+    });
+  });
 });

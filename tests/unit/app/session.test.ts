@@ -204,4 +204,51 @@ describe('GameSession (local)', () => {
       expect(session.state.clock.bMs).toBe(598_000);
     });
   });
+
+  describe('undo', () => {
+    it('is unavailable before the first move', () => {
+      const session = createSession();
+      expect(session.canUndo()).toBe(false);
+    });
+
+    it('takes back one move and restores both clocks', () => {
+      const session = createSession();
+      session.submitHumanMove('e2e4');
+      vi.advanceTimersByTime(3000);
+      session.submitHumanMove('e7e5');
+      vi.advanceTimersByTime(4000);
+      session.undo();
+      expect(session.state.history.map((m) => m.san)).toEqual(['e4']);
+      expect(session.state.turn).toBe('b');
+      expect(session.state.clock).toEqual({ wMs: 600_000, bMs: 600_000 });
+      expect(session.state.runningClock).toBe('b');
+    });
+
+    it('stops every clock when back at the start', () => {
+      const session = createSession();
+      session.submitHumanMove('e2e4');
+      vi.advanceTimersByTime(3000);
+      session.undo();
+      expect(session.state.history).toHaveLength(0);
+      expect(session.state.runningClock).toBeNull();
+      expect(session.state.clockStarted).toBe(false);
+      expect(session.canUndo()).toBe(false);
+    });
+
+    it('withdraws a pending draw offer', () => {
+      const session = createSession();
+      session.submitHumanMove('e2e4');
+      session.offerDraw('b');
+      session.undo();
+      expect(session.state.drawOffer).toBeUndefined();
+      expect(session.canOfferDraw('b')).toBe(true);
+    });
+
+    it('is unavailable after the game ends', () => {
+      const session = createSession();
+      session.submitHumanMove('e2e4');
+      session.resign('w');
+      expect(session.canUndo()).toBe(false);
+    });
+  });
 });
