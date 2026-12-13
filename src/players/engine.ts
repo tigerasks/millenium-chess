@@ -76,6 +76,8 @@ export function positionCommand(startFen: string, moves: readonly UciMove[]): st
 export interface EngineControllerDeps {
   random: RandomSource;
   now: () => number;
+  /** Wait 400–1200 ms before showing weakened ranks' moves (default true). */
+  humanFeelDelay?: boolean;
 }
 
 /** Plays moves for one colour using the engine, at the strength of a rank (02 §7). */
@@ -125,7 +127,9 @@ export class EngineController implements PlayerController {
     const legalMoves = new Game(ctx.fen).legalMoves();
     const budget = moveBudgetMs(this.rank, ctx.myClockMs, ctx.incrementMs);
     const minDelay =
-      this.method.kind === 'weakened' && this.rank.engine.method === 'weakened'
+      this.deps.humanFeelDelay !== false &&
+      this.method.kind === 'weakened' &&
+      this.rank.engine.method === 'weakened'
         ? randomInt(this.deps.random, HUMAN_FEEL_DELAY_MS.min, HUMAN_FEEL_DELAY_MS.max)
         : 0;
     const collector = new InfoCollector();
