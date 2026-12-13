@@ -6,6 +6,7 @@ import {
   resignationOutcome,
   timeoutOutcome,
 } from '../core/outcome';
+import { buildPgn } from '../core/pgn';
 import type { RandomSource } from '../core/random';
 import { getRank } from '../core/ranks';
 import type { SavedGame } from '../core/storage';
@@ -57,6 +58,8 @@ export interface SessionDeps {
   random: RandomSource;
   /** Required for games against the computer. */
   engine?: EngineClient | null;
+  /** Page URL without query string, for the PGN Site tag. */
+  site?: string;
   /** Receives the game to save after each change, and a clear when it ends (FR-25). */
   persist?: GamePersistence;
 }
@@ -372,6 +375,17 @@ export class GameSession {
     this.emitChange();
     this.persist();
     return true;
+  }
+
+  /** FR-29: the game so far as PGN. */
+  exportPgn(date: Date): string {
+    return buildPgn({
+      config: this.config,
+      sans: this.game.history.map((m) => m.san),
+      outcome: this.outcome,
+      site: this.deps.site ?? '',
+      date,
+    });
   }
 
   /** The game as saved: everything needed to resume it (02 §6). */
