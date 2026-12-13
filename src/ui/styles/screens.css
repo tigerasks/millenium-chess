@@ -481,3 +481,33 @@
 .player--answering .player__avatar {
   display: none;
 }
+
+.choices--ranks .choice {
+  padding-block: 6px;
+}
+
+.choices--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.choices--row .field__legend {
+  width: 100%;
+}
+
+.choices--row .choice {
+  flex: 1 1 0;
+  justify-content: center;
+  text-align: center;
+  padding-inline: 8px;
+}
+
+.choices--row .choice__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choices--row .choice:has(.choice__input:focus-visible) {
+  outline: 2px solid var(--gold);
+}
