@@ -87,3 +87,28 @@ export function dialog(page: Page): Locator {
 export async function waitForSession(page: Page): Promise<void> {
   await page.waitForFunction(() => window.__mc?.session != null);
 }
+
+export interface ComputerGameOptions {
+  rank?: string;
+  colour?: 'Yugi (White)' | 'Random' | 'Marik (Black)';
+  seed?: number;
+}
+
+/** Home → Play vs Computer → choose options → Play. */
+export async function startComputerGame(
+  page: Page,
+  options: ComputerGameOptions = {},
+): Promise<void> {
+  await page.getByRole('button', { name: 'Play vs Computer' }).click();
+  await expect(page.getByRole('heading', { name: 'Play vs Computer' })).toBeVisible({
+    timeout: 15_000,
+  });
+  if (options.rank) await page.getByLabel(options.rank).check();
+  if (options.colour) await page.getByText(options.colour, { exact: true }).click();
+  if (options.seed !== undefined) {
+    const seed = options.seed;
+    await page.evaluate((s) => window.__mc?.setRandomSeed(s), seed);
+  }
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await waitForSession(page);
+}
