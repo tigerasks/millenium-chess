@@ -270,4 +270,21 @@ describe('EngineController', () => {
     };
     expect(await run()).toBe(await run());
   });
+
+  it('discards a stale bestmove that arrives between requests', async () => {
+    const engine = mockEngine();
+    engine.reply = null;
+    const c = controller(engine, 10);
+    const abort = new AbortController();
+    const first = c.requestMove(AFTER_E4, abort.signal);
+    abort.abort();
+    await expect(first).rejects.toSatisfy(isAbortError);
+    engine.emit('info depth 3 multipv 1 score cp 10 pv e7e6');
+    engine.emit('bestmove e7e6');
+
+    const second = c.requestMove(AFTER_E4, new AbortController().signal);
+    engine.emit('bestmove c7c5');
+    await vi.advanceTimersByTimeAsync(10);
+    await expect(second).resolves.toBe('c7c5');
+  });
 });
