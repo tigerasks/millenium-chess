@@ -18,6 +18,7 @@ import {
 } from '../parts/dialogs';
 import { MoveList } from '../parts/move-list';
 import { describeOutcome } from '../parts/outcome-text';
+import { showExportDialog } from '../parts/pgn-export';
 import { PlayerArea } from '../parts/player-area';
 
 export interface GameScreenDeps {
@@ -233,6 +234,10 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     );
   }
 
+  function openExport(): void {
+    track(showExportDialog({ host: screen, getPgn: () => session.exportPgn(new Date()) }));
+  }
+
   function openMainMenu(): void {
     track(
       showMenu({
@@ -249,7 +254,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
                 },
               ]
             : []),
-          { id: 'export-pgn', label: 'Export PGN', disabled: true, onSelect: () => {} },
+          { id: 'export-pgn', label: 'Export PGN', onSelect: () => openExport() },
           { id: 'new-game', label: 'New game', onSelect: () => deps.onNewGame() },
           { id: 'home', label: 'Home', onSelect: () => deps.onHome() },
         ],
@@ -398,7 +403,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     const actions: DialogAction[] = [
       { id: 'rematch', label: 'Rematch', primary: true, onSelect: () => deps.onRematch() },
       { id: 'new-game', label: 'New game', onSelect: () => deps.onNewGame() },
-      { id: 'export-pgn', label: 'Export PGN', disabled: true, onSelect: () => {} },
+      { id: 'export-pgn', label: 'Export PGN', onSelect: () => openExport() },
     ];
     if (onViewBoard) actions.push({ id: 'view-board', label: 'View board', onSelect: onViewBoard });
     return actions;
