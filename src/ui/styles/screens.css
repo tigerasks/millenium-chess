@@ -588,3 +588,15 @@
     grid-area: actions;
   }
 }
+
+@media (max-height: 520px) {
+  .home__emblem {
+    width: 72px;
+    height: 72px;
+  }
+
+  .screen {
+    gap: 12px;
+    padding-block: 12px;
+  }
+}
