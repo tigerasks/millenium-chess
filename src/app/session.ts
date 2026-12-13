@@ -8,6 +8,7 @@ import {
 } from '../core/outcome';
 import type { RandomSource } from '../core/random';
 import { getRank } from '../core/ranks';
+import type { SavedGame } from '../core/storage';
 import {
   opposite,
   type ClockSnapshot,
@@ -56,6 +57,13 @@ export interface SessionDeps {
   random: RandomSource;
   /** Required for games against the computer. */
   engine?: EngineClient | null;
+  /** Receives the game to save after each change, and a clear when it ends (FR-25). */
+  persist?: GamePersistence;
+}
+
+export interface GamePersistence {
+  save(game: Omit<SavedGame, 'savedAt'>): void;
+  clear(): void;
 }
 
 type Listener<K extends keyof SessionEvents> = (event: SessionEvents[K]) => void;
@@ -154,6 +162,7 @@ export class GameSession {
     this.started = true;
     this.requestNextMove();
     this.emitChange();
+    this.persist();
   }
 
   /** True when a human may move the side to move right now (FR-8). */
@@ -201,6 +210,7 @@ export class GameSession {
     this.scheduleTimers();
     this.requestNextMove();
     this.emitChange();
+    this.persist();
   }
 
   canPause(): boolean {
@@ -215,6 +225,7 @@ export class GameSession {
     this.cancelRequest();
     this.clearTimers();
     this.emitChange();
+    this.persist();
   }
 
   /** The side to move's clock continues; a computer to move starts a fresh search. */
@@ -225,6 +236,7 @@ export class GameSession {
     this.scheduleTimers();
     this.requestNextMove();
     this.emitChange();
+    this.persist();
   }
 
   /** FR-26: turns the board 180°; computer games only. */
@@ -232,6 +244,7 @@ export class GameSession {
     if (this.config.mode !== 'computer') return;
     this.flipped = !this.flipped;
     this.emitChange();
+    this.persist();
   }
 
   /** FR-21: vs Computer only the human may resign. */
@@ -271,6 +284,7 @@ export class GameSession {
     }
     this.withdrawDrawOffer();
     this.emitChange();
+    this.persist();
   }
 
   /** Re-checks the running clock; the UI calls this every frame as a guard. */
@@ -343,7 +357,29 @@ export class GameSession {
     this.scheduleTimers();
     this.requestNextMove();
     this.emitChange();
+    this.persist();
     return true;
+  }
+
+  /** The game as saved: everything needed to resume it (02 §6). */
+  toSaved(): Omit<SavedGame, 'savedAt'> {
+    return {
+      schemaVersion: 1,
+      config: this.config,
+      movesUci: this.game.movesUci,
+      clockSnapshots: this.clockSnapshots.map((s) => ({ ...s })),
+      currentClock: this.clock.snapshot(this.deps.now()),
+      clockStarted: this.clockStarted,
+      lowTimeWarned: { ...this.lowTimeWarned },
+      flipped: this.flipped,
+      drawOfferBlocked: { ...this.drawOfferBlocked },
+    };
+  }
+
+  private persist(): void {
+    if (this.disposed || !this.deps.persist) return;
+    if (this.status === 'over') this.deps.persist.clear();
+    else this.deps.persist.save(this.toSaved());
   }
 
   private withdrawDrawOffer(): void {
@@ -363,6 +399,7 @@ export class GameSession {
     this.clearTimers();
     this.emit('gameOver', outcome);
     this.emitChange();
+    this.persist();
   }
 
   private requestNextMove(): void {
