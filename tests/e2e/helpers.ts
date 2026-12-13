@@ -22,10 +22,50 @@ export async function tapMoves(page: Page, ...moves: string[]): Promise<void> {
     await tap(page, from);
     await tap(page, to);
     await expect(pieceOn(page, to)).toBeVisible();
+    await settle(page);
   }
 }
 
+/** Waits until a pass-and-play turn (if any) has finished and nothing is animating. */
+export async function settle(page: Page): Promise<void> {
+  await page.waitForFunction(() => {
+    const game = document.querySelector<HTMLElement>('.game');
+    const board = document.querySelector<HTMLElement>('.board');
+    const session = window.__mc?.session;
+    if (!game || !board || !session) return false;
+    if (board.getAnimations({ subtree: true }).length > 0) return false;
+    if (game.dataset['orientation'] !== 'pass-and-play') return true;
+    return board.classList.contains('board--turned') === (session.state.turn === 'b');
+  });
+}
+
+export interface LocalGameOptions {
+  orientation?: 'Pass-and-play' | 'Face-to-face';
+  timeControl?: string;
+}
+
+/** Home → Play a Friend → choose options → Play. */
+export async function startLocalGame(page: Page, options: LocalGameOptions = {}): Promise<void> {
+  await page.getByRole('button', { name: 'Play a Friend' }).click();
+  if (options.orientation) await page.getByLabel(options.orientation).check();
+  if (options.timeControl) {
+    await page.locator(`[data-time-control="${options.timeControl}"]`).click();
+  }
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await waitForSession(page);
+  await settle(page);
+}
+
+export function area(page: Page, slot: 'top' | 'bottom'): Locator {
+  return page.locator(`.game__slot--${slot} .player`);
+}
+
+export function playerArea(page: Page, color: 'w' | 'b'): Locator {
+  return page.locator(`.player[data-color="${color}"]`);
+}
+
 export async function drag(page: Page, from: string, to: string): Promise<void> {
+  await settle(page);
   const a = await square(page, from).boundingBox();
   const b = await square(page, to).boundingBox();
   if (!a || !b) throw new Error('square not visible');
