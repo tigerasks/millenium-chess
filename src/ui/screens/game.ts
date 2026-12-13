@@ -329,6 +329,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
       bottomColor = baseBottomColor();
       placeAreas();
     }
+    if (passAndPlay && state.turn !== bottomColor && turnTimer === null) scheduleTurn();
     renderBoard(state);
     renderPlayers(state);
     renderExtras(state);
@@ -439,11 +440,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   }
 
   placeAreas();
-  const unsubscribers = [
-    session.on('change', render),
-    session.on('move', scheduleTurn),
-    session.on('gameOver', showGameOver),
-  ];
+  const unsubscribers = [session.on('change', render), session.on('gameOver', showGameOver)];
 
   // FR-24: pause when the page is hidden (screen locked, tab switched, app backgrounded).
   const pauseIfHidden = (): void => {
