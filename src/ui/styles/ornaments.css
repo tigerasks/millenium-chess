@@ -1,0 +1,66 @@
+/* Hand-made Egyptian ornaments for this project (02 §8.4): zig-zag, lotus and papyrus bands.
+   Shapes are CSS gradients or SVG masks; every colour comes from tokens.css. */
+
+.ornament-zigzag {
+  height: 10px;
+  width: 100%;
+  background:
+    linear-gradient(135deg, var(--gold) 25%, transparent 25%) -5px 0 / 10px 10px repeat-x,
+    linear-gradient(225deg, var(--gold) 25%, transparent 25%) -5px 0 / 10px 10px repeat-x;
+  opacity: 0.75;
+}
+
+.ornament-papyrus {
+  height: 8px;
+  width: 100%;
+  border-block: 1px solid var(--gold-soft);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gold-faint) 0 2px,
+    transparent 2px 7px,
+    var(--gold-soft) 7px 8px,
+    transparent 8px 13px
+  );
+}
+
+.ornament-lotus {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.ornament-lotus::before,
+.ornament-lotus::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-soft));
+}
+
+.ornament-lotus::after {
+  background: linear-gradient(90deg, var(--gold-soft), transparent);
+}
+
+.ornament-lotus__flower {
+  width: 48px;
+  height: 18px;
+  flex: none;
+  background: var(--gold);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 24'%3E%3Cpath fill='black' d='M32 1c4 6 4 12 0 19c-4-7-4-13 0-19zM31 20c-6-2-12-8-15-15c7 1 12 7 15 15zM33 20c6-2 12-8 15-15c-7 1-12 7-15 15zM30 20c-8 0-15-3-21-9c8-1 15 3 21 9zM34 20c8 0 15-3 21-9c-8-1-15 3-21 9zM8 21h48v2H8z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* Placement */
+
+.home__ornament {
+  width: min(320px, 100%);
+}
+
+.setup .ornament-papyrus {
+  margin-top: -8px;
+}
+
+.dialog .ornament-lotus {
+  margin-bottom: 10px;
+}

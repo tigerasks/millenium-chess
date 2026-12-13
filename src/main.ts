@@ -1,16 +1,20 @@
+import '@fontsource/cinzel/latin-400.css';
+import '@fontsource/cinzel/latin-700.css';
 import './ui/styles/tokens.css';
 import './ui/styles/base.css';
 import './ui/styles/board.css';
 import './ui/styles/screens.css';
+import './ui/styles/ornaments.css';
 import { EngineHost } from './app/engine-host';
 import { App } from './app/router';
 import { SoundPlayer } from './audio/sounds';
 import type { RandomSource } from './core/random';
 import type { KeyValueStore } from './core/storage';
-import { NO_ART } from './ui/board/tokens';
+import { loadArt } from './ui/board/art';
 
-const root = document.getElementById('app');
-if (!root) throw new Error('Missing #app root element');
+const found = document.getElementById('app');
+if (!found) throw new Error('Missing #app root element');
+const root: HTMLElement = found;
 
 let random: RandomSource = Math.random;
 
@@ -32,26 +36,30 @@ const unlockAudio = (): void => sound.unlock();
 document.addEventListener('pointerdown', unlockAudio, { once: true, capture: true });
 document.addEventListener('keydown', unlockAudio, { once: true, capture: true });
 
-const app = new App({
-  root,
-  store: browserStore(),
-  now: () => performance.now(),
-  random: () => random(),
-  art: NO_ART,
-  engineHost,
-  site: `${window.location.origin}${window.location.pathname}`,
-  sound,
-});
-app.showHome();
+async function boot(): Promise<void> {
+  const art = await loadArt(import.meta.env.BASE_URL);
+  const app = new App({
+    root,
+    store: browserStore(),
+    now: () => performance.now(),
+    random: () => random(),
+    art,
+    engineHost,
+    site: `${window.location.origin}${window.location.pathname}`,
+    sound,
+  });
+  app.showHome();
 
-if (import.meta.env.VITE_TEST_HOOKS === '1') {
-  void import('./app/test-hooks').then(({ installTestHooks }) =>
+  if (import.meta.env.VITE_TEST_HOOKS === '1') {
+    const { installTestHooks } = await import('./app/test-hooks');
     installTestHooks({
       getSession: () => app.currentSession,
       setRandom: (next) => {
         random = next;
       },
       failEngine: () => engineHost.start('missing-engine.js'),
-    }),
-  );
+    });
+  }
 }
+
+void boot();

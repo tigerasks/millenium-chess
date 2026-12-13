@@ -37,6 +37,8 @@ export class MoveList {
       items.push(item);
     }
     this.list.replaceChildren(...items);
+    // Newest move into view: sideways in portrait, downwards in the landscape panel.
     this.element.scrollLeft = this.element.scrollWidth;
+    this.element.scrollTop = this.element.scrollHeight;
   }
 }

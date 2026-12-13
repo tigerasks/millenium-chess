@@ -12,6 +12,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--gap);
+  justify-content: center;
   min-height: 100dvh;
   padding: 8px 0;
   overflow: hidden;
@@ -524,4 +525,78 @@
 [data-action='sound'][aria-pressed='false'] {
   color: var(--text-muted);
   text-decoration: line-through;
+}
+
+/* Landscape (FR-31): board on the left sized to the viewport height, panel on the right. */
+@media (orientation: landscape) and (min-width: 600px) {
+  .game {
+    --panel-w: clamp(260px, 32vw, 420px);
+    --board-size: min(calc(100dvh - 16px), calc(100vw - var(--panel-w) - 32px));
+    display: grid;
+    grid-template-columns: var(--board-size) var(--panel-w);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'board top'
+      'board moves'
+      'board bottom'
+      'board actions';
+    justify-content: center;
+    align-content: center;
+    align-items: stretch;
+    column-gap: 16px;
+    row-gap: var(--gap);
+    height: 100dvh;
+    padding: 8px;
+  }
+
+  .game > * {
+    width: auto;
+  }
+
+  .game__board {
+    grid-area: board;
+    width: var(--board-size);
+    align-self: center;
+  }
+
+  .game__slot--top {
+    grid-area: top;
+  }
+
+  .game__slot--bottom {
+    grid-area: bottom;
+  }
+
+  .game .moves {
+    grid-area: moves;
+    height: auto;
+    min-height: var(--moves-h);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .game .moves__list {
+    flex-wrap: wrap;
+    align-content: flex-start;
+    height: auto;
+    padding: 8px 10px;
+    white-space: normal;
+  }
+
+  .game .actions,
+  .game .game-over-banner {
+    grid-area: actions;
+  }
+}
+
+@media (max-height: 520px) {
+  .home__emblem {
+    width: 72px;
+    height: 72px;
+  }
+
+  .screen {
+    gap: 12px;
+    padding-block: 12px;
+  }
 }

@@ -2,6 +2,7 @@ import { RANKS } from '../../core/ranks';
 import type { Prefs } from '../../core/storage';
 import type { ColourChoice, RankId } from '../../core/types';
 import { ChoiceGroup } from '../parts/choice-group';
+import { ornament } from '../parts/ornaments';
 import { TimeControlPicker } from '../parts/time-control-picker';
 
 export interface SetupComputerDeps {
@@ -57,7 +58,14 @@ export function mount(root: HTMLElement, deps: SetupComputerDeps): () => void {
     }),
   );
 
-  screen.append(header, rank.element, colour.element, timeControl.element, play);
+  screen.append(
+    header,
+    ornament('papyrus'),
+    rank.element,
+    colour.element,
+    timeControl.element,
+    play,
+  );
   root.replaceChildren(screen);
   return () => screen.remove();
 }

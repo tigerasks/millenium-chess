@@ -1,6 +1,7 @@
 import { COLOR_NAMES, PIECE_TYPE_NAMES, ROSTER } from '../../core/roster';
 import type { Color, PromotionPiece } from '../../core/types';
 import { createToken, type ArtSource } from '../board/tokens';
+import { ornament } from './ornaments';
 
 export interface DialogAction {
   label: string;
@@ -65,6 +66,7 @@ export function showDialog(options: DialogOptions): DialogHandle {
   if (options.mirrored) {
     dialog.append(textBlock(options.title, options.message, 'dialog__text--mirror'));
   }
+  dialog.append(ornament('lotus'));
   dialog.append(textBlock(options.title, options.message));
   if (options.content) dialog.append(options.content);
 
