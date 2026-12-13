@@ -1,6 +1,7 @@
 import type { Prefs } from '../../core/storage';
 import type { Orientation } from '../../core/types';
 import { ChoiceGroup } from '../parts/choice-group';
+import { ornament } from '../parts/ornaments';
 import { TimeControlPicker } from '../parts/time-control-picker';
 
 export interface SetupLocalDeps {
@@ -52,7 +53,7 @@ export function mount(root: HTMLElement, deps: SetupLocalDeps): () => void {
     deps.onPlay({ orientation: orientation.value, timeControl: timeControl.timeControl }),
   );
 
-  screen.append(header, orientation.element, timeControl.element, play);
+  screen.append(header, ornament('papyrus'), orientation.element, timeControl.element, play);
   root.replaceChildren(screen);
   return () => screen.remove();
 }
