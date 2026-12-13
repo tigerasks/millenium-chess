@@ -41,6 +41,7 @@ export interface SessionState {
   drawOfferBlocked: Record<Color, boolean>;
   /** Board turned by the Flip button (FR-26, computer games only). */
   flipped: boolean;
+  paused: boolean;
 }
 
 export interface SessionEvents {
@@ -88,6 +89,7 @@ export class GameSession {
   private drawOffer: Color | undefined;
   private drawOfferBlocked: Record<Color, boolean> = { w: false, b: false };
   private flipped = false;
+  private paused = false;
   /** Clock values just after each ply; index 0 is the starting position (02 §5.3). */
   private clockSnapshots: ClockSnapshot[];
   private request: AbortController | null = null;
@@ -124,6 +126,7 @@ export class GameSession {
       inCheck: this.game.inCheck(),
       drawOfferBlocked: { ...this.drawOfferBlocked },
       flipped: this.flipped,
+      paused: this.paused,
     };
     const lastMove = this.game.lastMove;
     if (lastMove) state.lastMove = lastMove;
@@ -156,7 +159,10 @@ export class GameSession {
   /** True when a human may move the side to move right now (FR-8). */
   canHumanMove(): boolean {
     return (
-      this.started && this.status === 'playing' && this.controllers[this.game.turn].kind === 'human'
+      this.started &&
+      this.status === 'playing' &&
+      !this.paused &&
+      this.controllers[this.game.turn].kind === 'human'
     );
   }
 
@@ -190,8 +196,32 @@ export class GameSession {
     this.clockSnapshots.length = ply + 1;
     this.clock.restore(this.clockSnapshots[ply] as ClockSnapshot);
     this.clockStarted = ply > 0;
-    if (this.clockStarted) this.clock.start(this.game.turn, this.deps.now());
+    if (this.clockStarted && !this.paused) this.clock.start(this.game.turn, this.deps.now());
     this.drawOffer = undefined;
+    this.scheduleTimers();
+    this.requestNextMove();
+    this.emitChange();
+  }
+
+  canPause(): boolean {
+    return this.status === 'playing' && !this.paused;
+  }
+
+  /** FR-24: freezes both clocks and cancels any computer search. */
+  pause(): void {
+    if (!this.canPause()) return;
+    this.paused = true;
+    this.clock.stop(this.deps.now());
+    this.cancelRequest();
+    this.clearTimers();
+    this.emitChange();
+  }
+
+  /** The side to move's clock continues; a computer to move starts a fresh search. */
+  resume(): void {
+    if (!this.paused || this.status !== 'playing') return;
+    this.paused = false;
+    if (this.clockStarted) this.clock.start(this.game.turn, this.deps.now());
     this.scheduleTimers();
     this.requestNextMove();
     this.emitChange();
@@ -336,7 +366,7 @@ export class GameSession {
   }
 
   private requestNextMove(): void {
-    if (this.status !== 'playing' || this.disposed) return;
+    if (this.status !== 'playing' || this.paused || this.disposed) return;
     this.cancelRequest();
     const color = this.game.turn;
     const request = new AbortController();
