@@ -1,4 +1,5 @@
 import type { GameSession, SessionState } from '../../app/session';
+import { soundForMove, type SoundEvent } from '../../audio/sounds';
 import { capturedPieces, materialLead } from '../../core/material';
 import { getRank } from '../../core/ranks';
 import { ROSTER, SIDE_NAMES } from '../../core/roster';
@@ -21,9 +22,17 @@ import { describeOutcome } from '../parts/outcome-text';
 import { showExportDialog } from '../parts/pgn-export';
 import { PlayerArea } from '../parts/player-area';
 
+/** Sound playback plus the remembered mute choice (FR-30). */
+export interface SoundControl {
+  readonly muted: boolean;
+  setMuted(muted: boolean): void;
+  play(event: SoundEvent): void;
+}
+
 export interface GameScreenDeps {
   session: GameSession;
   art?: ArtSource;
+  sound?: SoundControl;
   onRematch: () => void;
   onNewGame: () => void;
   onHome: () => void;
@@ -445,7 +454,16 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   }
 
   placeAreas();
-  const unsubscribers = [session.on('change', render), session.on('gameOver', showGameOver)];
+  const unsubscribers = [
+    session.on('change', render),
+    session.on('gameOver', showGameOver),
+    session.on('move', (move) => {
+      const event = soundForMove(move);
+      if (event) deps.sound?.play(event);
+    }),
+    session.on('gameOver', () => deps.sound?.play('gameEnd')),
+    session.on('lowTime', () => deps.sound?.play('lowTime')),
+  ];
 
   // FR-24: pause when the page is hidden (screen locked, tab switched, app backgrounded).
   const pauseIfHidden = (): void => {
