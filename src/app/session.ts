@@ -7,6 +7,7 @@ import {
   timeoutOutcome,
 } from '../core/outcome';
 import type { RandomSource } from '../core/random';
+import { getRank } from '../core/ranks';
 import {
   opposite,
   type ClockSnapshot,
@@ -15,7 +16,9 @@ import {
   type Outcome,
   type UciMove,
 } from '../core/types';
+import type { EngineClient } from '../engine/worker-client';
 import { isAbortError, type PlayerController } from '../players/controller';
+import { EngineController } from '../players/engine';
 import { HumanController } from '../players/human';
 
 export const LOW_TIME_MS = 10_000;
@@ -48,13 +51,25 @@ export interface SessionEvents {
 export interface SessionDeps {
   now: () => number;
   random: RandomSource;
+  /** Required for games against the computer. */
+  engine?: EngineClient | null;
 }
 
 type Listener<K extends keyof SessionEvents> = (event: SessionEvents[K]) => void;
 type ListenerMap = { [K in keyof SessionEvents]: Set<Listener<K>> };
 
-function createControllers(): Record<Color, PlayerController> {
-  return { w: new HumanController(), b: new HumanController() };
+function createControllers(config: GameConfig, deps: SessionDeps): Record<Color, PlayerController> {
+  const computer = config.computer;
+  if (config.mode !== 'computer' || !computer) {
+    return { w: new HumanController(), b: new HumanController() };
+  }
+  if (!deps.engine) throw new Error('A game against the computer needs an engine');
+  const engine = new EngineController(deps.engine, getRank(computer.rank), {
+    random: deps.random,
+    now: deps.now,
+  });
+  const human = new HumanController();
+  return computer.humanColor === 'w' ? { w: human, b: engine } : { w: engine, b: human };
 }
 
 /** Owns one game. The only thing that changes game state; the UI calls it and listens. */
@@ -87,7 +102,7 @@ export class GameSession {
     this.deps = deps;
     this.game = new Game();
     this.clock = Clock.fromTimeControl(config.timeControl);
-    this.controllers = createControllers();
+    this.controllers = createControllers(config, deps);
   }
 
   get state(): SessionState {
