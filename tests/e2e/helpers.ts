@@ -51,9 +51,19 @@ export async function startLocalGame(page: Page, options: LocalGameOptions = {})
   if (options.timeControl) {
     await page.locator(`[data-time-control="${options.timeControl}"]`).click();
   }
-  await page.getByRole('button', { name: 'Play', exact: true }).click();
-  await waitForSession(page);
+  await pressPlay(page);
   await settle(page);
+}
+
+/** Presses Play on a setup screen, abandoning a saved game if asked (FR-6). */
+export async function pressPlay(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await page.waitForFunction(
+    () => window.__mc?.session != null || document.querySelector('.dialog--abandon') !== null,
+  );
+  const abandon = page.locator('.dialog--abandon [data-action="abandon"]');
+  if ((await abandon.count()) > 0) await abandon.click();
+  await waitForSession(page);
 }
 
 export function area(page: Page, slot: 'top' | 'bottom'): Locator {
@@ -109,6 +119,5 @@ export async function startComputerGame(
     const seed = options.seed;
     await page.evaluate((s) => window.__mc?.setRandomSeed(s), seed);
   }
-  await page.getByRole('button', { name: 'Play', exact: true }).click();
-  await waitForSession(page);
+  await pressPlay(page);
 }
