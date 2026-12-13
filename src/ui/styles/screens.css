@@ -310,6 +310,21 @@
   width: min(320px, 100%);
 }
 
+.setup__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.setup__header h1 {
+  font-size: 26px;
+  color: var(--gold);
+}
+
+.setup__play {
+  margin-top: auto;
+}
+
 .field {
   margin: 0;
   padding: 0;
