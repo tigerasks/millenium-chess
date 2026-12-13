@@ -267,3 +267,63 @@
   color: var(--gold);
   margin-right: 4px;
 }
+
+.field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.field__legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--touch);
+  padding: 10px 12px;
+  border: 1px solid var(--gold-faint);
+  border-radius: var(--radius);
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.choice:has(.choice__input:checked) {
+  border-color: var(--gold);
+  background: var(--panel-raised);
+}
+
+.choice__input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--gold);
+}
+
+.choice__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.choice__label {
+  font-weight: 600;
+}
+
+.choice__description {
+  font-size: 14px;
+  color: var(--text-muted);
+}
