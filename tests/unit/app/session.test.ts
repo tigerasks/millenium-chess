@@ -139,4 +139,69 @@ describe('GameSession (local)', () => {
     vi.advanceTimersByTime(700_000);
     expect(gameOver).not.toHaveBeenCalled();
   });
+
+  describe('resignation', () => {
+    it('either side can resign in local games', () => {
+      const session = createSession();
+      session.resign('b');
+      expect(session.state.outcome).toEqual({ result: '1-0', reason: 'resignation', winner: 'w' });
+      expect(session.state.status).toBe('over');
+    });
+  });
+
+  describe('draw offers', () => {
+    it('ends the game when accepted', () => {
+      const session = createSession();
+      session.offerDraw('w');
+      expect(session.state.drawOffer).toBe('w');
+      session.respondDraw(true);
+      expect(session.state.outcome).toEqual({ result: '1/2-1/2', reason: 'agreement' });
+      expect(session.state.drawOffer).toBeUndefined();
+    });
+
+    it('blocks the offerer after a decline until they move', () => {
+      const session = createSession();
+      session.offerDraw('w');
+      session.respondDraw(false);
+      expect(session.state.drawOffer).toBeUndefined();
+      expect(session.canOfferDraw('w')).toBe(false);
+      expect(session.canOfferDraw('b')).toBe(true);
+      session.submitHumanMove('e2e4');
+      expect(session.canOfferDraw('w')).toBe(true);
+    });
+
+    it('is withdrawn when the opponent moves instead of answering', () => {
+      const session = createSession();
+      session.submitHumanMove('e2e4');
+      session.offerDraw('w');
+      session.submitHumanMove('e7e5');
+      expect(session.state.drawOffer).toBeUndefined();
+      expect(session.canOfferDraw('w')).toBe(false);
+      session.submitHumanMove('g1f3');
+      expect(session.canOfferDraw('w')).toBe(true);
+    });
+
+    it('stays pending when the offering side moves', () => {
+      const session = createSession();
+      session.offerDraw('w');
+      session.submitHumanMove('e2e4');
+      expect(session.state.drawOffer).toBe('w');
+    });
+
+    it('allows only one pending offer', () => {
+      const session = createSession();
+      session.offerDraw('w');
+      expect(session.canOfferDraw('b')).toBe(false);
+      session.offerDraw('b');
+      expect(session.state.drawOffer).toBe('w');
+    });
+
+    it('keeps clocks running during an offer', () => {
+      const session = createSession();
+      session.submitHumanMove('e2e4');
+      session.offerDraw('w');
+      vi.advanceTimersByTime(2000);
+      expect(session.state.clock.bMs).toBe(598_000);
+    });
+  });
 });

@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { clock, dialog, drag, pieceOn, square, tap, tapMoves, waitForSession } from './helpers';
+import { clock, dialog, drag, pieceOn, square, startLocalGame, tap, tapMoves } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('./');
-  await waitForSession(page);
+  await startLocalGame(page, { orientation: 'Face-to-face' });
 });
 
 test('tapping a pawn shows its moves and tapping a target moves it', async ({ page }) => {
@@ -24,7 +24,7 @@ test('dragging moves a knight; an illegal drop returns it', async ({ page }) => 
   await expect(page.locator('.moves__san')).toHaveText(['Nf3']);
 
   await page.reload();
-  await waitForSession(page);
+  await startLocalGame(page);
   await drag(page, 'b1', 'b3');
   await expect(pieceOn(page, 'b1')).toHaveAttribute('data-piece', 'wn');
   await expect(pieceOn(page, 'b3')).toHaveCount(0);

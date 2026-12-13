@@ -1,8 +1,20 @@
 import { Clock, baseTimeMs, incrementMs } from '../core/clock';
 import { Game, START_FEN, type MoveRecord } from '../core/game';
-import { detectBoardOutcome, timeoutOutcome } from '../core/outcome';
+import {
+  agreementOutcome,
+  detectBoardOutcome,
+  resignationOutcome,
+  timeoutOutcome,
+} from '../core/outcome';
 import type { RandomSource } from '../core/random';
-import type { ClockSnapshot, Color, GameConfig, Outcome, UciMove } from '../core/types';
+import {
+  opposite,
+  type ClockSnapshot,
+  type Color,
+  type GameConfig,
+  type Outcome,
+  type UciMove,
+} from '../core/types';
 import { isAbortError, type PlayerController } from '../players/controller';
 import { HumanController } from '../players/human';
 
@@ -21,6 +33,9 @@ export interface SessionState {
   status: SessionStatus;
   outcome?: Outcome;
   inCheck: boolean;
+  /** The side with a pending draw offer (FR-22). */
+  drawOffer?: Color;
+  drawOfferBlocked: Record<Color, boolean>;
 }
 
 export interface SessionEvents {
@@ -53,6 +68,8 @@ export class GameSession {
   private outcome: Outcome | undefined;
   private clockStarted = false;
   private lowTimeWarned: Record<Color, boolean> = { w: false, b: false };
+  private drawOffer: Color | undefined;
+  private drawOfferBlocked: Record<Color, boolean> = { w: false, b: false };
   private request: AbortController | null = null;
   private flagTimer: ReturnType<typeof setTimeout> | null = null;
   private lowTimeTimer: ReturnType<typeof setTimeout> | null = null;
@@ -84,10 +101,12 @@ export class GameSession {
       clockStarted: this.clockStarted,
       status: this.status,
       inCheck: this.game.inCheck(),
+      drawOfferBlocked: { ...this.drawOfferBlocked },
     };
     const lastMove = this.game.lastMove;
     if (lastMove) state.lastMove = lastMove;
     if (this.outcome) state.outcome = this.outcome;
+    if (this.drawOffer) state.drawOffer = this.drawOffer;
     return state;
   }
 
@@ -125,6 +144,45 @@ export class GameSession {
     return this.applyMove(move);
   }
 
+  /** FR-21: vs Computer only the human may resign. */
+  canResign(color: Color): boolean {
+    return this.status === 'playing' && this.controllers[color].kind === 'human';
+  }
+
+  resign(color: Color): void {
+    if (!this.canResign(color)) return;
+    this.endGame(resignationOutcome(color));
+  }
+
+  /** FR-22: local games only; one pending offer; blocked after a withdrawn offer. */
+  canOfferDraw(color: Color): boolean {
+    return (
+      this.config.mode === 'local' &&
+      this.status === 'playing' &&
+      this.drawOffer === undefined &&
+      !this.drawOfferBlocked[color]
+    );
+  }
+
+  offerDraw(color: Color): void {
+    if (!this.canOfferDraw(color)) return;
+    this.drawOffer = color;
+    this.emitChange();
+  }
+
+  /** The opponent of the offering side accepts or declines. */
+  respondDraw(accept: boolean): void {
+    const offeredBy = this.drawOffer;
+    if (offeredBy === undefined || this.status !== 'playing') return;
+    if (accept) {
+      this.drawOffer = undefined;
+      this.endGame(agreementOutcome());
+      return;
+    }
+    this.withdrawDrawOffer();
+    this.emitChange();
+  }
+
   /** Re-checks the running clock; the UI calls this every frame as a guard. */
   checkTime(): void {
     if (this.status !== 'playing') return;
@@ -159,6 +217,8 @@ export class GameSession {
     this.outcome = undefined;
     this.clockStarted = false;
     this.lowTimeWarned = { w: false, b: false };
+    this.drawOffer = undefined;
+    this.drawOfferBlocked = { w: false, b: false };
     this.requestNextMove();
     this.emitChange();
   }
@@ -179,6 +239,8 @@ export class GameSession {
     this.cancelRequest();
     this.clock.switchAfterMove(record.color, incrementMs(this.config.timeControl), this.deps.now());
     this.clockStarted = true;
+    if (this.drawOffer === opposite(record.color)) this.withdrawDrawOffer();
+    this.drawOfferBlocked[record.color] = false;
     this.emit('move', record);
     const outcome = detectBoardOutcome(this.game);
     if (outcome) {
@@ -191,10 +253,18 @@ export class GameSession {
     return true;
   }
 
+  private withdrawDrawOffer(): void {
+    const offeredBy = this.drawOffer;
+    if (offeredBy === undefined) return;
+    this.drawOffer = undefined;
+    this.drawOfferBlocked[offeredBy] = true;
+  }
+
   private endGame(outcome: Outcome): void {
     if (this.status === 'over') return;
     this.status = 'over';
     this.outcome = outcome;
+    this.drawOffer = undefined;
     this.clock.stop(this.deps.now());
     this.cancelRequest();
     this.clearTimers();
