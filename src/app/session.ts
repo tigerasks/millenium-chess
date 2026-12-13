@@ -279,6 +279,7 @@ export class GameSession {
     const request = new AbortController();
     this.request = request;
     const ctx = {
+      startFen: this.game.startFen,
       fen: this.game.fen,
       movesUci: this.game.movesUci,
       myClockMs: this.clock.remaining(color, this.deps.now()),
