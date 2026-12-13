@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Eye of Wdjat">
+  <rect width="64" height="64" rx="12" fill="#1F3A6B"/>
+  <g fill="none" stroke="#D4AF37" stroke-linecap="round" stroke-linejoin="round">
+    <!-- brow -->
+    <path d="M10 17 Q30 8 54 15" stroke-width="4"/>
+    <!-- eye outline, extended at the outer corner -->
+    <path d="M8 30 Q26 16 44 26 L56 26" stroke-width="3.5"/>
+    <path d="M8 30 Q26 40 44 26" stroke-width="3.5"/>
+    <!-- vertical marking below the eye -->
+    <path d="M22 36 L20 52" stroke-width="3.5"/>
+    <!-- spiral tail -->
+    <path d="M30 36 Q36 48 46 48 Q52 47 51 41 Q50 37 46 38 Q43 40 46 43" stroke-width="3.5"/>
+  </g>
+  <circle cx="26" cy="28" r="5.5" fill="#D4AF37"/>
+</svg>
