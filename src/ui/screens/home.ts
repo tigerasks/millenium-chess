@@ -1,3 +1,5 @@
+import { ornament } from '../parts/ornaments';
+
 export interface HomeScreenDeps {
   hasSavedGame: boolean;
   onResume: () => void;
@@ -42,7 +44,14 @@ export function mount(root: HTMLElement, deps: HomeScreenDeps): () => void {
   }
   menu.append(button('Play a Friend', deps.onPlayFriend));
 
-  screen.append(emblem, title, subtitle, menu);
+  screen.append(
+    emblem,
+    ornament('zigzag', 'home__ornament'),
+    title,
+    subtitle,
+    ornament('lotus', 'home__ornament'),
+    menu,
+  );
   root.replaceChildren(screen);
   return () => screen.remove();
 }
