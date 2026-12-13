@@ -46,13 +46,30 @@ request. Pushes to `main` also build the site and deploy it.
 The build reads the sub-path from `VITE_BASE`, which the workflow sets to `/<repository>/`. To
 try it locally: `VITE_BASE=/millenium-chess/ npm run build && npm run preview`.
 
-## Adding piece art
+## Piece art
 
-The game runs with built-in placeholder tokens. To use real art:
+Every piece shows card art in a round medallion, with a gold (White) or bronze (Black) ring and a
+small chess-glyph badge. The default images in `public/pieces/` are the art-only ("cropped") card
+images from the [YGOPRODeck API](https://ygoprodeck.com/api-guide/), downloaded once, cropped
+square and resized to 320×320 JPEG:
 
-1. Put square images (at least 256×256 px; PNG, WebP or JPEG) in `public/pieces/`. File names
+| Piece  | White                  | Black                                      |
+| ------ | ---------------------- | ------------------------------------------ |
+| King   | Spirit of the Pharaoh¹ | Gravekeeper's Chief¹                       |
+| Queen  | Slifer the Sky Dragon  | The Winged Dragon of Ra                    |
+| Rook   | Dark Magician          | Lava Golem                                 |
+| Bishop | Dark Magician Girl     | Helpoemer                                  |
+| Knight | Gaia The Fierce Knight | Viser Des                                  |
+| Pawn   | Kuriboh                | Gravekeeper's Spy¹ (cropped to the figure) |
+
+¹ Stand-ins: Yami Yugi, Marik and the Ghouls aren't cards. The pieces keep their roster names
+(for example in screen-reader labels); only the pictures are stand-ins.
+
+To replace an image:
+
+1. Put a square image (at least 256×256 px; PNG, WebP or JPEG) in `public/pieces/`. File names
    may contain only letters, digits, `.`, `-` and `_`.
-2. In `public/pieces/manifest.json`, set `file` for each piece to its file name. The keys are
+2. In `public/pieces/manifest.json`, set `file` for the piece to its file name. The keys are
    `w`/`b` (White/Black) followed by `K Q R B N P`:
 
    ```json
@@ -61,9 +78,9 @@ The game runs with built-in placeholder tokens. To use real art:
 
 3. Rebuild (or reload the dev server) and deploy.
 
-Each piece then shows its art in a round medallion, with a gold (White) or bronze (Black) ring
-and a small chess-glyph badge. A piece whose `file` is `null` keeps the placeholder. So does a
-piece whose file is missing or fails to load; that case logs one console warning per piece.
+Set `file` to `null` to use the built-in placeholder token (a large chess glyph) instead. A file
+that is missing or fails to load also falls back to the placeholder and logs one console warning
+per piece.
 
 ## Real-device checklist
 
@@ -91,8 +108,9 @@ Choices made during the build that the documents left open:
 - **Menus in local games.** Each player area has its own ⋯ menu with Resign and Offer draw for
   that side, so a side can act when it isn't its turn. The action bar's ⋯ menu holds Export
   PGN, New game and Home, plus Resign in games against the computer.
-- **Face-to-face controls.** Black's compact controls (Undo, Pause, Sound, ⋯) sit inside its
-  rotated player area at the top.
+- **Face-to-face controls.** Black's compact controls (Undo, Pause, ⋯) sit inside its rotated
+  player area at the top. Sound is device-wide, so its toggle is only on the main action bar;
+  with it there, Black's label no longer fits on a phone.
 - **Landscape layout from 600 px.** The board-left, panel-right layout applies whenever the
   viewport is wider than it is tall and at least 600 px wide, not only from 900 px. Phones held
   sideways (e.g. 844×390) would otherwise get a 150 px board.
@@ -121,6 +139,8 @@ Choices made during the build that the documents left open:
 - [chess.js](https://github.com/jhlywa/chess.js), BSD-2-Clause.
 - [Cinzel](https://github.com/NDISCOVER/Cinzel-Font) font by Natanael Gama, SIL Open Font
   License 1.1, bundled via `@fontsource/cinzel`.
+- Card art: Yu-Gi-Oh! artwork © Kazuki Takahashi / Konami, art-only images obtained through the
+  [YGOPRODeck API](https://ygoprodeck.com/api-guide/).
 - The Eye of Wdjat emblem, ornaments and sounds were made for this project.
 
 ## License
