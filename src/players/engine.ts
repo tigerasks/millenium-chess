@@ -87,6 +87,9 @@ export class EngineController implements PlayerController {
   private staleBestMoves = 0;
   private searching = false;
   private cleanup: (() => void) | null = null;
+  /** Line handler of the request in progress, if any. */
+  private activeLine: ((line: string) => void) | null = null;
+  private readonly offEngine: () => void;
 
   constructor(
     private readonly engine: EngineClient,
@@ -94,6 +97,17 @@ export class EngineController implements PlayerController {
     private readonly deps: EngineControllerDeps,
   ) {
     this.method = engineMethod(rank.engine, engine.options);
+    // One permanent listener, so output of abandoned searches is discarded even when it arrives
+    // between requests.
+    this.offEngine = engine.onLine((line) => this.routeLine(line));
+  }
+
+  private routeLine(line: string): void {
+    if (this.staleBestMoves > 0) {
+      if (parseBestMove(line) !== undefined) this.staleBestMoves--;
+      return;
+    }
+    this.activeLine?.(line);
   }
 
   requestMove(ctx: MoveRequest, signal: AbortSignal): Promise<UciMove> {
@@ -123,7 +137,7 @@ export class EngineController implements PlayerController {
       const finish = (): void => {
         settled = true;
         for (const timer of timers) clearTimeout(timer);
-        offLine();
+        if (this.activeLine === onLine) this.activeLine = null;
         signal.removeEventListener('abort', onAbort);
         this.cleanup = null;
       };
@@ -163,10 +177,6 @@ export class EngineController implements PlayerController {
           }
           return;
         }
-        if (this.staleBestMoves > 0) {
-          this.staleBestMoves--;
-          return;
-        }
         this.searching = false;
         let move: UciMove | null = best;
         if (this.method.kind === 'weakened') {
@@ -189,7 +199,7 @@ export class EngineController implements PlayerController {
         reject(abortError());
       };
 
-      const offLine = this.engine.onLine(onLine);
+      this.activeLine = onLine;
       signal.addEventListener('abort', onAbort, { once: true });
       this.cleanup = onAbort;
 
@@ -218,5 +228,6 @@ export class EngineController implements PlayerController {
 
   dispose(): void {
     this.cleanup?.();
+    this.offEngine();
   }
 }
