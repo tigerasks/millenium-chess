@@ -511,3 +511,12 @@
 .choices--row .choice:has(.choice__input:focus-visible) {
   outline: 2px solid var(--gold);
 }
+
+.game--paused .board {
+  visibility: hidden;
+}
+
+.game--paused .game__board {
+  border-radius: 4px;
+  background: var(--panel);
+}

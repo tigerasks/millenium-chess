@@ -8,6 +8,7 @@ import {
 } from '../core/outcome';
 import type { RandomSource } from '../core/random';
 import { getRank } from '../core/ranks';
+import type { SavedGame } from '../core/storage';
 import {
   opposite,
   type ClockSnapshot,
@@ -41,6 +42,7 @@ export interface SessionState {
   drawOfferBlocked: Record<Color, boolean>;
   /** Board turned by the Flip button (FR-26, computer games only). */
   flipped: boolean;
+  paused: boolean;
 }
 
 export interface SessionEvents {
@@ -55,6 +57,13 @@ export interface SessionDeps {
   random: RandomSource;
   /** Required for games against the computer. */
   engine?: EngineClient | null;
+  /** Receives the game to save after each change, and a clear when it ends (FR-25). */
+  persist?: GamePersistence;
+}
+
+export interface GamePersistence {
+  save(game: Omit<SavedGame, 'savedAt'>): void;
+  clear(): void;
 }
 
 type Listener<K extends keyof SessionEvents> = (event: SessionEvents[K]) => void;
@@ -88,6 +97,9 @@ export class GameSession {
   private drawOffer: Color | undefined;
   private drawOfferBlocked: Record<Color, boolean> = { w: false, b: false };
   private flipped = false;
+  private paused = false;
+  /** Clock values just after each ply; index 0 is the starting position (02 §5.3). */
+  private clockSnapshots: ClockSnapshot[];
   private request: AbortController | null = null;
   private flagTimer: ReturnType<typeof setTimeout> | null = null;
   private lowTimeTimer: ReturnType<typeof setTimeout> | null = null;
@@ -100,11 +112,25 @@ export class GameSession {
     lowTime: new Set(),
   };
 
-  constructor(config: GameConfig, deps: SessionDeps) {
+  /** Starts a new game, or resumes `restore` in the paused state (FR-25). */
+  constructor(config: GameConfig, deps: SessionDeps, restore?: SavedGame) {
     this.config = config;
     this.deps = deps;
     this.game = new Game();
     this.clock = Clock.fromTimeControl(config.timeControl);
+    this.clockSnapshots = [this.clock.snapshot(deps.now())];
+    if (restore) {
+      const game = Game.fromMoves(restore.movesUci);
+      if (!game) throw new Error('Saved game contains an illegal move');
+      this.game = game;
+      this.clockSnapshots = restore.clockSnapshots.map((s) => ({ ...s }));
+      this.clock.restore(restore.currentClock);
+      this.clockStarted = restore.clockStarted;
+      this.lowTimeWarned = { ...restore.lowTimeWarned };
+      this.flipped = restore.flipped;
+      this.drawOfferBlocked = { ...restore.drawOfferBlocked };
+      this.paused = true;
+    }
     this.controllers = createControllers(config, deps);
   }
 
@@ -121,6 +147,7 @@ export class GameSession {
       inCheck: this.game.inCheck(),
       drawOfferBlocked: { ...this.drawOfferBlocked },
       flipped: this.flipped,
+      paused: this.paused,
     };
     const lastMove = this.game.lastMove;
     if (lastMove) state.lastMove = lastMove;
@@ -148,12 +175,16 @@ export class GameSession {
     this.started = true;
     this.requestNextMove();
     this.emitChange();
+    this.persist();
   }
 
   /** True when a human may move the side to move right now (FR-8). */
   canHumanMove(): boolean {
     return (
-      this.started && this.status === 'playing' && this.controllers[this.game.turn].kind === 'human'
+      this.started &&
+      this.status === 'playing' &&
+      !this.paused &&
+      this.controllers[this.game.turn].kind === 'human'
     );
   }
 
@@ -163,11 +194,70 @@ export class GameSession {
     return this.applyMove(move);
   }
 
+  /**
+   * FR-23: locally one move; vs Computer back to the human's turn, available once the human has
+   * moved.
+   */
+  canUndo(): boolean {
+    if (this.status !== 'playing' || this.game.plyCount === 0) return false;
+    if (this.config.mode === 'local') return true;
+    return this.game.history.some((m) => this.controllers[m.color].kind === 'human');
+  }
+
+  undo(): void {
+    if (!this.canUndo()) return;
+    this.cancelRequest();
+    this.clearTimers();
+    this.game.undo();
+    if (this.config.mode === 'computer') {
+      while (this.controllers[this.game.turn].kind !== 'human' && this.game.plyCount > 0) {
+        this.game.undo();
+      }
+    }
+    const ply = this.game.plyCount;
+    this.clockSnapshots.length = ply + 1;
+    this.clock.restore(this.clockSnapshots[ply] as ClockSnapshot);
+    this.clockStarted = ply > 0;
+    if (this.clockStarted && !this.paused) this.clock.start(this.game.turn, this.deps.now());
+    this.drawOffer = undefined;
+    this.scheduleTimers();
+    this.requestNextMove();
+    this.emitChange();
+    this.persist();
+  }
+
+  canPause(): boolean {
+    return this.status === 'playing' && !this.paused;
+  }
+
+  /** FR-24: freezes both clocks and cancels any computer search. */
+  pause(): void {
+    if (!this.canPause()) return;
+    this.paused = true;
+    this.clock.stop(this.deps.now());
+    this.cancelRequest();
+    this.clearTimers();
+    this.emitChange();
+    this.persist();
+  }
+
+  /** The side to move's clock continues; a computer to move starts a fresh search. */
+  resume(): void {
+    if (!this.paused || this.status !== 'playing') return;
+    this.paused = false;
+    if (this.clockStarted) this.clock.start(this.game.turn, this.deps.now());
+    this.scheduleTimers();
+    this.requestNextMove();
+    this.emitChange();
+    this.persist();
+  }
+
   /** FR-26: turns the board 180°; computer games only. */
   flip(): void {
     if (this.config.mode !== 'computer') return;
     this.flipped = !this.flipped;
     this.emitChange();
+    this.persist();
   }
 
   /** FR-21: vs Computer only the human may resign. */
@@ -207,6 +297,7 @@ export class GameSession {
     }
     this.withdrawDrawOffer();
     this.emitChange();
+    this.persist();
   }
 
   /** Re-checks the running clock; the UI calls this every frame as a guard. */
@@ -239,6 +330,7 @@ export class GameSession {
     this.game = new Game(fen);
     const base = baseTimeMs(this.config.timeControl);
     this.clock.restore({ wMs: base, bMs: base });
+    this.clockSnapshots = [{ wMs: base, bMs: base }];
     this.status = 'playing';
     this.outcome = undefined;
     this.clockStarted = false;
@@ -263,7 +355,9 @@ export class GameSession {
     const record = this.game.apply(move);
     if (!record) return false;
     this.cancelRequest();
-    this.clock.switchAfterMove(record.color, incrementMs(this.config.timeControl), this.deps.now());
+    const now = this.deps.now();
+    this.clock.switchAfterMove(record.color, incrementMs(this.config.timeControl), now);
+    this.clockSnapshots.push(this.clock.snapshot(now));
     this.clockStarted = true;
     if (this.drawOffer === opposite(record.color)) this.withdrawDrawOffer();
     this.drawOfferBlocked[record.color] = false;
@@ -276,7 +370,29 @@ export class GameSession {
     this.scheduleTimers();
     this.requestNextMove();
     this.emitChange();
+    this.persist();
     return true;
+  }
+
+  /** The game as saved: everything needed to resume it (02 §6). */
+  toSaved(): Omit<SavedGame, 'savedAt'> {
+    return {
+      schemaVersion: 1,
+      config: this.config,
+      movesUci: this.game.movesUci,
+      clockSnapshots: this.clockSnapshots.map((s) => ({ ...s })),
+      currentClock: this.clock.snapshot(this.deps.now()),
+      clockStarted: this.clockStarted,
+      lowTimeWarned: { ...this.lowTimeWarned },
+      flipped: this.flipped,
+      drawOfferBlocked: { ...this.drawOfferBlocked },
+    };
+  }
+
+  private persist(): void {
+    if (this.disposed || !this.deps.persist) return;
+    if (this.status === 'over') this.deps.persist.clear();
+    else this.deps.persist.save(this.toSaved());
   }
 
   private withdrawDrawOffer(): void {
@@ -296,10 +412,11 @@ export class GameSession {
     this.clearTimers();
     this.emit('gameOver', outcome);
     this.emitChange();
+    this.persist();
   }
 
   private requestNextMove(): void {
-    if (this.status !== 'playing' || this.disposed) return;
+    if (this.status !== 'playing' || this.paused || this.disposed) return;
     this.cancelRequest();
     const color = this.game.turn;
     const request = new AbortController();
