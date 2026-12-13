@@ -113,6 +113,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
       ? [{ id: 'flip', label: 'Flip board', icon: '\u21C5', onClick: () => session.flip() }]
       : []),
     { id: 'pause', label: 'Pause', icon: '\u275A\u275A', onClick: () => session.pause() },
+    { id: 'sound', label: 'Sound', icon: '\u266A', onClick: () => toggleMute() },
     { id: 'menu', label: 'Menu', icon: '\u22EF', onClick: () => openMainMenu() },
   ]);
 
@@ -243,6 +244,16 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     );
   }
 
+  function isMuted(): boolean {
+    return deps.sound?.muted ?? true;
+  }
+
+  function toggleMute(): void {
+    deps.sound?.setMuted(!isMuted());
+    extrasKey = '';
+    render(session.state);
+  }
+
   function openExport(): void {
     track(showExportDialog({ host: screen, getPgn: () => session.exportPgn(new Date()) }));
   }
@@ -273,7 +284,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
 
   function renderExtras(state: SessionState): void {
     if (!local) return;
-    const key = `${state.status}|${state.drawOffer ?? ''}|${session.canUndo()}|${session.canPause()}`;
+    const key = `${state.status}|${state.drawOffer ?? ''}|${session.canUndo()}|${session.canPause()}|${isMuted()}`;
     if (key === extrasKey) return;
     extrasKey = key;
     for (const color of ['w', 'b'] as const) {
@@ -294,7 +305,9 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
           (undo as HTMLButtonElement).disabled = !session.canUndo();
           const pause = iconButton('pause', 'Pause', '\u275A\u275A', () => session.pause());
           (pause as HTMLButtonElement).disabled = !session.canPause();
-          controls.push(undo, pause);
+          const sound = iconButton('sound', 'Sound', '\u266A', () => toggleMute());
+          sound.setAttribute('aria-pressed', String(!isMuted()));
+          controls.push(undo, pause, sound);
         }
         controls.push(
           iconButton('player-menu', `${SIDE_NAMES[color]} menu`, '\u22EF', () =>
@@ -349,6 +362,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     renderExtras(state);
     actionBar.setDisabled('undo', !session.canUndo());
     actionBar.setDisabled('pause', !session.canPause());
+    actionBar.setPressed('sound', !isMuted(), isMuted() ? 'Sound off' : 'Sound on');
     renderPause(state);
     moveList.update(state.history);
     if (state.runningClock !== null) startClockLoop();
