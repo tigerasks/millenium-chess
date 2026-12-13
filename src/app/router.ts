@@ -70,11 +70,13 @@ export class App {
         onBack: () => this.showHome(),
         onPlay: (setup) => {
           this.updatePrefs({ ...this.prefs, localSetup: setup });
-          this.startGame({
-            mode: 'local',
-            timeControl: setup.timeControl,
-            local: { orientation: setup.orientation },
-          });
+          this.confirmAbandon(() =>
+            this.startGame({
+              mode: 'local',
+              timeControl: setup.timeControl,
+              local: { orientation: setup.orientation },
+            }),
+          );
         },
       }),
     );
@@ -88,7 +90,7 @@ export class App {
         onBack: () => this.showHome(),
         onPlay: (setup) => {
           this.updatePrefs({ ...this.prefs, computerSetup: setup });
-          this.startComputerGame(setup);
+          this.confirmAbandon(() => this.startComputerGame(setup));
         },
       }),
     );
@@ -142,6 +144,39 @@ export class App {
     }
     if (saved.config.mode === 'computer' && !(await this.ensureEngine())) return;
     this.startGame(saved.config, saved);
+  }
+
+  /** FR-6: starting a new game while one is saved asks first. */
+  private confirmAbandon(start: () => void): void {
+    if (!loadGame(this.deps.store)) {
+      start();
+      return;
+    }
+    const handle = showDialog({
+      host: this.deps.root,
+      title: 'Abandon the current game?',
+      className: 'dialog--abandon',
+      actions: [
+        {
+          id: 'abandon',
+          label: 'Abandon',
+          primary: true,
+          onSelect: () => {
+            handle.close();
+            clearGame(this.deps.store);
+            start();
+          },
+        },
+        {
+          id: 'cancel',
+          label: 'Cancel',
+          onSelect: () => {
+            handle.close();
+            this.showHome();
+          },
+        },
+      ],
+    });
   }
 
   private readonly persistence: GamePersistence = {
