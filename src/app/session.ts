@@ -1,6 +1,6 @@
 import { Clock, baseTimeMs, incrementMs } from '../core/clock';
 import { Game, START_FEN, type MoveRecord } from '../core/game';
-import { detectBoardOutcome, timeoutOutcome } from '../core/outcome';
+import { detectBoardOutcome, resignationOutcome, timeoutOutcome } from '../core/outcome';
 import type { RandomSource } from '../core/random';
 import type { ClockSnapshot, Color, GameConfig, Outcome, UciMove } from '../core/types';
 import { isAbortError, type PlayerController } from '../players/controller';
@@ -123,6 +123,16 @@ export class GameSession {
   submitHumanMove(move: UciMove): boolean {
     if (!this.canHumanMove() || !this.game.isLegal(move)) return false;
     return this.applyMove(move);
+  }
+
+  /** FR-21: vs Computer only the human may resign. */
+  canResign(color: Color): boolean {
+    return this.status === 'playing' && this.controllers[color].kind === 'human';
+  }
+
+  resign(color: Color): void {
+    if (!this.canResign(color)) return;
+    this.endGame(resignationOutcome(color));
   }
 
   /** Re-checks the running clock; the UI calls this every frame as a guard. */
