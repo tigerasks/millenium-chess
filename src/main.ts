@@ -42,6 +42,7 @@ if (import.meta.env.VITE_TEST_HOOKS === '1') {
       setRandom: (next) => {
         random = next;
       },
+      failEngine: () => engineHost.start('missing-engine.js'),
     }),
   );
 }

@@ -7,6 +7,8 @@ export interface TestHooks {
   setRandomSeed(seed: number): void;
   setClock(wMs: number, bMs: number): void;
   loadPosition(fen: string): void;
+  /** Makes the engine (re)initialise from a missing script, so it fails (FR-33). */
+  failEngine(): void;
 }
 
 declare global {
@@ -18,6 +20,7 @@ declare global {
 export function installTestHooks(deps: {
   getSession: () => GameSession | null;
   setRandom: (random: RandomSource) => void;
+  failEngine: () => void;
 }): void {
   window.__mc = {
     get session() {
@@ -26,5 +29,6 @@ export function installTestHooks(deps: {
     setRandomSeed: (seed) => deps.setRandom(seededRandom(seed)),
     setClock: (wMs, bMs) => deps.getSession()?.setClock({ wMs, bMs }),
     loadPosition: (fen) => deps.getSession()?.loadPosition(fen),
+    failEngine: () => deps.failEngine(),
   };
 }
