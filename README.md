@@ -8,15 +8,15 @@ same device.
 
 Requires Node.js 22 or newer.
 
-| Command | Does |
-|---|---|
-| `npm ci` | install dependencies |
-| `npm run dev` | start the dev server |
-| `npm run build` | type-check and build into `dist/` |
-| `npm run preview` | serve `dist/` |
-| `npm test` | unit tests (Vitest) |
-| `npm run test:e2e` | end-to-end tests (Playwright, Chromium) |
-| `npm run lint` / `npm run format` / `npm run typecheck` | as named |
+| Command                                                 | Does                                    |
+| ------------------------------------------------------- | --------------------------------------- |
+| `npm ci`                                                | install dependencies                    |
+| `npm run dev`                                           | start the dev server                    |
+| `npm run build`                                         | type-check and build into `dist/`       |
+| `npm run preview`                                       | serve `dist/`                           |
+| `npm test`                                              | unit tests (Vitest)                     |
+| `npm run test:e2e`                                      | end-to-end tests (Playwright, Chromium) |
+| `npm run lint` / `npm run format` / `npm run typecheck` | as named                                |
 
 `dev` and `build` first run `scripts/copy-engine.mjs`, which copies the Stockfish lite
 single-threaded build into `public/engine/` (not committed).
