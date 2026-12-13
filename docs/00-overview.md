@@ -14,7 +14,7 @@
 
 **Not in v1:** online multiplayer (the architecture leaves room for it), hints or analysis, accounts. The full list is in `01-product-spec.md` §3.
 
-**Piece art** is supplied by the owner after the build. Until then the app runs on built-in placeholder tokens (`02-technical-design.md` §9).
+**Piece art** ships as art-only card images from the YGOPRODeck API (`decisions.md` D-30); the owner can replace any of them. Pieces without art fall back to built-in placeholder tokens (`02-technical-design.md` §9).
 
 ## Documents — read in this order
 

@@ -8,14 +8,33 @@ const TEST_PNG = Buffer.from(
   'base64',
 );
 
+/** Serves the shipped manifest with every piece on placeholders except the white queen. */
 async function useManifest(page: Page, wQFile: string): Promise<void> {
   await page.route('**/pieces/manifest.json', async (route) => {
     const response = await route.fetch();
     const manifest = (await response.json()) as Record<string, { name: string; file: unknown }>;
+    for (const entry of Object.values(manifest)) entry.file = null;
     manifest['wQ'] = { name: 'Slifer the Sky Dragon', file: wQFile };
     await route.fulfill({ response, json: manifest });
   });
 }
+
+test('every piece shows the shipped card art', async ({ page }) => {
+  await page.goto('./');
+  await startLocalGame(page, { orientation: 'Face-to-face' });
+  await expect(page.locator('.board .token')).toHaveCount(32);
+  await expect(page.locator('.board .token--placeholder')).toHaveCount(0);
+  await expect(page.locator('.board .token__badge')).toHaveCount(32);
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll<HTMLImageElement>('.board img.token__art')].every(
+      (img) => img.complete && img.naturalWidth > 0,
+    ),
+  );
+  await expect(pieceOn(page, 'e8').locator('img.token__art')).toHaveAttribute(
+    'src',
+    /pieces\/gravekeepers-chief\.jpg$/,
+  );
+});
 
 test('the white queen shows supplied art with a gold ring and badge', async ({ page }) => {
   await useManifest(page, 'test-queen.png');

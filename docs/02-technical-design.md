@@ -28,7 +28,7 @@ Pin exact dependency versions through the committed lockfile (`package-lock.json
 - runtime requests to third-party CDNs; every asset is served from the site itself;
 - multi-threaded Stockfish, `SharedArrayBuffer`, or any feature needing COOP/COEP headers (GitHub Pages can't send them);
 - service workers;
-- downloading, scraping or generating card art or official Yu-Gi-Oh! assets. Piece art is supplied by the owner (§9).
+- downloading, scraping or generating card art or official Yu-Gi-Oh! assets, except the one-off download of the default piece art described in §9 (`decisions.md` D-30).
 
 ## 2. Licensing
 
@@ -337,7 +337,7 @@ Size the board with `min(100vw - 16px, 100dvh - <sum of the other rows>)`.
 
 ## 9. Piece art pipeline
 
-`public/pieces/manifest.json` ships with every `file` set to `null`. The owner adds image files later and fills in their names.
+`public/pieces/manifest.json` ships pointing at the default art in `public/pieces/`: the art-only ("cropped") card images from the YGOPRODeck API, cropped square and resized to 320×320 JPEG (`decisions.md` D-30). The owner can replace any file or set an entry's `file` to `null` to use the placeholder.
 
 ```json
 {

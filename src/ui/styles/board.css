@@ -91,7 +91,7 @@
 }
 
 .board__coord--file {
-  right: 6%;
+  left: 6%;
   bottom: 4%;
 }
 
@@ -106,9 +106,9 @@
 
 /* In a turned board, place labels so they land at the visual bottom/left after rotation. */
 .board--turned .board__coord--file {
-  right: auto;
+  left: auto;
   bottom: auto;
-  left: 6%;
+  right: 6%;
   top: 4%;
 }
 
