@@ -88,6 +88,8 @@ export class GameSession {
   private drawOffer: Color | undefined;
   private drawOfferBlocked: Record<Color, boolean> = { w: false, b: false };
   private flipped = false;
+  /** Clock values just after each ply; index 0 is the starting position (02 §5.3). */
+  private clockSnapshots: ClockSnapshot[];
   private request: AbortController | null = null;
   private flagTimer: ReturnType<typeof setTimeout> | null = null;
   private lowTimeTimer: ReturnType<typeof setTimeout> | null = null;
@@ -105,6 +107,7 @@ export class GameSession {
     this.deps = deps;
     this.game = new Game();
     this.clock = Clock.fromTimeControl(config.timeControl);
+    this.clockSnapshots = [this.clock.snapshot(deps.now())];
     this.controllers = createControllers(config, deps);
   }
 
@@ -161,6 +164,37 @@ export class GameSession {
   submitHumanMove(move: UciMove): boolean {
     if (!this.canHumanMove() || !this.game.isLegal(move)) return false;
     return this.applyMove(move);
+  }
+
+  /**
+   * FR-23: locally one move; vs Computer back to the human's turn, available once the human has
+   * moved.
+   */
+  canUndo(): boolean {
+    if (this.status !== 'playing' || this.game.plyCount === 0) return false;
+    if (this.config.mode === 'local') return true;
+    return this.game.history.some((m) => this.controllers[m.color].kind === 'human');
+  }
+
+  undo(): void {
+    if (!this.canUndo()) return;
+    this.cancelRequest();
+    this.clearTimers();
+    this.game.undo();
+    if (this.config.mode === 'computer') {
+      while (this.controllers[this.game.turn].kind !== 'human' && this.game.plyCount > 0) {
+        this.game.undo();
+      }
+    }
+    const ply = this.game.plyCount;
+    this.clockSnapshots.length = ply + 1;
+    this.clock.restore(this.clockSnapshots[ply] as ClockSnapshot);
+    this.clockStarted = ply > 0;
+    if (this.clockStarted) this.clock.start(this.game.turn, this.deps.now());
+    this.drawOffer = undefined;
+    this.scheduleTimers();
+    this.requestNextMove();
+    this.emitChange();
   }
 
   /** FR-26: turns the board 180°; computer games only. */
@@ -239,6 +273,7 @@ export class GameSession {
     this.game = new Game(fen);
     const base = baseTimeMs(this.config.timeControl);
     this.clock.restore({ wMs: base, bMs: base });
+    this.clockSnapshots = [{ wMs: base, bMs: base }];
     this.status = 'playing';
     this.outcome = undefined;
     this.clockStarted = false;
@@ -263,7 +298,9 @@ export class GameSession {
     const record = this.game.apply(move);
     if (!record) return false;
     this.cancelRequest();
-    this.clock.switchAfterMove(record.color, incrementMs(this.config.timeControl), this.deps.now());
+    const now = this.deps.now();
+    this.clock.switchAfterMove(record.color, incrementMs(this.config.timeControl), now);
+    this.clockSnapshots.push(this.clock.snapshot(now));
     this.clockStarted = true;
     if (this.drawOffer === opposite(record.color)) this.withdrawDrawOffer();
     this.drawOfferBlocked[record.color] = false;
