@@ -39,6 +39,8 @@ export interface SessionState {
   /** The side with a pending draw offer (FR-22). */
   drawOffer?: Color;
   drawOfferBlocked: Record<Color, boolean>;
+  /** Board turned by the Flip button (FR-26, computer games only). */
+  flipped: boolean;
 }
 
 export interface SessionEvents {
@@ -85,6 +87,7 @@ export class GameSession {
   private lowTimeWarned: Record<Color, boolean> = { w: false, b: false };
   private drawOffer: Color | undefined;
   private drawOfferBlocked: Record<Color, boolean> = { w: false, b: false };
+  private flipped = false;
   private request: AbortController | null = null;
   private flagTimer: ReturnType<typeof setTimeout> | null = null;
   private lowTimeTimer: ReturnType<typeof setTimeout> | null = null;
@@ -117,6 +120,7 @@ export class GameSession {
       status: this.status,
       inCheck: this.game.inCheck(),
       drawOfferBlocked: { ...this.drawOfferBlocked },
+      flipped: this.flipped,
     };
     const lastMove = this.game.lastMove;
     if (lastMove) state.lastMove = lastMove;
@@ -157,6 +161,13 @@ export class GameSession {
   submitHumanMove(move: UciMove): boolean {
     if (!this.canHumanMove() || !this.game.isLegal(move)) return false;
     return this.applyMove(move);
+  }
+
+  /** FR-26: turns the board 180°; computer games only. */
+  flip(): void {
+    if (this.config.mode !== 'computer') return;
+    this.flipped = !this.flipped;
+    this.emitChange();
   }
 
   /** FR-21: vs Computer only the human may resign. */
