@@ -1,3 +1,4 @@
+import type { SoundPlayer } from '../audio/sounds';
 import type { RandomSource } from '../core/random';
 import {
   clearGame,
@@ -13,7 +14,7 @@ import type { Color, GameConfig } from '../core/types';
 import type { EngineClient } from '../engine/worker-client';
 import type { ArtSource } from '../ui/board/tokens';
 import { showDialog } from '../ui/parts/dialogs';
-import { mount as mountGame } from '../ui/screens/game';
+import { mount as mountGame, type SoundControl } from '../ui/screens/game';
 import { mount as mountHome } from '../ui/screens/home';
 import { mount as mountSetupComputer } from '../ui/screens/setup-computer';
 import { mount as mountSetupLocal } from '../ui/screens/setup-local';
@@ -31,6 +32,7 @@ export interface AppDeps {
   engineHost: EngineHost;
   /** Page URL without query string (PGN Site tag). */
   site: string;
+  sound: SoundPlayer;
 }
 
 export const ENGINE_FAILED_MESSAGE = "The computer opponent couldn't load on this device.";
@@ -42,10 +44,23 @@ export class App {
   private prefs: Prefs;
   private storageWarned = false;
   private engine: EngineClient | null = null;
+  private readonly soundControl: SoundControl;
   screen: ScreenName = 'home';
 
   constructor(private readonly deps: AppDeps) {
     this.prefs = loadPrefs(deps.store);
+    const sound = deps.sound;
+    sound.muted = this.prefs.muted;
+    this.soundControl = {
+      get muted() {
+        return sound.muted;
+      },
+      setMuted: (muted) => {
+        sound.muted = muted;
+        this.updatePrefs({ ...this.prefs, muted });
+      },
+      play: (event) => sound.play(event),
+    };
   }
 
   get currentSession(): GameSession | null {
@@ -218,6 +233,7 @@ export class App {
       mountGame(root, {
         session,
         art: this.deps.art,
+        sound: this.soundControl,
         onRematch: () =>
           computer
             ? this.startComputerGame({

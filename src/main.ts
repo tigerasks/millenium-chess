@@ -4,6 +4,7 @@ import './ui/styles/board.css';
 import './ui/styles/screens.css';
 import { EngineHost } from './app/engine-host';
 import { App } from './app/router';
+import { SoundPlayer } from './audio/sounds';
 import type { RandomSource } from './core/random';
 import type { KeyValueStore } from './core/storage';
 import { NO_ART } from './ui/board/tokens';
@@ -25,6 +26,12 @@ function browserStore(): KeyValueStore {
 const engineHost = new EngineHost(import.meta.env.BASE_URL);
 engineHost.start();
 
+// FR-30: one AudioContext, created and resumed on the first user gesture.
+const sound = new SoundPlayer(false);
+const unlockAudio = (): void => sound.unlock();
+document.addEventListener('pointerdown', unlockAudio, { once: true, capture: true });
+document.addEventListener('keydown', unlockAudio, { once: true, capture: true });
+
 const app = new App({
   root,
   store: browserStore(),
@@ -33,6 +40,7 @@ const app = new App({
   art: NO_ART,
   engineHost,
   site: `${window.location.origin}${window.location.pathname}`,
+  sound,
 });
 app.showHome();
 
