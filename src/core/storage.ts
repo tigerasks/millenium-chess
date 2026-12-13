@@ -1,6 +1,17 @@
+import { Game } from './game';
+import { detectBoardOutcome } from './outcome';
 import { DEFAULT_RANK, isRankId } from './ranks';
 import { DEFAULT_TIME_CONTROL, isTimeControl } from './time-control';
-import type { ColourChoice, Orientation, RankId, TimeControl } from './types';
+import type {
+  ClockSnapshot,
+  Color,
+  ColourChoice,
+  GameConfig,
+  Orientation,
+  RankId,
+  TimeControl,
+  UciMove,
+} from './types';
 
 /** The subset of the Web Storage API we use; injected so this module stays pure. */
 export interface KeyValueStore {
@@ -106,4 +117,114 @@ export function loadPrefs(store: KeyValueStore): Prefs {
 
 export function savePrefs(store: KeyValueStore, prefs: Prefs): boolean {
   return writeJson(store, PREFS_KEY, prefs);
+}
+
+export const GAME_KEY = 'millennium-chess/v1/game';
+
+export interface SavedGame {
+  schemaVersion: 1;
+  /** humanColor is already resolved when the colour choice was Random. */
+  config: GameConfig;
+  movesUci: UciMove[];
+  /** Clock values just after each ply; index 0 is the starting base time. */
+  clockSnapshots: ClockSnapshot[];
+  /** Live values at save time, with the running side's elapsed time deducted. */
+  currentClock: ClockSnapshot;
+  /** False until White's first move. */
+  clockStarted: boolean;
+  lowTimeWarned: { w: boolean; b: boolean };
+  flipped: boolean;
+  drawOfferBlocked: { w: boolean; b: boolean };
+  /** ISO 8601. */
+  savedAt: string;
+}
+
+function isBoolPair(value: unknown): value is { w: boolean; b: boolean } {
+  return isRecord(value) && typeof value['w'] === 'boolean' && typeof value['b'] === 'boolean';
+}
+
+function isClockSnapshot(value: unknown): value is ClockSnapshot {
+  return (
+    isRecord(value) &&
+    typeof value['wMs'] === 'number' &&
+    typeof value['bMs'] === 'number' &&
+    Number.isFinite(value['wMs']) &&
+    Number.isFinite(value['bMs']) &&
+    value['wMs'] >= 0 &&
+    value['bMs'] >= 0
+  );
+}
+
+function isColor(value: unknown): value is Color {
+  return value === 'w' || value === 'b';
+}
+
+export function isGameConfig(value: unknown): value is GameConfig {
+  if (!isRecord(value) || !isTimeControl(value['timeControl'])) return false;
+  if (value['mode'] === 'computer') {
+    const computer = value['computer'];
+    return (
+      isRecord(computer) &&
+      isRankId(computer['rank']) &&
+      isColor(computer['humanColor']) &&
+      isColourChoice(computer['colourChoice'])
+    );
+  }
+  if (value['mode'] === 'local') {
+    const local = value['local'];
+    return isRecord(local) && isOrientation(local['orientation']);
+  }
+  return false;
+}
+
+export function isSavedGameShape(value: unknown): value is SavedGame {
+  if (!isRecord(value)) return false;
+  const moves = value['movesUci'];
+  const snapshots = value['clockSnapshots'];
+  return (
+    value['schemaVersion'] === 1 &&
+    isGameConfig(value['config']) &&
+    Array.isArray(moves) &&
+    moves.every((m) => typeof m === 'string') &&
+    Array.isArray(snapshots) &&
+    snapshots.length === moves.length + 1 &&
+    snapshots.every(isClockSnapshot) &&
+    isClockSnapshot(value['currentClock']) &&
+    typeof value['clockStarted'] === 'boolean' &&
+    isBoolPair(value['lowTimeWarned']) &&
+    typeof value['flipped'] === 'boolean' &&
+    isBoolPair(value['drawOfferBlocked']) &&
+    typeof value['savedAt'] === 'string'
+  );
+}
+
+/**
+ * Loads the in-progress game. Anything unreadable, of another schema version, containing an
+ * illegal move, or already finished is removed and null returned (FR-25).
+ */
+export function loadGame(store: KeyValueStore): SavedGame | null {
+  const data = readJson(store, GAME_KEY);
+  if (data === null) return null;
+  if (!isSavedGameShape(data)) {
+    removeKey(store, GAME_KEY);
+    return null;
+  }
+  const game = Game.fromMoves(data.movesUci);
+  if (!game || detectBoardOutcome(game) !== null) {
+    removeKey(store, GAME_KEY);
+    return null;
+  }
+  return data;
+}
+
+export function saveGame(
+  store: KeyValueStore,
+  game: Omit<SavedGame, 'savedAt'>,
+  savedAt: Date,
+): boolean {
+  return writeJson(store, GAME_KEY, { ...game, savedAt: savedAt.toISOString() });
+}
+
+export function clearGame(store: KeyValueStore): void {
+  removeKey(store, GAME_KEY);
 }
