@@ -4,6 +4,7 @@ import './ui/styles/tokens.css';
 import './ui/styles/base.css';
 import './ui/styles/board.css';
 import './ui/styles/screens.css';
+import './ui/styles/ornaments.css';
 import { EngineHost } from './app/engine-host';
 import { App } from './app/router';
 import { SoundPlayer } from './audio/sounds';
