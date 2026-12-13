@@ -81,3 +81,8 @@ button:disabled {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.btn--large {
+  min-height: 52px;
+  font-size: 18px;
+}
