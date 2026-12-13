@@ -18,7 +18,8 @@
     "test:e2e": "VITE_TEST_HOOKS=1 npm run build && playwright test",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "ladder-check": "node scripts/ladder-check.mjs"
   },
   "dependencies": {
     "@fontsource/cinzel": "5.3.1",

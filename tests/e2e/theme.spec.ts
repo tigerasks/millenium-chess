@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { pieceOn, startLocalGame, tap, tapMoves } from './helpers';
 
 // 1×1 opaque PNG, served in place of owner-supplied art.

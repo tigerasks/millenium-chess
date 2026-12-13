@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { startComputerGame, startLocalGame, tapMoves } from './helpers';
 
 test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
