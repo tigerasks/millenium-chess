@@ -1,0 +1,229 @@
+.board {
+  position: relative;
+  width: var(--board-size, 100%);
+  aspect-ratio: 1;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 2px var(--gold),
+    0 0 0 5px var(--bronze),
+    0 6px 18px var(--shadow);
+  transition: transform var(--turn-ms) ease-in-out;
+}
+
+.board--turned {
+  transform: rotate(180deg);
+}
+
+.board__squares {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.board__square {
+  position: relative;
+  container-type: size;
+}
+
+.board__square--light {
+  background: var(--sq-light);
+  color: var(--sq-dark);
+}
+
+.board__square--dark {
+  background: var(--sq-dark);
+  color: var(--sq-light);
+}
+
+.board__square--last::before,
+.board__square--selected::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold-soft);
+}
+
+.board__square--selected::before {
+  box-shadow: inset 0 0 0 3px var(--gold);
+}
+
+.board__square--check::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--check-glow) 0%, transparent 70%);
+}
+
+.board__marker {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.board__marker--dot {
+  inset: 36%;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.8;
+}
+
+.board__marker--ring {
+  inset: 3%;
+  border-radius: 50%;
+  border: 4px solid var(--gold);
+}
+
+.board__coord {
+  position: absolute;
+  font-size: 18cqh;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  transition: transform var(--turn-ms) ease-in-out;
+}
+
+.board__coord--file {
+  right: 6%;
+  bottom: 4%;
+}
+
+.board__coord--rank {
+  left: 6%;
+  top: 5%;
+}
+
+.board--turned .board__coord {
+  transform: rotate(180deg);
+}
+
+/* In a turned board, place labels so they land at the visual bottom/left after rotation. */
+.board--turned .board__coord--file {
+  right: auto;
+  bottom: auto;
+  left: 6%;
+  top: 4%;
+}
+
+.board--turned .board__coord--rank {
+  left: auto;
+  top: auto;
+  right: 6%;
+  bottom: 5%;
+}
+
+.board__pieces {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Piece tokens */
+
+.token {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12.5%;
+  height: 12.5%;
+  container-type: size;
+  z-index: 3;
+  transition: transform var(--move-ms) ease-out;
+}
+
+.token--dragging {
+  transition: none;
+  z-index: 10;
+}
+
+.token__body {
+  position: absolute;
+  inset: 0;
+  transition: rotate var(--turn-ms) ease-in-out;
+}
+
+.token--dragging .token__body {
+  scale: 1.15;
+}
+
+.board--turned .token__body,
+.token--upside-down .token__body {
+  rotate: 180deg;
+}
+
+.board--turned .token--upside-down .token__body {
+  rotate: 0deg;
+}
+
+.token__disc {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 4px var(--shadow);
+}
+
+.token--b .token__disc {
+  border-color: var(--bronze-edge);
+}
+
+.token__art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.token__glyph {
+  font-size: 60cqh;
+  line-height: 1;
+  font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', var(--font-body);
+}
+
+.token--placeholder.token--w .token__disc {
+  background: radial-gradient(circle at 35% 30%, var(--ivory) 0%, var(--gold) 75%);
+  color: var(--ink);
+}
+
+.token--placeholder.token--b .token__disc {
+  background: radial-gradient(circle at 35% 30%, var(--bronze-edge) 0%, var(--bronze) 75%);
+  color: var(--ivory);
+}
+
+.token__badge {
+  position: absolute;
+  right: 2%;
+  bottom: 2%;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22cqh;
+  line-height: 1;
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.token--b .token__badge {
+  background: var(--bronze);
+  color: var(--ivory);
+  box-shadow: 0 0 0 1px var(--bronze-edge);
+}
+
+/* Small tokens in captured-piece rows and pickers */
+
+.token--static {
+  position: relative;
+  transition: none;
+  z-index: auto;
+}
