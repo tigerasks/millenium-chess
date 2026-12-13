@@ -98,6 +98,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
 
   const moveList = new MoveList();
   const actionBar = new ActionBar([
+    { id: 'undo', label: 'Undo', icon: '\u21B6', onClick: () => session.undo() },
     ...(computer
       ? [{ id: 'flip', label: 'Flip board', icon: '\u21C5', onClick: () => session.flip() }]
       : []),
@@ -256,7 +257,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
 
   function renderExtras(state: SessionState): void {
     if (!local) return;
-    const key = `${state.status}|${state.drawOffer ?? ''}`;
+    const key = `${state.status}|${state.drawOffer ?? ''}|${session.canUndo()}`;
     if (key === extrasKey) return;
     extrasKey = key;
     for (const color of ['w', 'b'] as const) {
@@ -270,9 +271,19 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
           textButton('decline-draw', 'Decline', () => session.respondDraw(false)),
         );
       } else {
-        area.extra.replaceChildren(
-          iconButton('player-menu', `${SIDE_NAMES[color]} menu`, '⋯', () => openPlayerMenu(color)),
+        const controls: HTMLElement[] = [];
+        // FR-27: the far player gets its own compact controls in face-to-face mode.
+        if (faceToFace && color === 'b') {
+          const undo = iconButton('undo', 'Undo', '\u21B6', () => session.undo());
+          (undo as HTMLButtonElement).disabled = !session.canUndo();
+          controls.push(undo);
+        }
+        controls.push(
+          iconButton('player-menu', `${SIDE_NAMES[color]} menu`, '\u22EF', () =>
+            openPlayerMenu(color),
+          ),
         );
+        area.extra.replaceChildren(...controls);
       }
     }
   }
@@ -317,6 +328,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     renderBoard(state);
     renderPlayers(state);
     renderExtras(state);
+    actionBar.setDisabled('undo', !session.canUndo());
     moveList.update(state.history);
     if (state.runningClock !== null) startClockLoop();
   }
