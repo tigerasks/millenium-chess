@@ -1,6 +1,7 @@
 import type { GameSession, SessionState } from '../../app/session';
 import { capturedPieces, materialLead } from '../../core/material';
-import { SIDE_NAMES } from '../../core/roster';
+import { getRank } from '../../core/ranks';
+import { ROSTER, SIDE_NAMES } from '../../core/roster';
 import { opposite, type Color, type Outcome, type Square } from '../../core/types';
 import { BoardView } from '../board/board';
 import { BoardInput } from '../board/input';
@@ -64,15 +65,24 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   const local = config.mode === 'local';
   const faceToFace = local && config.local?.orientation === 'face-to-face';
   const passAndPlay = local && config.local?.orientation === 'pass-and-play';
+  const computer = config.mode === 'computer' ? config.computer : undefined;
 
   const screen = document.createElement('div');
   screen.className = 'game';
   screen.dataset['mode'] = config.mode;
   if (config.local) screen.dataset['orientation'] = config.local.orientation;
 
+  /** FR-35: "Yugi"/"Marik" locally; "You" and e.g. "Marik · Duelist (900)" vs Computer. */
+  function labelFor(color: Color): string {
+    if (!computer) return SIDE_NAMES[color];
+    if (color === computer.humanColor) return 'You';
+    const rank = getRank(computer.rank);
+    return `${ROSTER[color].k} \u00B7 ${rank.name} (${rank.rating})`;
+  }
+
   const areas: Record<Color, PlayerArea> = {
-    w: new PlayerArea('w', SIDE_NAMES.w, art),
-    b: new PlayerArea('b', SIDE_NAMES.b, art),
+    w: new PlayerArea('w', labelFor('w'), art),
+    b: new PlayerArea('b', labelFor('b'), art),
   };
   if (faceToFace) areas.b.element.classList.add('player--rotated');
 
@@ -88,13 +98,23 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
 
   const moveList = new MoveList();
   const actionBar = new ActionBar([
-    { id: 'menu', label: 'Menu', icon: '⋯', onClick: () => openMainMenu() },
+    ...(computer
+      ? [{ id: 'flip', label: 'Flip board', icon: '\u21C5', onClick: () => session.flip() }]
+      : []),
+    { id: 'menu', label: 'Menu', icon: '\u22EF', onClick: () => openMainMenu() },
   ]);
 
   screen.append(topSlot, boardWrap, bottomSlot, moveList.element, actionBar.element);
   root.replaceChildren(screen);
 
-  let bottomColor: Color = passAndPlay ? session.state.turn : 'w';
+  /** Colour at the bottom of the screen, before any manual flip. */
+  function baseBottomColor(): Color {
+    if (computer)
+      return session.state.flipped ? opposite(computer.humanColor) : computer.humanColor;
+    return passAndPlay ? session.state.turn : 'w';
+  }
+
+  let bottomColor: Color = baseBottomColor();
   let picker: PromotionPicker | null = null;
   let gameOverDialog: DialogHandle | null = null;
   let banner: HTMLElement | null = null;
@@ -216,6 +236,16 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
         host: screen,
         title: 'Menu',
         items: [
+          ...(computer
+            ? [
+                {
+                  id: 'resign',
+                  label: 'Resign',
+                  disabled: !session.canResign(computer.humanColor),
+                  onSelect: () => confirmResign(computer.humanColor),
+                },
+              ]
+            : []),
           { id: 'export-pgn', label: 'Export PGN', disabled: true, onSelect: () => {} },
           { id: 'new-game', label: 'New game', onSelect: () => deps.onNewGame() },
           { id: 'home', label: 'Home', onSelect: () => deps.onHome() },
@@ -279,6 +309,10 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
       (!session.canHumanMove() || state.turn !== session.position.pieceAt(input.selected)?.color)
     ) {
       input.clear();
+    }
+    if (computer && baseBottomColor() !== bottomColor) {
+      bottomColor = baseBottomColor();
+      placeAreas();
     }
     renderBoard(state);
     renderPlayers(state);
