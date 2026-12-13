@@ -1,5 +1,13 @@
 import type { RandomSource } from '../core/random';
-import { loadPrefs, savePrefs, type KeyValueStore, type Prefs } from '../core/storage';
+import {
+  clearGame,
+  loadPrefs,
+  saveGame,
+  savePrefs,
+  type KeyValueStore,
+  type Prefs,
+  type SavedGame,
+} from '../core/storage';
 import type { Color, GameConfig } from '../core/types';
 import type { EngineClient } from '../engine/worker-client';
 import type { ArtSource } from '../ui/board/tokens';
@@ -9,7 +17,7 @@ import { mount as mountHome } from '../ui/screens/home';
 import { mount as mountSetupComputer } from '../ui/screens/setup-computer';
 import { mount as mountSetupLocal } from '../ui/screens/setup-local';
 import type { EngineHost } from './engine-host';
-import { GameSession } from './session';
+import { GameSession, type GamePersistence } from './session';
 
 export type ScreenName = 'home' | 'setup-local' | 'setup-computer' | 'game';
 
@@ -87,13 +95,22 @@ export class App {
 
   /** FR-33: wait for the engine; offer local play if it could not load. */
   private async openComputer(): Promise<void> {
+    if (await this.ensureEngine()) this.showSetupComputer();
+  }
+
+  /** Resolves true once the engine is ready; otherwise shows the FR-33 message on Home. */
+  private async ensureEngine(): Promise<boolean> {
     const engine = await this.deps.engineHost.ready();
-    if (this.screen !== 'home') return;
+    if (this.screen !== 'home') return false;
     if (engine) {
       this.engine = engine;
-      this.showSetupComputer();
-      return;
+      return true;
     }
+    this.showEngineFailed();
+    return false;
+  }
+
+  private showEngineFailed(): void {
     const handle = showDialog({
       host: this.deps.root,
       title: 'Computer unavailable',
@@ -115,6 +132,13 @@ export class App {
     });
   }
 
+  private readonly persistence: GamePersistence = {
+    save: (game) => {
+      if (!saveGame(this.deps.store, game, new Date())) this.warnStorage();
+    },
+    clear: () => clearGame(this.deps.store),
+  };
+
   /** Resolves a Random colour choice afresh for every game, including rematches. */
   private startComputerGame(setup: Prefs['computerSetup']): void {
     const humanColor: Color =
@@ -126,13 +150,18 @@ export class App {
     });
   }
 
-  startGame(config: GameConfig): void {
+  startGame(config: GameConfig, restore?: SavedGame): void {
     this.endSession();
-    const session = new GameSession(config, {
-      now: this.deps.now,
-      random: this.deps.random,
-      engine: config.mode === 'computer' ? this.engine : null,
-    });
+    const session = new GameSession(
+      config,
+      {
+        now: this.deps.now,
+        random: this.deps.random,
+        engine: config.mode === 'computer' ? this.engine : null,
+        persist: this.persistence,
+      },
+      restore,
+    );
     this.session = session;
     const computer = config.computer;
     this.mount('game', (root) =>
@@ -156,10 +185,13 @@ export class App {
 
   private updatePrefs(prefs: Prefs): void {
     this.prefs = prefs;
-    if (!savePrefs(this.deps.store, prefs) && !this.storageWarned) {
-      this.storageWarned = true;
-      console.warn('Local storage is unavailable; settings and games will not be saved.');
-    }
+    if (!savePrefs(this.deps.store, prefs)) this.warnStorage();
+  }
+
+  private warnStorage(): void {
+    if (this.storageWarned) return;
+    this.storageWarned = true;
+    console.warn('Local storage is unavailable; settings and games will not be saved.');
   }
 
   private mount(screen: ScreenName, mountFn: (root: HTMLElement) => () => void): void {
@@ -170,7 +202,9 @@ export class App {
     window.scrollTo(0, 0);
   }
 
+  /** Leaving a game pauses it first, so the saved clocks are current. */
   private endSession(): void {
+    this.session?.pause();
     this.session?.dispose();
     this.session = null;
   }
