@@ -445,12 +445,22 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     session.on('gameOver', showGameOver),
   ];
 
+  // FR-24: pause when the page is hidden (screen locked, tab switched, app backgrounded).
+  const pauseIfHidden = (): void => {
+    if (document.visibilityState === 'hidden') session.pause();
+  };
+  const pauseOnHide = (): void => session.pause();
+  document.addEventListener('visibilitychange', pauseIfHidden);
+  window.addEventListener('pagehide', pauseOnHide);
+
   render(session.state);
   const initialOutcome = session.state.outcome;
   if (initialOutcome) showGameOver(initialOutcome);
 
   return () => {
     for (const off of unsubscribers) off();
+    document.removeEventListener('visibilitychange', pauseIfHidden);
+    window.removeEventListener('pagehide', pauseOnHide);
     if (frame !== 0) cancelAnimationFrame(frame);
     if (turnTimer !== null) clearTimeout(turnTimer);
     picker?.close();
