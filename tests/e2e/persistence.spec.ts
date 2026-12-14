@@ -99,3 +99,35 @@ test('a finished game is not resumable', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Play a Friend' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Resume game' })).toHaveCount(0);
 });
+
+test('a saved game can be abandoned from Home', async ({ page }) => {
+  await startLocalGame(page);
+  await tapMoves(page, 'e2e4');
+  await page.reload();
+  const abandon = page.getByRole('button', { name: 'Abandon saved game' });
+  await abandon.click();
+  await page.locator('.dialog--abandon [data-action="cancel"]').click();
+  await expect(page.getByRole('button', { name: 'Resume game' })).toBeVisible();
+
+  await abandon.click();
+  await page.locator('.dialog--abandon [data-action="abandon"]').click();
+  await expect(page.getByRole('button', { name: 'Resume game' })).toHaveCount(0);
+  await expect(abandon).toHaveCount(0);
+  expect(await page.evaluate((key) => localStorage.getItem(key), GAME_KEY)).toBeNull();
+});
+
+test('a computer game that cannot resume can be abandoned', async ({ page }) => {
+  await startComputerGame(page, { rank: 'Pharaoh (3200)' });
+  await tapMoves(page, 'e2e4');
+  await expect(page.locator('.moves__san')).toHaveCount(2, { timeout: 5000 });
+  await page.reload();
+  await page.waitForFunction(() => window.__mc !== undefined);
+  await page.evaluate(() => window.__mc?.failEngine());
+  await page.getByRole('button', { name: 'Resume game' }).click();
+  const failed = page.locator('.dialog--engine-failed');
+  await expect(failed).toBeVisible();
+  await failed.locator('[data-action="abandon"]').click();
+  await page.locator('.dialog--abandon [data-action="abandon"]').click();
+  await expect(page.getByRole('button', { name: 'Resume game' })).toHaveCount(0);
+  expect(await page.evaluate((key) => localStorage.getItem(key), GAME_KEY)).toBeNull();
+});
