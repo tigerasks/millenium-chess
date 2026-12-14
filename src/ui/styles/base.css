@@ -97,3 +97,10 @@ button:disabled {
   padding: 0 10px;
   font-size: 14px;
 }
+
+.btn--quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-muted);
+  text-decoration: underline;
+}

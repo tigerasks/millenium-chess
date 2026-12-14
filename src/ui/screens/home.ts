@@ -3,6 +3,8 @@ import { ornament } from '../parts/ornaments';
 export interface HomeScreenDeps {
   hasSavedGame: boolean;
   onResume: () => void;
+  /** Discard the saved game (asks for confirmation). */
+  onAbandon: () => void;
   onPlayComputer: (() => void) | null;
   onPlayFriend: () => void;
 }
@@ -38,7 +40,15 @@ export function mount(root: HTMLElement, deps: HomeScreenDeps): () => void {
 
   const menu = document.createElement('nav');
   menu.className = 'home__menu';
-  if (deps.hasSavedGame) menu.append(button('Resume game', deps.onResume, true));
+  if (deps.hasSavedGame) {
+    menu.append(button('Resume game', deps.onResume, true));
+    const abandon = document.createElement('button');
+    abandon.type = 'button';
+    abandon.className = 'btn btn--quiet home__abandon';
+    abandon.textContent = 'Abandon saved game';
+    abandon.addEventListener('click', deps.onAbandon);
+    menu.append(abandon);
+  }
   if (deps.onPlayComputer) {
     menu.append(button('Play vs Computer', deps.onPlayComputer, !deps.hasSavedGame));
   }

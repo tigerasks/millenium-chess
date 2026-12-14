@@ -73,6 +73,7 @@ export class App {
       mountHome(root, {
         hasSavedGame: loadGame(this.deps.store) !== null,
         onResume: () => void this.resumeGame(),
+        onAbandon: () => this.abandonFromHome(),
         onPlayComputer: () => void this.openComputer(),
         onPlayFriend: () => this.showSetupLocal(),
       }),
@@ -161,6 +162,30 @@ export class App {
     }
     if (saved.config.mode === 'computer' && !(await this.ensureEngine())) return;
     this.startGame(saved.config, saved);
+  }
+
+  /** Discards the saved game from Home, after confirmation. */
+  private abandonFromHome(): void {
+    const handle = showDialog({
+      host: this.deps.root,
+      title: 'Abandon the current game?',
+      message: 'The saved game will be discarded.',
+      className: 'dialog--abandon',
+      onDismiss: () => {},
+      actions: [
+        {
+          id: 'abandon',
+          label: 'Abandon',
+          primary: true,
+          onSelect: () => {
+            handle.close();
+            clearGame(this.deps.store);
+            this.showHome();
+          },
+        },
+        { id: 'cancel', label: 'Cancel', onSelect: () => handle.close() },
+      ],
+    });
   }
 
   /** FR-6: starting a new game while one is saved asks first. */
