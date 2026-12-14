@@ -13,7 +13,7 @@ import {
 import type { Color, GameConfig } from '../core/types';
 import type { EngineClient } from '../engine/worker-client';
 import type { ArtSource } from '../ui/board/tokens';
-import { showDialog } from '../ui/parts/dialogs';
+import { showDialog, type DialogAction } from '../ui/parts/dialogs';
 import { mount as mountGame, type SoundControl } from '../ui/screens/game';
 import { mount as mountHome } from '../ui/screens/home';
 import { mount as mountSetupComputer } from '../ui/screens/setup-computer';
@@ -120,18 +120,31 @@ export class App {
   }
 
   /** Resolves true once the engine is ready; otherwise shows the FR-33 message on Home. */
-  private async ensureEngine(): Promise<boolean> {
+  private async ensureEngine(resuming = false): Promise<boolean> {
     const engine = await this.deps.engineHost.ready();
     if (this.screen !== 'home') return false;
     if (engine) {
       this.engine = engine;
       return true;
     }
-    this.showEngineFailed();
+    this.showEngineFailed(resuming);
     return false;
   }
 
-  private showEngineFailed(): void {
+  /** When a saved computer game can't resume, it can also be abandoned from here. */
+  private showEngineFailed(resuming: boolean): void {
+    const abandon: DialogAction[] = resuming
+      ? [
+          {
+            id: 'abandon',
+            label: 'Abandon game',
+            onSelect: () => {
+              handle.close();
+              this.abandonFromHome();
+            },
+          },
+        ]
+      : [];
     const handle = showDialog({
       host: this.deps.root,
       title: 'Computer unavailable',
@@ -148,6 +161,7 @@ export class App {
             this.showSetupLocal();
           },
         },
+        ...abandon,
         { id: 'close', label: 'Close', onSelect: () => handle.close() },
       ],
     });
@@ -160,7 +174,7 @@ export class App {
       this.showHome();
       return;
     }
-    if (saved.config.mode === 'computer' && !(await this.ensureEngine())) return;
+    if (saved.config.mode === 'computer' && !(await this.ensureEngine(true))) return;
     this.startGame(saved.config, saved);
   }
 
