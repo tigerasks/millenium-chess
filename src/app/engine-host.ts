@@ -7,11 +7,13 @@ export class EngineHost {
   private engine: WorkerEngine | null = null;
   private loading: Promise<EngineClient | null> = Promise.resolve(null);
   status: EngineStatus = 'loading';
+  private scriptOverride: string | undefined;
 
   constructor(private readonly baseUrl: string) {}
 
   /** Starts (or restarts) loading. `scriptOverride` lets tests point at a missing file. */
   start(scriptOverride?: string): void {
+    this.scriptOverride = scriptOverride;
     this.engine?.terminate();
     this.engine = null;
     this.status = 'loading';
@@ -41,8 +43,12 @@ export class EngineHost {
     this.loading = attempt;
   }
 
-  /** Resolves with the engine once loading settles, or null if it failed. */
+  /**
+   * Resolves with the engine once loading settles, or null if it failed. A load that already
+   * failed (for example a flaky network) is retried first.
+   */
   ready(): Promise<EngineClient | null> {
+    if (this.status === 'failed') this.start(this.scriptOverride);
     return this.loading;
   }
 }
