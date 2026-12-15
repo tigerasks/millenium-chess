@@ -64,6 +64,11 @@ export async function copyText(text: string): Promise<boolean> {
 export function showExportDialog(options: {
   host: HTMLElement;
   getPgn: () => string;
+  /**
+   * Settles when everything the PGN needs is available (the opening book for the ECO/Opening
+   * tags); Share/Download and Copy stay disabled until then.
+   */
+  ready?: Promise<unknown>;
   placement?: DialogPlacement;
   rotated?: boolean;
 }): DialogHandle {
@@ -101,5 +106,14 @@ export function showExportDialog(options: {
       { id: 'close', label: 'Close', onSelect: () => handle?.close() },
     ],
   });
+  if (options.ready) {
+    const buttons = ['save-pgn', 'copy-pgn']
+      .map((id) => handle?.element.querySelector<HTMLButtonElement>(`[data-action="${id}"]`))
+      .filter((b): b is HTMLButtonElement => b != null);
+    for (const button of buttons) button.disabled = true;
+    void options.ready.finally(() => {
+      for (const button of buttons) button.disabled = false;
+    });
+  }
   return handle;
 }
