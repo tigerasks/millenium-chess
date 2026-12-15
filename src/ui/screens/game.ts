@@ -1,6 +1,9 @@
 import type { GameSession, SessionState } from '../../app/session';
 import { soundForMove, type SoundEvent } from '../../audio/sounds';
+import type { OpeningBookLoader } from '../../app/opening-book';
+import { START_FEN } from '../../core/game';
 import { capturedPieces, materialLead } from '../../core/material';
+import { describe as describeOpening, lastNamedOpening } from '../../core/openings';
 import { getRank } from '../../core/ranks';
 import { ROSTER } from '../../core/roster';
 import { opposite, type Color, type Outcome, type Square } from '../../core/types';
@@ -20,6 +23,7 @@ import {
 import { MoveList } from '../parts/move-list';
 import { describeOutcome, sideNames } from '../parts/outcome-text';
 import { showExportDialog } from '../parts/pgn-export';
+import { OpeningPanel } from '../parts/opening-panel';
 import { PlayerArea } from '../parts/player-area';
 
 /** Sound playback plus the remembered mute choice (FR-30). */
@@ -35,9 +39,17 @@ export interface GameScreenDeps {
   /** Duellist names per colour (FR-35); defaults to Yugi and Marik. */
   names?: Record<Color, string>;
   sound?: SoundControl;
+  trainer?: TrainerControl;
   onRematch: () => void;
   onNewGame: () => void;
   onHome: () => void;
+}
+
+/** The opening trainer's remembered on/off choice and its book (FR-40, FR-44). */
+export interface TrainerControl {
+  readonly enabled: boolean;
+  setEnabled(enabled: boolean): void;
+  readonly loader: OpeningBookLoader;
 }
 
 /** Duration of a piece move animation; the turn toward the next player waits for it. */
@@ -123,6 +135,16 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
       : []),
     { id: 'pause', label: 'Pause', icon: '\u275A\u275A', onClick: () => session.pause() },
     { id: 'sound', label: 'Sound', icon: '\u266A', onClick: () => toggleMute() },
+    ...(deps.trainer
+      ? [
+          {
+            id: 'trainer',
+            label: 'Opening trainer',
+            icon: '\u{1F4D6}',
+            onClick: () => toggleTrainer(),
+          },
+        ]
+      : []),
     { id: 'menu', label: 'Menu', icon: '\u22EF', onClick: () => openMainMenu() },
   ]);
 
@@ -265,8 +287,63 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     render(session.state);
   }
 
+  /** FR-29: the ECO/Opening tags need the book; start loading it as the dialog opens. */
   function openExport(): void {
-    track(showExportDialog({ host: screen, getPgn: () => session.exportPgn(new Date()) }));
+    void deps.trainer?.loader.load();
+    const opening = (): ReturnType<typeof lastNamedOpening> => {
+      const book = deps.trainer?.loader.current;
+      if (!book || session.position.startFen !== START_FEN) return null;
+      return lastNamedOpening(session.position.movesUci, book);
+    };
+    track(
+      showExportDialog({ host: screen, getPgn: () => session.exportPgn(new Date(), opening()) }),
+    );
+  }
+
+  // --- Opening trainer (FR-40 … FR-44) ---
+  let panel: OpeningPanel | null = null;
+  let trainerFailed = false;
+
+  function toggleTrainer(): void {
+    if (!deps.trainer) return;
+    deps.trainer.setEnabled(!deps.trainer.enabled);
+    trainerFailed = false;
+    renderTrainer();
+  }
+
+  function renderTrainer(): void {
+    const trainer = deps.trainer;
+    const enabled = trainer?.enabled ?? false;
+    actionBar.setPressed(
+      'trainer',
+      enabled,
+      enabled ? 'Opening trainer on' : 'Opening trainer off',
+    );
+    screen.classList.toggle('game--trainer', enabled);
+    if (!trainer || !enabled) {
+      panel?.dispose();
+      panel = null;
+      return;
+    }
+    if (!panel) {
+      panel = new OpeningPanel(screen, () => placementFor(session.state.turn));
+      moveList.element.before(panel.element);
+    }
+    panel.setFlipped(faceToFace && piecesFacing === 'b');
+    const book = trainer.loader.current;
+    if (session.position.startFen !== START_FEN) {
+      panel.update({ kind: 'custom-start' });
+    } else if (book) {
+      panel.update(describeOpening(session.position.movesUci, book));
+    } else if (trainerFailed) {
+      panel.update({ kind: 'error' });
+    } else {
+      panel.update({ kind: 'loading' });
+      void trainer.loader.load().then((loaded) => {
+        if (!loaded) trainerFailed = true;
+        renderTrainer();
+      });
+    }
   }
 
   function openMainMenu(): void {
@@ -338,6 +415,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
       turned: bottomColor === 'b',
       piecesFlipped: faceToFace && piecesFacing === 'b',
     });
+    panel?.setFlipped(faceToFace && piecesFacing === 'b');
   }
 
   function renderPlayers(state: SessionState): void {
@@ -374,6 +452,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     actionBar.setPressed('sound', !isMuted(), isMuted() ? 'Sound off' : 'Sound on');
     renderPause(state);
     moveList.update(state.history);
+    renderTrainer();
     if (state.runningClock !== null) startClockLoop();
   }
 
@@ -508,6 +587,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   if (initialOutcome) showGameOver(initialOutcome);
 
   return () => {
+    panel?.dispose();
     for (const off of unsubscribers) off();
     document.removeEventListener('visibilitychange', pauseIfHidden);
     window.removeEventListener('pagehide', pauseOnHide);

@@ -15,11 +15,12 @@ import type { Color, GameConfig } from '../core/types';
 import type { EngineClient } from '../engine/worker-client';
 import { DuellistArt } from '../ui/board/art';
 import { showDialog, type DialogAction } from '../ui/parts/dialogs';
-import { mount as mountGame, type SoundControl } from '../ui/screens/game';
+import { mount as mountGame, type SoundControl, type TrainerControl } from '../ui/screens/game';
 import { mount as mountHome } from '../ui/screens/home';
 import { mount as mountSetupComputer } from '../ui/screens/setup-computer';
 import { mount as mountSetupLocal } from '../ui/screens/setup-local';
 import type { EngineHost } from './engine-host';
+import { OpeningBookLoader } from './opening-book';
 import { GameSession, type GamePersistence } from './session';
 
 export type ScreenName = 'home' | 'setup-local' | 'setup-computer' | 'game';
@@ -49,6 +50,7 @@ export class App {
   private storageWarned = false;
   private engine: EngineClient | null = null;
   private readonly soundControl: SoundControl;
+  private readonly trainerControl: TrainerControl;
   screen: ScreenName = 'home';
 
   constructor(private readonly deps: AppDeps) {
@@ -64,6 +66,15 @@ export class App {
         this.updatePrefs({ ...this.prefs, muted });
       },
       play: (event) => sound.play(event),
+    };
+    const loader = new OpeningBookLoader(deps.baseUrl);
+    const currentPrefs = (): Prefs => this.prefs;
+    this.trainerControl = {
+      get enabled() {
+        return currentPrefs().openingTrainer;
+      },
+      setEnabled: (enabled) => this.updatePrefs({ ...this.prefs, openingTrainer: enabled }),
+      loader,
     };
   }
 
@@ -312,6 +323,7 @@ export class App {
         art: new DuellistArt(duellists, this.deps.baseUrl),
         names,
         sound: this.soundControl,
+        trainer: this.trainerControl,
         onRematch: () => {
           const choices = config.duellistChoices;
           if (computer) {
