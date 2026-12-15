@@ -1,0 +1,6 @@
+{
+  "1. d4 d6 2. Nf3 g6 3. c4": "Claims space on the queenside and prepares Nc3 and e4 for a broad centre. Black's set-up waits to see White's plan, so White's centre must hold up to ...Bg7, ...c5 or ...e5 later.",
+  "1. d4 d6 2. Nf3 g6 3. c4 Bg7": "Puts the bishop on the long diagonal, aiming at d4 and preparing ...c5 or ...e5 to challenge White's centre. Black stays flexible, but White can still build c4, d4 and e4.",
+  "1. d4 d6 2. Nf3 g6 3. c4 Bg7 4. e4": "Completes a big centre with pawns on c4, d4 and e4, giving White plenty of space. Black will try to challenge it with ...c5 or ...e5 or by pressuring d4 with pieces.",
+  "1. d4 d6 2. Nf3 g6 3. c4 Bg7 4. e4 Bg4": "Pins the f3 knight against the queen, now that e2 has been emptied, and adds pressure on d4. Black follows with ...Nc6 or ...c5, though the bishop may be swapped for the knight, giving White the bishop pair."
+}
