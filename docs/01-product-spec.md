@@ -86,7 +86,7 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
 
 ### Setup and navigation
 
-- **FR-1 Home screen.** Shows the app title and the buttons **Play vs Computer** and **Play a Friend**. When a saved in-progress game exists (FR-25), it also shows **Resume game**, listed first.
+- **FR-1 Home screen.** Shows the app title and the buttons **Play vs Computer** and **Play a Friend**. When a saved in-progress game exists (FR-25), it also shows **Resume game**, listed first, with a smaller **New game** link under it. **New game** asks "Abandon the current game?" (**Abandon** / **Cancel**); Abandon discards the saved game and leaves Home showing only **Play vs Computer** and **Play a Friend**, Cancel just closes the question.
 - **FR-2 Computer setup screen.** Shows:
   - the 10 ranks from §5.2 as a selectable list, each row showing the rank name and its rating in brackets;
   - a colour selector with three options: **Yugi (White)**, **Random**, **Marik (Black)**;

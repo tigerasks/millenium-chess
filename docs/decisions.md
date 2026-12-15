@@ -36,6 +36,7 @@ This is the source of truth for what's settled and why. The details live in the 
 | D-28 | Captured pieces and material lead shown next to each clock | Standard in chess apps; cheap to build | FR-13 |
 | D-29 | Weakened ranks (1–5) use depth limits plus random choice among top engine lines, with a human-feel delay; ranks 6–9 use UCI_Elo; Pharaoh plays at full strength | Stockfish can't limit itself below ≈1320 | 02 §7 |
 | D-30 | Default piece art is the art-only ("cropped") card images from the YGOPRODeck API, downloaded once, cropped square and committed to `public/pieces/`. The kings and Black's pawns aren't cards; they use anime images from Yugipedia's character pages (Yami Yugi, Yami Marik, a hooded Ghoul), cropped to the face. Supersedes the download ban in D-8 | Owner's request (13 Dec 2026); card stand-ins for the characters didn't work, so the owner asked for other sources (15 Dec 2026). The owner can still replace any image through the manifest | 02 §9, README |
+| D-31 | Home: when a game is saved, the link under **Resume game** reads **New game** (was "Abandon saved game"); it still asks before discarding | Owner's request (15 Dec 2026) | FR-1 |
 
 ## Open questions
 
