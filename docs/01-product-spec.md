@@ -27,7 +27,7 @@ The agent must **not** build these:
 
 - Online multiplayer. The architecture must leave room for it (see 02 §4), but no networking code.
 - Accounts, ratings, statistics, game history beyond the one in-progress game.
-- Hints, engine evaluation bar, analysis, or post-game review. (The opening trainer, FR-40 … FR-44, only explains moves already played; it never suggests a move.)
+- Hints, engine evaluation bar, analysis, or post-game review. (The opening trainer, FR-40 … FR-44, explains moves already played; the book moves available next stay hidden unless the player chooses to reveal them, and the engine never suggests a move.)
 - Navigating history by tapping moves (the move list is display-only).
 - Premoves.
 - Chess variants or special piece abilities.
@@ -207,6 +207,7 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
     - `Result` — `1-0`, `0-1`, `1/2-1/2`, or `*` while in progress
     - `TimeControl "<base seconds>+<increment seconds>"`, or `"-"` for Unlimited
     - `Termination` — `normal`, `time forfeit`, or `unterminated`
+    - `ECO` and `Opening` — the code and full name of the last named opening the game reached (FR-42), e.g. `ECO "B90"`, `Opening "Sicilian Defense: Najdorf Variation"`. Omitted when the game never reached a named opening (or started from a test-hook position), or when the opening book can't be loaded (FR-44).
   - Player names: in local games, each side's duellist name (e.g. `Yami Yugi`, `Marik`). Vs Computer, the human is `Player` and the computer is `Computer (<Rank> <rating>)`, e.g. `Computer (Duelist 900)`.
   - Delivery: where the browser can share files (the Web Share API), the device share sheet opens with the file. Otherwise the file downloads. A **Copy PGN** option is always offered as well.
   - Filename: `millennium-chess-YYYYMMDD-HHMM.pgn` (local time).
@@ -266,6 +267,7 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
   - Undo updates the panel to the new last move; a resumed game shows the panel for its current position.
   - The body shows at most three lines; longer text ends with "…" and tapping the panel opens the full text in a dialog.
   - Face-to-face: the panel turns to face the player to move, like the pieces (FR-27).
+  - **Book moves (revealable):** when the current position is in the book and has book continuations, the panel shows a small **Book moves (n)** button. The moves themselves are hidden until it is tapped; tapping opens a dialog listing every book move for the side to move, each in SAN with its move note, most common first (by the number of named lines passing through it). The list is display-only: tapping a move doesn't play it. It closes with a tap outside or after the next move, and stays hidden by default in every new position. In face-to-face the dialog appears on the half of the player to move (FR-27).
   - Screen readers hear the heading and body when they change (polite announcement).
 - **FR-42 Book matching.**
   - The book is the opening tree of the Lichess opening-names dataset (02 §9a): 3,865 named lines covering 7,982 positions.
@@ -281,5 +283,5 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
   - While notes are still being written (M13 → M14), a book move without one shows "A book move in the <opening name>." followed by the family note.
   - The notes are written for this project and stored as editable data (02 §9a), so the owner can correct or extend them.
 - **FR-44 Opening data loading.**
-  - The book loads only when the trainer is first turned on; it never delays starting the app or a game.
+  - The book loads only when the trainer is first turned on, or when a PGN is exported (for the `ECO`/`Opening` tags, FR-29); it never delays starting the app or a game, and is loaded at most once per visit.
   - While loading, the panel shows "Loading openings…". If loading fails, it shows "The opening book couldn't load." and the game is unaffected; toggling the trainer off and on retries.
