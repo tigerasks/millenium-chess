@@ -118,6 +118,7 @@ export type RankId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 export type ColourChoice = 'w' | 'b' | 'random';
 export type UciMove = string;                     // "e2e4", "e7e8q"
 export interface TimeControl { baseMinutes: number; incrementSeconds: number }
+export type ClockSetting = TimeControl | 'unlimited';  // FR-39
 export interface ClockSnapshot { wMs: number; bMs: number }
 export type EndReason =
   | 'checkmate' | 'stalemate' | 'threefold' | 'fifty-move' | 'insufficient'
@@ -125,7 +126,7 @@ export type EndReason =
 export interface Outcome { result: '1-0' | '0-1' | '1/2-1/2'; reason: EndReason; winner?: Color }
 export interface GameConfig {
   mode: Mode;
-  timeControl: TimeControl;
+  timeControl: ClockSetting;
   computer?: { rank: RankId; humanColor: Color; colourChoice: ColourChoice };
   local?: { orientation: Orientation };
 }
@@ -194,14 +195,14 @@ Everything is kept in `localStorage`. Wrap every access in try/catch; if storage
 ```ts
 interface Prefs {
   muted: boolean;
-  computerSetup: { rank: RankId; colourChoice: ColourChoice; timeControl: TimeControl };
-  localSetup: { orientation: Orientation; timeControl: TimeControl };
+  computerSetup: { rank: RankId; colourChoice: ColourChoice; timeControl: ClockSetting };
+  localSetup: { orientation: Orientation; timeControl: ClockSetting };
 }
 interface SavedGame {
   schemaVersion: 1;
   config: GameConfig;              // humanColor already resolved if Random
   movesUci: UciMove[];
-  clockSnapshots: ClockSnapshot[]; // length === movesUci.length + 1
+  clockSnapshots: ClockSnapshot[]; // length === movesUci.length + 1; all zero for 'unlimited'
   currentClock: ClockSnapshot;     // live values at save time (running side's elapsed time deducted)
   clockStarted: boolean;           // false until White's first move
   lowTimeWarned: { w: boolean; b: boolean };
@@ -257,7 +258,9 @@ These are starting values for later tuning; ratings for ranks 1–5 are approxim
 
 ### 7.3 Choosing a move
 
-**Time budget:** `budget = min(cap, max(100, myClockMs / 30 + 0.8 × incrementMs))`.
+**Time budget:** `budget = min(cap, max(100, myClockMs / 30 + 0.8 × incrementMs))`. With Unlimited time (FR-39) there is no clock, so `budget = cap`.
+
+**Unlimited time in the session:** the `Clock` is not used; `state.clock` reports nothing running, no flag or low-time timers are scheduled, and the player areas show `∞`.
 
 - **Limited and full ranks:** `position startpos moves …`, then `go movetime <budget>`, and play `bestmove`.
 - **Weakened ranks:**

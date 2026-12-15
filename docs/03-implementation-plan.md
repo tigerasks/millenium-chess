@@ -149,3 +149,18 @@ If something isn't covered by the documents and would change the architecture, a
 - Gates pass, the GitHub Actions workflow passes on a clean clone, and the deployed site loads under the repository sub-path.
 - There are no console errors during the M3–M8 e2e suites.
 - `grep -ri "TODO\|FIXME" src/` returns nothing.
+
+---
+
+## M10 — Home "New game" and unlimited time
+
+**Implements:** FR-1 (New game link), FR-4, FR-39; 02 §5 (`ClockSetting`), §7.3 (budget); D-31, D-33
+
+**Acceptance criteria**
+- With a saved game, Home shows **Resume game** and, under it, **New game**. New game → Abandon clears the save and leaves only Play vs Computer and Play a Friend; Cancel changes nothing.
+- The time-control picker offers **Unlimited**; choosing it hides the custom inputs and is remembered like any other choice.
+- In an Unlimited game both player areas show `∞`, nothing counts down for 30 s of play, no low-time sound plays and the game can't end on time.
+- Undo, pause/resume, resume after reload and draw offers work in Unlimited games.
+- Vs Computer with Unlimited, the engine's `go movetime` equals the rank's cap (unit test with the mocked engine).
+- PGN export of an Unlimited game has `[TimeControl "-"]` (unit test).
+

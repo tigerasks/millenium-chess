@@ -15,7 +15,7 @@ A fan-made, Yu-Gi-Oh!-themed chess game in the browser. It plays like standard c
 - Comfortable to play on a phone in portrait; also works on desktop.
 - A computer opponent with 10 named strength ranks, modelled on chess.com's "Play Coach" ladder.
 - Two people can play on one device: sitting face-to-face, or passing the device.
-- A chess clock with a configurable base time and increment.
+- A chess clock with a configurable base time and increment, or no clock at all.
 - Quality-of-life features: undo, pause, resume after reload, move list, PGN export, sound.
 - Static hosting on GitHub Pages; no backend.
 
@@ -76,7 +76,7 @@ Ratings are labels shown to the player. How each rank maps to engine settings is
 
 ### 5.3 Time-control presets
 
-`1+0`, `3+0`, `3+2`, `5+0`, **`10+0` (default)**, `15+10`, `30+0`, and **Custom**. The format is minutes + increment in seconds.
+`1+0`, `3+0`, `3+2`, `5+0`, **`10+0` (default)**, `15+10`, `30+0`, **Unlimited** (no clock, FR-39), and **Custom**. The format is minutes + increment in seconds.
 
 ---
 
@@ -98,7 +98,7 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
   - the time-control picker (FR-4);
   - a **Play** button.
   Orientation can't be changed after the game starts.
-- **FR-4 Time-control picker.** Shows the presets from §5.3. **Custom** reveals two whole-number inputs: base minutes (1–180) and increment seconds (0–60). Values outside those ranges are clamped to the nearest limit when the input loses focus.
+- **FR-4 Time-control picker.** Shows the presets from §5.3. **Unlimited** turns the clock off (FR-39). **Custom** reveals two whole-number inputs: base minutes (1–180) and increment seconds (0–60). Values outside those ranges are clamped to the nearest limit when the input loses focus.
 - **FR-5 Remembered setup.** The last choices on each setup screen (rank, colour, time control, orientation) are remembered across visits. On a first visit the defaults are: rank Duelist, colour Yugi (White), time control 10+0, orientation Pass-and-play.
 - **FR-6 Abandon confirmation.** Starting a new game while a saved in-progress game exists asks "Abandon the current game?" with **Abandon** and **Cancel**. Abandon discards the saved game; Cancel returns to the previous screen.
 
@@ -194,7 +194,7 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
     - `White`
     - `Black`
     - `Result` — `1-0`, `0-1`, `1/2-1/2`, or `*` while in progress
-    - `TimeControl "<base seconds>+<increment seconds>"`
+    - `TimeControl "<base seconds>+<increment seconds>"`, or `"-"` for Unlimited
     - `Termination` — `normal`, `time forfeit`, or `unterminated`
   - Player names: in local games, `Yugi` for White and `Marik` for Black. Vs Computer, the human is `Player` and the computer is `Computer (<Rank> <rating>)`, e.g. `Computer (Duelist 900)`.
   - Delivery: where the browser can share files (the Web Share API), the device share sheet opens with the file. Otherwise the file downloads. A **Copy PGN** option is always offered as well.
@@ -219,3 +219,11 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
   - Local: the player areas are labelled "Yugi" and "Marik".
   - Vs Computer: the human's area is labelled "You". The computer's area is labelled with its king's name and rank, e.g. "Marik · Duelist (900)".
   - Each player area also shows that side's king art as a small avatar (placeholder glyph if the art is missing).
+
+### Unlimited time
+
+- **FR-39 Unlimited time.**
+  - With **Unlimited**, no clock is shown or runs: each player area shows `∞` where the clock would be.
+  - There are no timeouts and no low-time sound. Undo, pause, resume, draw offers and everything else work as usual.
+  - Vs Computer, the computer thinks for its rank's move-time cap (02 §7.3).
+  - The PGN `TimeControl` tag is `"-"` (FR-29).
