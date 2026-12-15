@@ -118,6 +118,10 @@ Choices made during the build that the documents left open:
 - **Sounds.** Checkmate plays only the game-end gong, not the check sound.
 - **Clock display** rounds down: `9.4` shows from 9.4 s until just above 9.3 s.
 - **Random colour** gives White when the random draw is below 0.5.
+- **Strength heading.** On the computer setup screen the rank list is headed "Strength", so it
+  isn't confused with the **Opponent** duellist picker above it.
+- **Random duellist picture** is `public/duellists/random.svg` (the Eye of Wdjat with a "?"),
+  drawn for this project.
 - **Engine.** Each computer player keeps one listener on the engine, so output from a search
   that was cancelled (undo, pause, new game) is discarded even if it arrives between moves.
 - **Engine failure** shows the FR-33 message with Play a Friend and a Close button.

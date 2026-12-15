@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Random duellist">
+  <rect width="96" height="96" fill="#1F3A6B"/>
+  <g fill="none" stroke="#D4AF37" stroke-linecap="round" stroke-linejoin="round" opacity="0.45">
+    <path d="M18 30 Q44 18 78 27" stroke-width="5"/>
+    <path d="M14 46 Q40 27 66 41 L82 41" stroke-width="4.5"/>
+    <path d="M14 46 Q40 60 66 41" stroke-width="4.5"/>
+    <path d="M34 56 L31 78" stroke-width="4.5"/>
+    <path d="M45 56 Q53 72 66 72 Q74 71 73 63 Q72 57 66 59" stroke-width="4.5"/>
+  </g>
+  <text x="48" y="66" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="700" fill="#D4AF37">?</text>
+</svg>
