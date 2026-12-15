@@ -274,12 +274,11 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
   - **Out of book:** once a move leaves the book, the heading reads "Out of book" and the body "Left the book with <move>, after <last book opening>." It stays out of book unless a later position is in the book again (a transposition back), which resumes normal display.
   - Games started from a test-hook position (not the standard start) are always out of book.
 - **FR-43 Explanations.**
-  - Every book move gets an explanation, from the most specific text available, in this order:
-    1. a **move note**, written for that exact move in that position (every book move in the first three plies: 445 moves);
-    2. the **variation note** of the line the move belongs to, when the move enters that variation (1,428 variations, e.g. "Najdorf Variation");
-    3. the **family note** of the opening, when the move enters that family (149 families, e.g. "Sicilian Defense");
-    4. otherwise "A book move in the <variation> — <variation note>".
-  - Notes are short plain English for casual players: what the move fights for (centre, development, king safety, a pawn break, a gambit's compensation) and what it allows. No engine evaluations, no move suggestions.
+  - **Every book move has its own move note** (8,192 moves): the motivation behind that move in that position, i.e. what it is trying to achieve and why now, not merely that it belongs to an opening.
+  - A move is identified by the position before it and the move itself, so the same move reached by different move orders (a transposition) shares one note.
+  - Each of the 149 opening **families** (e.g. "Sicilian Defense") also has a family note describing the opening's overall plan. It is shown in the full-text dialog (FR-41) under "About this opening", not in the panel body.
+  - Notes are short plain English for casual players (one to three sentences): what the move fights for (centre, development, king safety, a pawn break, a gambit's compensation), the threat or plan behind it, and what it allows. No engine evaluations, no move suggestions.
+  - While notes are still being written (M13 → M14), a book move without one shows "A book move in the <opening name>." followed by the family note.
   - The notes are written for this project and stored as editable data (02 §9a), so the owner can correct or extend them.
 - **FR-44 Opening data loading.**
   - The book loads only when the trainer is first turned on; it never delays starting the app or a game.

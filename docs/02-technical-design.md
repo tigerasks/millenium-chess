@@ -443,19 +443,21 @@ The README explains how to change a roster or replace an image.
 
 - `lichess/a.tsv … e.tsv`: the [Lichess chess-openings](https://github.com/lichess-org/chess-openings) dataset (CC0-1.0), vendored unchanged with its commit hash in `lichess/SOURCE`: columns `eco`, `name`, `pgn`; 3,865 named lines, up to 36 plies.
 - `notes/families.json`: `{ "<family>": "<note>" }` for the 149 families (the part of a name before ":").
-- `notes/variations.json`: `{ "<family>: <variation>": "<note>" }` for the 1,428 variations (the part before the first ",").
-- `notes/moves.json`: `{ "<SAN sequence>": "<note>" }`, e.g. `"1. e4 c5"`, for the 445 book moves in the first three plies.
+- `notes/moves/<family-slug>.json`: one file per family, `{ "<canonical SAN path>": "<note>" }`, e.g. `"1. e4 c5 2. Nf3"` for the move 2. Nf3 after 1. e4 c5. Together the files hold one note for each of the 8,192 book moves.
+  - A move's identity is (position before it, move). Its **canonical path** is the shortest SAN path to it in the dataset (ties: the first in file order), so transpositions share one key.
+  - A move belongs to the family of the shallowest named line that passes through it; that decides which file it lives in.
 
 **Build** (`scripts/build-openings.mjs`, run as part of `predev`/`prebuild` like `copy-engine`):
 
 1. Replays every line with chess.js and records each position by its EPD key (placement, side to move, castling, en passant).
-2. For each position: the deepest named line reaching it (ECO + name); for each book move into it: which note applies (FR-43 order), as an index into a de-duplicated notes table.
-3. Writes `public/openings/book.json` (`{ positions: { <epd>: [nameIndex, noteIndex] }, names: [...], notes: [...] }`), roughly 0.5 MB raw and 150 KB gzipped.
-4. Fails the build if a note's key doesn't match any family, variation or book line (catches typos), and prints coverage counts.
+2. For each position: the deepest named line reaching it (ECO + name) and its family. For each book move (position before + UCI): its canonical path and note.
+3. Writes `public/openings/book.json`: `{ positions: { <epd>: nameIndex }, moves: { <epd> <uci>: noteIndex }, names: [...], families: [...], notes: [...] }`. With every move noted this is roughly 1.7 MB raw and 450 KB gzipped; it is fetched once, only when the trainer is first turned on (FR-44).
+4. Fails the build if a note's key isn't a canonical path of a book move or a family name (catches typos and stale keys after a dataset update), and prints coverage (moves with notes / 8,192).
+5. With `--worklist`, writes `data/openings/worklist/<family-slug>.json` instead: every move of that family without a note, with its canonical path, the named lines passing through it, and the FEN before and after. This is the input for writing notes; it is not committed.
 
 **Runtime** (`core/openings.ts`, pure): `describe(movesUci, book) → { eco, name, note } | { outOfBook, leftWith, lastName }`, walking the moves from the start position; the UI fetches `book.json` once on first use (FR-44).
 
-**Notes authoring:** written for this project in short plain English (FR-43). They are generated in batches by ECO letter for review: each batch is a separate commit so the owner can check and edit it.
+**Notes authoring:** written for this project in short plain English (FR-43), from the worklist, one family per batch (largest: Sicilian Defense, about 850 moves, split by variation; then Queen's Gambit Declined, about 520). Each move's note is written with the whole line in view, so a note can refer to the plan the earlier moves set up. Every batch is a separate commit so the owner can review and edit it; the build's coverage count tracks progress.
 
 ## 10. Sounds (`audio/sounds.ts`)
 
