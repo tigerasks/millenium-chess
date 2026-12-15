@@ -47,7 +47,13 @@ This is the source of truth for what's settled and why. The details live in the 
 | D-39 | Names: Japanese for the main cast (Jonouchi, Anzu, Sugoroku), English for minor duellists (Weevil, Rex Raptor) | Owner approved | 04 §1.1 |
 | D-40 | Marik's pawns stay the hooded Ghouls (character image), not a card | Owner's choice | 04 §2 |
 | D-41 | Face-to-face: the board stays still and all pieces turn to face the player to move (was: Black's pieces permanently rotated). Black's player area and Black-facing dialogs stay rotated | Owner's clarification (15 Dec 2026) of the original request | FR-27, 02 §8.2 |
+| D-42 | Opening trainer: toggleable panel above the move list naming the opening and explaining the last move. Book from the Lichess chess-openings dataset (CC0), compiled at build time and loaded only when the trainer is on. Explanations layered: move notes for the first three plies, variation notes, family notes | Owner's request (15 Dec 2026). 8,192 distinct book moves are too many to explain one by one, so deeper moves share their variation's or family's note | FR-40 … FR-44, 02 §9a |
 
 ## Open questions
 
-None.
+| ID | Question | Proposed default |
+|---|---|---|
+| O-4 | Is the explanation coverage right (move notes for the first three plies; variation and family notes for everything deeper), or should move notes go deeper (first four plies = 861 moves, five = 1,406)? | Three plies |
+| O-5 | Should the panel also list the book moves available to the side to move, each with its note? That turns the trainer into a hint (a v1 non-goal), so it's off the table unless wanted | No: explain played moves only |
+| O-6 | Face-to-face: should the panel turn to face the player to move (like the pieces), or always face White? | Turn with the pieces |
+| O-7 | Add the standard PGN `ECO` and `Opening` tags to exports when the game started in the book? | Yes, whether or not the trainer is on |

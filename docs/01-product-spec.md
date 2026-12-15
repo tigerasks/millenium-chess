@@ -18,6 +18,7 @@ A fan-made, Yu-Gi-Oh!-themed chess game in the browser. It plays like standard c
 - A choice of duellists for each side, with their own piece art.
 - A chess clock with a configurable base time and increment, or no clock at all.
 - Quality-of-life features: undo, pause, resume after reload, move list, PGN export, sound.
+- An optional opening trainer that names the opening being played and explains what each book move is trying to achieve.
 - Static hosting on GitHub Pages; no backend.
 
 ## 3. Non-goals (v1)
@@ -26,7 +27,7 @@ The agent must **not** build these:
 
 - Online multiplayer. The architecture must leave room for it (see 02 §4), but no networking code.
 - Accounts, ratings, statistics, game history beyond the one in-progress game.
-- Hints, engine evaluation bar, analysis, or post-game review.
+- Hints, engine evaluation bar, analysis, or post-game review. (The opening trainer, FR-40 … FR-44, only explains moves already played; it never suggests a move.)
 - Navigating history by tapping moves (the move list is display-only).
 - Premoves.
 - Chess variants or special piece abilities.
@@ -250,3 +251,36 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
   - There are no timeouts and no low-time sound. Undo, pause, resume, draw offers and everything else work as usual.
   - Vs Computer, the computer thinks for its rank's move-time cap (02 §7.3).
   - The PGN `TimeControl` tag is `"-"` (FR-29).
+
+### Opening trainer
+
+- **FR-40 Trainer toggle.**
+  - A toggle on the game screen turns the opening trainer on or off at any time during a game, in every mode (vs Computer, pass-and-play, face-to-face). It is off by default.
+  - The choice is remembered across games and visits, like mute (FR-30).
+  - Turning it on mid-game immediately shows the panel for the current position; turning it off hides the panel.
+- **FR-41 Opening panel.**
+  - While the trainer is on, a panel sits directly above the move list.
+  - **Heading:** the ECO code and full name of the opening reached, e.g. "B90 · Sicilian Defense: Najdorf Variation".
+  - **Body:** what the last move played is trying to achieve (FR-43). At the start position: "White chooses an opening. Tap a piece to begin."
+  - Both sides' moves are explained, including the computer's.
+  - Undo updates the panel to the new last move; a resumed game shows the panel for its current position.
+  - The body shows at most three lines; longer text ends with "…" and tapping the panel opens the full text in a dialog.
+  - Face-to-face: the panel turns to face the player to move, like the pieces (FR-27).
+  - Screen readers hear the heading and body when they change (polite announcement).
+- **FR-42 Book matching.**
+  - The book is the opening tree of the Lichess opening-names dataset (02 §9a): 3,865 named lines covering 7,982 positions.
+  - Positions are matched by placement, side to move, castling rights and en passant square, so transpositions are recognised.
+  - The heading names the deepest named line that matches the current position; positions inside a line but before its name is reached show the nearest named ancestor.
+  - **Out of book:** once a move leaves the book, the heading reads "Out of book" and the body "Left the book with <move>, after <last book opening>." It stays out of book unless a later position is in the book again (a transposition back), which resumes normal display.
+  - Games started from a test-hook position (not the standard start) are always out of book.
+- **FR-43 Explanations.**
+  - Every book move gets an explanation, from the most specific text available, in this order:
+    1. a **move note**, written for that exact move in that position (every book move in the first three plies: 445 moves);
+    2. the **variation note** of the line the move belongs to, when the move enters that variation (1,428 variations, e.g. "Najdorf Variation");
+    3. the **family note** of the opening, when the move enters that family (149 families, e.g. "Sicilian Defense");
+    4. otherwise "A book move in the <variation> — <variation note>".
+  - Notes are short plain English for casual players: what the move fights for (centre, development, king safety, a pawn break, a gambit's compensation) and what it allows. No engine evaluations, no move suggestions.
+  - The notes are written for this project and stored as editable data (02 §9a), so the owner can correct or extend them.
+- **FR-44 Opening data loading.**
+  - The book loads only when the trainer is first turned on; it never delays starting the app or a game.
+  - While loading, the panel shows "Loading openings…". If loading fails, it shows "The opening book couldn't load." and the game is unaffected; toggling the trainer off and on retries.
