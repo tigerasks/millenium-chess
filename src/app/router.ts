@@ -1,4 +1,5 @@
 import type { SoundPlayer } from '../audio/sounds';
+import { resolveDuellists, type Duellist, type DuellistChoice } from '../core/duellists';
 import type { RandomSource } from '../core/random';
 import {
   clearGame,
@@ -12,7 +13,7 @@ import {
 } from '../core/storage';
 import type { Color, GameConfig } from '../core/types';
 import type { EngineClient } from '../engine/worker-client';
-import type { ArtSource } from '../ui/board/tokens';
+import { DuellistArt } from '../ui/board/art';
 import { showDialog, type DialogAction } from '../ui/parts/dialogs';
 import { mount as mountGame, type SoundControl } from '../ui/screens/game';
 import { mount as mountHome } from '../ui/screens/home';
@@ -28,7 +29,10 @@ export interface AppDeps {
   store: KeyValueStore;
   now: () => number;
   random: RandomSource;
-  art: ArtSource;
+  /** Valid duellists, most popular first (FR-36). */
+  roster: readonly Duellist[];
+  /** import.meta.env.BASE_URL, for art URLs. */
+  baseUrl: string;
   engineHost: EngineHost;
   /** Page URL without query string (PGN Site tag). */
   site: string;
@@ -71,7 +75,7 @@ export class App {
     this.endSession();
     this.mount('home', (root) =>
       mountHome(root, {
-        hasSavedGame: loadGame(this.deps.store) !== null,
+        hasSavedGame: loadGame(this.deps.store, this.duellistIds) !== null,
         onResume: () => void this.resumeGame(),
         onAbandon: () => this.abandonFromHome(),
         onPlayComputer: () => void this.openComputer(),
@@ -88,13 +92,7 @@ export class App {
         onBack: () => this.showHome(),
         onPlay: (setup) => {
           this.updatePrefs({ ...this.prefs, localSetup: setup });
-          this.confirmAbandon(() =>
-            this.startGame({
-              mode: 'local',
-              timeControl: setup.timeControl,
-              local: { orientation: setup.orientation },
-            }),
-          );
+          this.confirmAbandon(() => this.startLocalGame(setup));
         },
       }),
     );
@@ -169,7 +167,7 @@ export class App {
 
   /** FR-25: resume the saved game in the paused state. */
   private async resumeGame(): Promise<void> {
-    const saved = loadGame(this.deps.store);
+    const saved = loadGame(this.deps.store, this.duellistIds);
     if (!saved) {
       this.showHome();
       return;
@@ -204,7 +202,7 @@ export class App {
 
   /** FR-6: starting a new game while one is saved asks first. */
   private confirmAbandon(start: () => void): void {
-    if (!loadGame(this.deps.store)) {
+    if (!loadGame(this.deps.store, this.duellistIds)) {
       start();
       return;
     }
@@ -242,19 +240,54 @@ export class App {
     clear: () => clearGame(this.deps.store),
   };
 
-  /** Resolves a Random colour choice afresh for every game, including rematches. */
+  private get duellistIds(): string[] {
+    return this.deps.roster.map((d) => d.id);
+  }
+
+  private duellist(id: string): Duellist {
+    return this.deps.roster.find((d) => d.id === id) ?? (this.deps.roster[0] as Duellist);
+  }
+
+  /** Draws any Random duellist afresh for every game, including rematches (FR-37). */
+  private startLocalGame(setup: Prefs['localSetup']): void {
+    const [w, b] = resolveDuellists(setup.white, setup.black, this.duellistIds, this.deps.random);
+    this.startGame({
+      mode: 'local',
+      timeControl: setup.timeControl,
+      duellists: { w, b },
+      duellistChoices: { w: setup.white, b: setup.black },
+      local: { orientation: setup.orientation },
+    });
+  }
+
+  /** Resolves Random colour and duellist choices afresh for every game, including rematches. */
   private startComputerGame(setup: Prefs['computerSetup']): void {
     const humanColor: Color =
       setup.colourChoice === 'random' ? (this.deps.random() < 0.5 ? 'w' : 'b') : setup.colourChoice;
+    const [you, opponent] = resolveDuellists(
+      setup.you,
+      setup.opponent,
+      this.duellistIds,
+      this.deps.random,
+    );
+    const byColor = <T>(mine: T, theirs: T): Record<Color, T> =>
+      humanColor === 'w' ? { w: mine, b: theirs } : { w: theirs, b: mine };
     this.startGame({
       mode: 'computer',
       timeControl: setup.timeControl,
+      duellists: byColor(you, opponent),
+      duellistChoices: byColor<DuellistChoice>(setup.you, setup.opponent),
       computer: { rank: setup.rank, humanColor, colourChoice: setup.colourChoice },
     });
   }
 
   startGame(config: GameConfig, restore?: SavedGame): void {
     this.endSession();
+    const duellists = {
+      w: this.duellist(config.duellists.w),
+      b: this.duellist(config.duellists.b),
+    };
+    const names = { w: duellists.w.name, b: duellists.b.name };
     const session = new GameSession(
       config,
       {
@@ -263,6 +296,7 @@ export class App {
         engine: config.mode === 'computer' ? this.engine : null,
         persist: this.persistence,
         site: this.deps.site,
+        duellistNames: names,
       },
       restore,
     );
@@ -271,16 +305,29 @@ export class App {
     this.mount('game', (root) =>
       mountGame(root, {
         session,
-        art: this.deps.art,
+        art: new DuellistArt(duellists, this.deps.baseUrl),
+        names,
         sound: this.soundControl,
-        onRematch: () =>
-          computer
-            ? this.startComputerGame({
-                rank: computer.rank,
-                colourChoice: computer.colourChoice,
-                timeControl: config.timeControl,
-              })
-            : this.startGame(config),
+        onRematch: () => {
+          const choices = config.duellistChoices;
+          if (computer) {
+            const theirs = computer.humanColor === 'w' ? 'b' : 'w';
+            this.startComputerGame({
+              rank: computer.rank,
+              colourChoice: computer.colourChoice,
+              timeControl: config.timeControl,
+              you: choices[computer.humanColor],
+              opponent: choices[theirs],
+            });
+          } else {
+            this.startLocalGame({
+              orientation: config.local?.orientation ?? 'pass-and-play',
+              timeControl: config.timeControl,
+              white: choices.w,
+              black: choices.b,
+            });
+          }
+        },
         onNewGame: () => (computer ? this.showSetupComputer() : this.showSetupLocal()),
         onHome: () => this.showHome(),
       }),

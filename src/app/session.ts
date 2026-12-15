@@ -403,7 +403,7 @@ export class GameSession {
   /** The game as saved: everything needed to resume it (02 §6). */
   toSaved(): Omit<SavedGame, 'savedAt'> {
     return {
-      schemaVersion: 1,
+      schemaVersion: 2,
       config: this.config,
       movesUci: this.game.movesUci,
       clockSnapshots: this.clockSnapshots.map((s) => ({ ...s })),

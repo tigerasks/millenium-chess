@@ -1,60 +1,57 @@
+import { parseRoster, type Duellist, type ParsedRoster } from '../../core/duellists';
 import { pieceKey } from '../../core/roster';
 import type { Color, PieceType } from '../../core/types';
 import type { ArtSource } from './tokens';
 
-/** `public/pieces/manifest.json`: piece key (e.g. "wQ") → art file name or null (02 §9). */
-export type ArtManifest = Record<string, { name: string; file: string | null }>;
-
-const IMAGE_FILE = /^[\w.-]+\.(png|webp|jpe?g)$/i;
-
-/** Keeps only well-formed entries; anything else means "no art" for that piece. */
-export function parseManifest(data: unknown): ArtManifest {
-  const manifest: ArtManifest = {};
-  if (typeof data !== 'object' || data === null) return manifest;
-  for (const [key, value] of Object.entries(data as Record<string, unknown>)) {
-    if (!/^[wb][KQRBNP]$/.test(key) || typeof value !== 'object' || value === null) continue;
-    const entry = value as Record<string, unknown>;
-    const name = typeof entry['name'] === 'string' ? entry['name'] : key;
-    const file =
-      typeof entry['file'] === 'string' && IMAGE_FILE.test(entry['file']) ? entry['file'] : null;
-    manifest[key] = { name, file };
+/** Fetches and validates `public/duellists/roster.json`; falls back to the default match. */
+export async function loadRoster(baseUrl: string): Promise<ParsedRoster> {
+  try {
+    const response = await fetch(`${baseUrl}duellists/roster.json`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const parsed = parseRoster(await response.json());
+    if (parsed.skipped > 0) {
+      console.warn(`Skipped ${parsed.skipped} invalid duellist entries in roster.json.`);
+    }
+    return parsed;
+  } catch (error) {
+    console.warn('Duellist roster unavailable; using placeholders.', error);
+    return parseRoster(null);
   }
-  return manifest;
 }
 
-/** Art from the manifest; a file that fails to load falls back to the placeholder, logged once. */
-export class ManifestArt implements ArtSource {
+/** URL of a duellist's small portrait, or null (FR-36). */
+export function avatarUrl(duellist: Duellist, baseUrl: string): string | null {
+  return duellist.avatar ? `${baseUrl}duellists/${duellist.avatar}` : null;
+}
+
+/**
+ * Art for one game: each colour's pieces come from its duellist (FR-38). An image that fails to
+ * load falls back to the placeholder for that piece, logged once.
+ */
+export class DuellistArt implements ArtSource {
   private readonly broken = new Set<string>();
 
   constructor(
-    private readonly manifest: ArtManifest,
+    private readonly duellists: Readonly<Record<Color, Duellist>>,
     private readonly baseUrl: string,
     private readonly warn: (message: string) => void = (m) => console.warn(m),
   ) {}
 
   url(color: Color, type: PieceType): string | null {
-    const key = pieceKey(color, type);
-    const file = this.manifest[key]?.file;
-    if (!file || this.broken.has(key)) return null;
-    return `${this.baseUrl}pieces/${file}`;
+    const file = this.duellists[color].pieces[type].file;
+    if (!file || this.broken.has(pieceKey(color, type))) return null;
+    return `${this.baseUrl}duellists/${file}`;
+  }
+
+  name(color: Color, type: PieceType): string {
+    return this.duellists[color].pieces[type].name;
   }
 
   markBroken(color: Color, type: PieceType): void {
     const key = pieceKey(color, type);
     if (this.broken.has(key)) return;
     this.broken.add(key);
-    this.warn(`Piece art for ${key} could not be loaded; using the placeholder.`);
-  }
-}
-
-/** Fetches the manifest; resolves with an empty one if it is missing or invalid. */
-export async function loadArt(baseUrl: string): Promise<ManifestArt> {
-  try {
-    const response = await fetch(`${baseUrl}pieces/manifest.json`);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return new ManifestArt(parseManifest(await response.json()), baseUrl);
-  } catch (error) {
-    console.warn('Piece art manifest unavailable; using placeholders.', error);
-    return new ManifestArt({}, baseUrl);
+    const duellist = this.duellists[color];
+    this.warn(`Art for ${duellist.name}'s ${duellist.pieces[type].name} could not be loaded.`);
   }
 }

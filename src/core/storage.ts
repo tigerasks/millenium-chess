@@ -1,3 +1,4 @@
+import { DEFAULT_DUELLISTS, type DuellistChoice, type DuellistId } from './duellists';
 import { Game } from './game';
 import { detectBoardOutcome } from './outcome';
 import { DEFAULT_RANK, isRankId } from './ranks';
@@ -24,8 +25,19 @@ export const PREFS_KEY = 'millennium-chess/v1/prefs';
 
 export interface Prefs {
   muted: boolean;
-  computerSetup: { rank: RankId; colourChoice: ColourChoice; timeControl: ClockSetting };
-  localSetup: { orientation: Orientation; timeControl: ClockSetting };
+  computerSetup: {
+    rank: RankId;
+    colourChoice: ColourChoice;
+    timeControl: ClockSetting;
+    you: DuellistChoice;
+    opponent: DuellistChoice;
+  };
+  localSetup: {
+    orientation: Orientation;
+    timeControl: ClockSetting;
+    white: DuellistChoice;
+    black: DuellistChoice;
+  };
 }
 
 export function defaultPrefs(): Prefs {
@@ -35,9 +47,27 @@ export function defaultPrefs(): Prefs {
       rank: DEFAULT_RANK,
       colourChoice: 'w',
       timeControl: { ...DEFAULT_TIME_CONTROL },
+      you: DEFAULT_DUELLISTS.first,
+      opponent: DEFAULT_DUELLISTS.second,
     },
-    localSetup: { orientation: 'pass-and-play', timeControl: { ...DEFAULT_TIME_CONTROL } },
+    localSetup: {
+      orientation: 'pass-and-play',
+      timeControl: { ...DEFAULT_TIME_CONTROL },
+      white: DEFAULT_DUELLISTS.first,
+      black: DEFAULT_DUELLISTS.second,
+    },
   };
+}
+
+const DUELLIST_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** Shape only; whether the id exists is checked against the roster by the caller. */
+export function isDuellistChoice(value: unknown): value is DuellistChoice {
+  return typeof value === 'string' && DUELLIST_ID.test(value);
+}
+
+export function isDuellistId(value: unknown): value is DuellistId {
+  return isDuellistChoice(value) && value !== 'random';
 }
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
@@ -107,6 +137,8 @@ export function loadPrefs(store: KeyValueStore): Prefs {
     if (isClockSetting(computer['timeControl'])) {
       prefs.computerSetup.timeControl = copySetting(computer['timeControl']);
     }
+    if (isDuellistChoice(computer['you'])) prefs.computerSetup.you = computer['you'];
+    if (isDuellistChoice(computer['opponent'])) prefs.computerSetup.opponent = computer['opponent'];
   }
 
   const local = data['localSetup'];
@@ -115,6 +147,8 @@ export function loadPrefs(store: KeyValueStore): Prefs {
     if (isClockSetting(local['timeControl'])) {
       prefs.localSetup.timeControl = copySetting(local['timeControl']);
     }
+    if (isDuellistChoice(local['white'])) prefs.localSetup.white = local['white'];
+    if (isDuellistChoice(local['black'])) prefs.localSetup.black = local['black'];
   }
   return prefs;
 }
@@ -126,7 +160,8 @@ export function savePrefs(store: KeyValueStore, prefs: Prefs): boolean {
 export const GAME_KEY = 'millennium-chess/v1/game';
 
 export interface SavedGame {
-  schemaVersion: 1;
+  /** 2 since duellists and unlimited time; version 1 saves are discarded (D-37). */
+  schemaVersion: 2;
   /** humanColor is already resolved when the colour choice was Random. */
   config: GameConfig;
   movesUci: UciMove[];
@@ -165,6 +200,14 @@ function isColor(value: unknown): value is Color {
 
 export function isGameConfig(value: unknown): value is GameConfig {
   if (!isRecord(value) || !isClockSetting(value['timeControl'])) return false;
+  const duellists = value['duellists'];
+  const choices = value['duellistChoices'];
+  if (!isRecord(duellists) || !isDuellistId(duellists['w']) || !isDuellistId(duellists['b'])) {
+    return false;
+  }
+  if (!isRecord(choices) || !isDuellistChoice(choices['w']) || !isDuellistChoice(choices['b'])) {
+    return false;
+  }
   if (value['mode'] === 'computer') {
     const computer = value['computer'];
     return (
@@ -186,7 +229,7 @@ export function isSavedGameShape(value: unknown): value is SavedGame {
   const moves = value['movesUci'];
   const snapshots = value['clockSnapshots'];
   return (
-    value['schemaVersion'] === 1 &&
+    value['schemaVersion'] === 2 &&
     isGameConfig(value['config']) &&
     Array.isArray(moves) &&
     moves.every((m) => typeof m === 'string') &&
@@ -203,13 +246,21 @@ export function isSavedGameShape(value: unknown): value is SavedGame {
 }
 
 /**
- * Loads the in-progress game. Anything unreadable, of another schema version, containing an
+ * Loads the in-progress game. With `knownDuellists`, a save naming a duellist that is no longer in
+ * the roster is discarded too. Anything unreadable, of another schema version, containing an
  * illegal move, or already finished is removed and null returned (FR-25).
  */
-export function loadGame(store: KeyValueStore): SavedGame | null {
+export function loadGame(
+  store: KeyValueStore,
+  knownDuellists?: readonly DuellistId[],
+): SavedGame | null {
   const data = readJson(store, GAME_KEY);
   if (data === null) return null;
-  if (!isSavedGameShape(data)) {
+  const unknownDuellist =
+    isSavedGameShape(data) &&
+    knownDuellists !== undefined &&
+    !(['w', 'b'] as const).every((c) => knownDuellists.includes(data.config.duellists[c]));
+  if (!isSavedGameShape(data) || unknownDuellist) {
     removeKey(store, GAME_KEY);
     return null;
   }

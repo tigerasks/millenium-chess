@@ -52,6 +52,7 @@ export function mount(root: HTMLElement, deps: SetupComputerDeps): () => void {
   play.textContent = 'Play';
   play.addEventListener('click', () =>
     deps.onPlay({
+      ...deps.initial,
       rank: rank.value,
       colourChoice: colour.value,
       timeControl: timeControl.timeControl,
