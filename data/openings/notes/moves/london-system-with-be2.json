@@ -1,0 +1,7 @@
+{
+  "1. d4 Nf6 2. Nf3 g6 3. Bf4 Bg7 4. e3 d6 5. Be2": "Develops the bishop modestly to e2, where it supports the kingside and keeps the f3 knight protected. Against a King's Indian setup, White prefers solidity over aiming at Black's fianchetto.",
+  "1. d4 Nf6 2. Nf3 g6 3. Bf4 Bg7 4. e3 d6 5. h3": "Gives the f4 bishop a retreat on h2 and stops ...Ng4 and ...Bg4. White prepares for ...e5 or ...Nh5 against the bishop.",
+  "1. d4 Nf6 2. Nf3 g6 3. Bf4 Bg7 4. e3 d6 5. Be2 O-O": "Castles behind the fianchetto, while White's modest Be2 shows no direct kingside plan. Black is now ready for ...c5 to hit d4, or ...Nbd7 and ...e5, which would also attack the f4 bishop.",
+  "1. d4 Nf6 2. Nf3 g6 3. Bf4 Bg7 4. e3 d6 5. h3 c5": "Strikes at d4, aiming to open the long diagonal for the g7 bishop. Black wants active counterplay.",
+  "1. d4 Nf6 2. Nf3 g6 3. Bf4 Bg7 4. e3 d6 5. h3 c5 6. Be2": "Develops the bishop and prepares castling. White keeps a solid structure and waits for Black to commit."
+}
