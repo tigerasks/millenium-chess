@@ -48,7 +48,7 @@ test('a reloaded game resumes paused with everything restored', async ({ page })
 
 for (const [label, corrupt] of [
   ['corrupt JSON', '{"schemaVersion":1,'],
-  ['a newer schema version', 'v2'],
+  ['a newer schema version', 'v3'],
 ] as const) {
   test(`a save with ${label} is discarded`, async ({ page }) => {
     await startLocalGame(page);
@@ -57,7 +57,7 @@ for (const [label, corrupt] of [
       ([key, value]) => {
         const raw = localStorage.getItem(key) ?? '{}';
         const next =
-          value === 'v2' ? JSON.stringify({ ...JSON.parse(raw), schemaVersion: 2 }) : value;
+          value === 'v3' ? JSON.stringify({ ...JSON.parse(raw), schemaVersion: 3 }) : value;
         localStorage.setItem(key, next);
       },
       [GAME_KEY, corrupt] as const,

@@ -76,7 +76,7 @@ test.describe('pass-and-play', () => {
       .evaluate((el) => getComputedStyle(el).rotate);
     expect(blackRotate).toBe('180deg');
     await expect(area(page, 'bottom').locator('.player__label')).toHaveText('Marik');
-    await expect(area(page, 'top').locator('.player__label')).toHaveText('Yugi');
+    await expect(area(page, 'top').locator('.player__label')).toHaveText('Yami Yugi');
   });
 
   test('the turn is instant with reduced motion', async ({ page }) => {

@@ -8,14 +8,22 @@ const TEST_PNG = Buffer.from(
   'base64',
 );
 
-/** Serves the shipped manifest with every piece on placeholders except the white queen. */
-async function useManifest(page: Page, wQFile: string): Promise<void> {
-  await page.route('**/pieces/manifest.json', async (route) => {
+interface RosterJson {
+  duellists: { id: string; pieces: Record<string, { file: string | null }> }[];
+}
+
+/** Serves the shipped roster with every piece on placeholders except Yami Yugi's queen. */
+async function useRoster(page: Page, queenFile: string): Promise<void> {
+  await page.route('**/duellists/roster.json', async (route) => {
     const response = await route.fetch();
-    const manifest = (await response.json()) as Record<string, { name: string; file: unknown }>;
-    for (const entry of Object.values(manifest)) entry.file = null;
-    manifest['wQ'] = { name: 'Slifer the Sky Dragon', file: wQFile };
-    await route.fulfill({ response, json: manifest });
+    const roster = (await response.json()) as RosterJson;
+    for (const duellist of roster.duellists) {
+      for (const piece of Object.values(duellist.pieces)) piece.file = null;
+      if (duellist.id === 'yami-yugi' && duellist.pieces['q']) {
+        duellist.pieces['q'].file = `yami-yugi/${queenFile}`;
+      }
+    }
+    await route.fulfill({ response, json: roster });
   });
 }
 
@@ -32,13 +40,13 @@ test('every piece shows the shipped card art', async ({ page }) => {
   );
   await expect(pieceOn(page, 'e8').locator('img.token__art')).toHaveAttribute(
     'src',
-    /pieces\/yami-marik\.jpg$/,
+    /duellists\/marik\/k\.jpg$/,
   );
 });
 
 test('the white queen shows supplied art with a gold ring and badge', async ({ page }) => {
-  await useManifest(page, 'test-queen.png');
-  await page.route('**/pieces/test-queen.png', (route) =>
+  await useRoster(page, 'test-queen.png');
+  await page.route('**/duellists/yami-yugi/test-queen.png', (route) =>
     route.fulfill({ body: TEST_PNG, contentType: 'image/png' }),
   );
   await page.goto('./');
@@ -65,7 +73,7 @@ test('missing art falls back to the placeholder with one warning', async ({ page
   page.on('console', (msg) => {
     if (msg.type() === 'warning') warnings.push(msg.text());
   });
-  await useManifest(page, 'missing-queen.png');
+  await useRoster(page, 'missing-queen.png');
   await page.goto('./');
   await startLocalGame(page, { orientation: 'Face-to-face' });
   await expect(pieceOn(page, 'd1')).toHaveClass(/token--placeholder/);
@@ -75,7 +83,7 @@ test('missing art falls back to the placeholder with one warning', async ({ page
   await tap(page, 'a7');
   await tap(page, 'a8');
   await expect(page.locator('[data-promotion="q"] .token--placeholder')).toHaveCount(1);
-  expect(warnings.filter((w) => w.includes('wQ'))).toHaveLength(1);
+  expect(warnings.filter((w) => w.includes('Slifer the Sky Dragon'))).toHaveLength(1);
 });
 
 test('all assets come from the site itself and headings use Cinzel', async ({ page }) => {
