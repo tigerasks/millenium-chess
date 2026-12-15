@@ -311,7 +311,7 @@ These are starting values for later tuning; ratings for ranks 1–5 are approxim
 
 The ⋯ menu holds: Resign, Offer draw (local only), Export PGN, New game, Home.
 
-Size the board with `min(100vw - 16px, 100dvh - <sum of the other rows>)`. The opening panel's height (about 76 px) counts as a row only while the trainer is on, so turning it on can shrink the board slightly on short screens; at 360×640 the board stays at least 320 px.
+Size the board with `min(100vw - 16px, 100dvh - <sum of the other rows>)`. The opening panel's height (86 px, or 103 px from 760 px tall) counts as a row only while the trainer is on, so turning it on can shrink the board on short screens; at 360×640 the board stays at least 300 px.
 
 **Wide landscape** (FR-31): the board is on the left; the right-hand panel stacks the opponent area, opening panel (when on, full text, no truncation), move list, bottom area and action bar.
 
@@ -378,7 +378,7 @@ Size the board with `min(100vw - 16px, 100dvh - <sum of the other rows>)`. The o
 ### 8.7 Opening panel (`parts/opening-panel.ts`, FR-41)
 
 - A `section` with `aria-live="polite"`: heading (ECO in the gold accent, then the name) and body.
-- Body clamped to three lines (`-webkit-line-clamp`); when clamped, the panel is a button that opens `showDialog` with the full heading and body.
+- Body clamped to two lines, or three from 760 px tall (`-webkit-line-clamp`); the panel is a button that opens `showDialog` with the full heading, body and "About this opening".
 - The action-bar toggle is an icon button (open-book glyph) with `aria-pressed`, like Sound.
 - **Book moves (n)** is a 44 px text button at the panel's foot; it opens `showDialog` (with the face-to-face placement of the player to move) listing the moves. Nothing about the moves is rendered until it is tapped.
 - Face-to-face: the panel gets the same 180° turn as the pieces while Black is to move (`board--pieces-flipped` state, FR-27).
@@ -456,7 +456,7 @@ The README explains how to change a roster or replace an image.
 4. Fails the build if a note's key isn't a canonical path of a book move or a family name (catches typos and stale keys after a dataset update), and prints coverage (moves with notes / 8,192).
 5. With `--worklist`, writes `data/openings/worklist/<family-slug>.json` instead: every move of that family without a note, with its canonical path, the named lines passing through it, and the FEN before and after. This is the input for writing notes; it is not committed.
 
-**Runtime** (`core/openings.ts`, pure): `describe(movesUci, book) → { eco, name, note, bookMoves } | { outOfBook, leftWith, lastName }` and `lastNamedOpening(movesUci, book) → { eco, name } | null` (for the PGN tags), walking the moves from the start position. The UI fetches `book.json` once on first use (FR-44); PGN export awaits the same load.
+**Runtime** (`core/openings.ts`, pure): `describe(movesUci, book) → { eco, name, note, bookMoves } | { outOfBook, leftWith, lastName }` and `lastNamedOpening(movesUci, book) → { eco, name } | null` (for the PGN tags), walking the moves from the start position. The UI fetches `book.json` once on first use (FR-44); the export dialog starts the same load when it opens, and the PGN gets the tags if the book is ready when it is generated.
 
 **Notes authoring:** written for this project in short plain English (FR-43), from the worklist, one family per batch (largest: Sicilian Defense, about 850 moves, split by variation; then Queen's Gambit Declined, about 520). Each move's note is written with the whole line in view, so a note can refer to the plan the earlier moves set up. Every batch is a separate commit so the owner can review and edit it; the build's coverage count tracks progress.
 
