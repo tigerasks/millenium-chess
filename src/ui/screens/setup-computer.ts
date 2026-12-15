@@ -48,9 +48,9 @@ export function mount(root: HTMLElement, deps: SetupComputerDeps): () => void {
     value: deps.initial.colourChoice,
     className: 'choices--row',
     choices: [
-      { value: 'w', label: 'Yugi (White)' },
+      { value: 'w', label: 'White' },
       { value: 'random', label: 'Random' },
-      { value: 'b', label: 'Marik (Black)' },
+      { value: 'b', label: 'Black' },
     ],
   });
   const timeControl = new TimeControlPicker(deps.initial.timeControl);
