@@ -115,3 +115,24 @@ describe('duellist names', () => {
     expect(pgn).toContain('[Black "Mai"]');
   });
 });
+
+describe('opening tags', () => {
+  it('adds ECO and Opening after Termination', () => {
+    const pgn = buildPgn({
+      config: LOCAL,
+      sans: ['e4', 'c5'],
+      site: SITE,
+      date: DATE,
+      opening: { eco: 'B20', name: 'Sicilian Defense' },
+    });
+    expect(pgn).toContain(
+      '[Termination "unterminated"]\n[ECO "B20"]\n[Opening "Sicilian Defense"]\n',
+    );
+  });
+
+  it('omits them without an opening', () => {
+    const pgn = buildPgn({ config: LOCAL, sans: [], site: SITE, date: DATE, opening: null });
+    expect(pgn).not.toContain('[ECO');
+    expect(pgn).not.toContain('[Opening');
+  });
+});
