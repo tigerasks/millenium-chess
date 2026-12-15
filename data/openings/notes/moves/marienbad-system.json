@@ -1,0 +1,9 @@
+{
+  "1. d4 Nf6 2. Nf3 b6 3. g3": "Prepares Bg2 to contest the long diagonal that Black's queenside fianchetto is about to occupy. White keeps the c-pawn back for now.",
+  "1. d4 Nf6 2. Nf3 b6 3. g3 Bb7": "Develops the bishop to the long diagonal, fighting for e4 and opposing White's coming fianchetto. Black controls the centre with pieces.",
+  "1. d4 Nf6 2. Nf3 b6 3. g3 Bb7 4. Bg2": "Completes the fianchetto, neutralising Black's bishop on the long diagonal. White prepares O-O and c4 to gain space.",
+  "1. d4 Nf6 2. Nf3 b6 3. g3 Bb7 4. Bg2 c5": "Strikes at d4 from the side, aiming to open the long diagonal for the b7 bishop. Black plays actively before White can play c4.",
+  "1. d4 Nf6 2. Nf3 b6 3. g3 Bb7 4. Bg2 c5 5. c4": "Adds the c-pawn to the fight for d5, ignoring the tension on d4. White plans to recapture on d4 with the queen or knight.",
+  "1. d4 Nf6 2. Nf3 b6 3. g3 Bb7 4. Bg2 c5 5. c4 cxd4": "Exchanges on d4, opening the c-file and the long diagonal. Black aims to gain time against White's recapturing piece.",
+  "1. d4 Nf6 2. Nf3 b6 3. g3 Bb7 4. Bg2 c5 5. c4 cxd4 6. Qxd4": "Recaptures with the queen, centralising it. White aims to keep a space advantage, though the queen can be hit by ...Nc6."
+}
