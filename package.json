@@ -9,9 +9,9 @@
   },
   "scripts": {
     "copy-engine": "node scripts/copy-engine.mjs",
-    "predev": "npm run copy-engine",
+    "predev": "npm run copy-engine && npm run build-openings",
     "dev": "vite",
-    "prebuild": "npm run copy-engine",
+    "prebuild": "npm run copy-engine && npm run build-openings",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
     "test": "vitest run",
@@ -19,7 +19,8 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
-    "ladder-check": "node scripts/ladder-check.mjs"
+    "ladder-check": "node scripts/ladder-check.mjs",
+    "build-openings": "node scripts/build-openings.mjs"
   },
   "dependencies": {
     "@fontsource/cinzel": "5.3.1",

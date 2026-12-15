@@ -7,3 +7,5 @@ coverage/
 *.log
 .DS_Store
 .cache/
+public/openings/
+data/openings/worklist/
