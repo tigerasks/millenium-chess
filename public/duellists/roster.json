@@ -467,7 +467,12 @@
           "name": "Exodia Necross",
           "file": "ishizu/q.jpg",
           "source": {
-            "file": "ExodiaNecross-OW.png"
+            "file": "ExodiaNecross-OW.png",
+            "crop": {
+              "x": 120,
+              "y": 10,
+              "size": 296
+            }
           }
         },
         "r": {
