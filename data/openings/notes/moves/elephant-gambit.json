@@ -1,0 +1,10 @@
+{
+  "1. e4 e5 2. Nf3 d5": "Black counter-attacks e4 straight away, ignoring the threat to e5. It is a gambit that aims for quick piece play, but White can take on e5 or d5 and keep an extra pawn.",
+  "1. e4 e5 2. Nf3 d5 3. exd5": "White takes the d-pawn and keeps the knight's attack on e5. Black must decide whether to protect e5 or push it forward.",
+  "1. e4 e5 2. Nf3 d5 3. Nxe5": "White grabs the e5-pawn, leaving e4 hanging. White keeps a centralised knight and hopes to show that Black has weakened the centre.",
+  "1. e4 e5 2. Nf3 d5 3. exd5 Bd6": "The bishop defends e5 and develops. Black gives up the d5-pawn for quick development and a solid centre.",
+  "1. e4 e5 2. Nf3 d5 3. exd5 e4": "Black pushes past, kicking the f3-knight and gaining space. Black is a pawn down but hopes for active piece play.",
+  "1. e4 e5 2. Nf3 d5 3. Nxe5 dxe4": "Black regains the pawn, opening the d-file. The position becomes open, with both sides having central knights or pawns.",
+  "1. e4 e5 2. Nf3 d5 3. Nxe5 dxe4 4. Bc4": "Aims the bishop at f7, which the e5 knight is already eyeing, so Bxf7+ and Nxf7 ideas are in the air. White develops at speed against the loosened Elephant Gambit position, while Black's e4 pawn is far advanced and needs support.",
+  "1. e4 e5 2. Nf3 d5 3. Nxe5 dxe4 4. Bc4 Qg5": "The queen attacks the e5-knight and the g2-pawn at the same time. Black hopes to win material, but the queen can become a target."
+}
