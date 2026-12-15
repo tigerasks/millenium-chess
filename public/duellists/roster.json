@@ -1,0 +1,999 @@
+{
+  "duellists": [
+    {
+      "id": "yami-yugi",
+      "name": "Yami Yugi",
+      "popularity": 1,
+      "avatar": "yami-yugi/avatar.jpg",
+      "pieces": {
+        "k": {
+          "name": "Yami Yugi",
+          "file": "yami-yugi/k.jpg",
+          "source": {
+            "file": "Yamiyugiddm.png",
+            "crop": {
+              "x": 282,
+              "y": 0,
+              "size": 716
+            }
+          }
+        },
+        "q": {
+          "name": "Slifer the Sky Dragon",
+          "file": "yami-yugi/q.jpg",
+          "source": {
+            "file": "SlifertheSkyDragon-OW.png"
+          }
+        },
+        "r": {
+          "name": "Dark Magician",
+          "file": "yami-yugi/r.jpg",
+          "source": {
+            "file": "DarkMagician-OW.png"
+          }
+        },
+        "b": {
+          "name": "Dark Magician Girl",
+          "file": "yami-yugi/b.jpg",
+          "source": {
+            "file": "DarkMagicianGirl-OW.png"
+          }
+        },
+        "n": {
+          "name": "Gaia The Fierce Knight",
+          "file": "yami-yugi/n.jpg",
+          "source": {
+            "file": "GaiaTheFierceKnight-OW.png"
+          }
+        },
+        "p": {
+          "name": "Kuriboh",
+          "file": "yami-yugi/p.jpg",
+          "source": {
+            "file": "Kuriboh-OW.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "kaiba",
+      "name": "Kaiba",
+      "popularity": 2,
+      "avatar": "kaiba/avatar.jpg",
+      "pieces": {
+        "k": {
+          "name": "Kaiba",
+          "file": "kaiba/k.jpg",
+          "source": {
+            "file": "Seto_Kaiba.png",
+            "crop": {
+              "x": 175,
+              "y": 0,
+              "size": 591
+            }
+          }
+        },
+        "q": {
+          "name": "Obelisk the Tormentor",
+          "file": "kaiba/q.jpg",
+          "source": {
+            "file": "ObelisktheTormentor-OW.png"
+          }
+        },
+        "r": {
+          "name": "Blue-Eyes White Dragon",
+          "file": "kaiba/r.jpg",
+          "source": {
+            "file": "BlueEyesWhiteDragon-OW.png"
+          }
+        },
+        "b": {
+          "name": "Lord of D.",
+          "file": "kaiba/b.jpg",
+          "source": {
+            "file": "LordofD-OW.png"
+          }
+        },
+        "n": {
+          "name": "Vorse Raider",
+          "file": "kaiba/n.jpg",
+          "source": {
+            "file": "VorseRaider-OW.png"
+          }
+        },
+        "p": {
+          "name": "Saggi the Dark Clown",
+          "file": "kaiba/p.jpg",
+          "source": {
+            "file": "SaggitheDarkClown-OW.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "jonouchi",
+      "name": "Jonouchi",
+      "popularity": 3,
+      "avatar": "jonouchi/avatar.jpg",
+      "pieces": {
+        "k": {
+          "name": "Jonouchi",
+          "file": "jonouchi/k.jpg",
+          "source": {
+            "file": "Joey_wheeler.png",
+            "crop": {
+              "x": 254,
+              "y": 0,
+              "size": 574
+            }
+          }
+        },
+        "q": {
+          "name": "Red-Eyes Black Dragon",
+          "file": "jonouchi/q.jpg",
+          "source": {
+            "file": "RedEyesBlackDragon-OW.png"
+          }
+        },
+        "r": {
+          "name": "Jinzo",
+          "file": "jonouchi/r.jpg",
+          "source": {
+            "file": "Jinzo-OW.png"
+          }
+        },
+        "b": {
+          "name": "Time Wizard",
+          "file": "jonouchi/b.jpg",
+          "source": {
+            "file": "TimeWizard-OW.png"
+          }
+        },
+        "n": {
+          "name": "Gearfried the Iron Knight",
+          "file": "jonouchi/n.jpg",
+          "source": {
+            "file": "GearfriedtheIronKnight-OW.png"
+          }
+        },
+        "p": {
+          "name": "Swordsman of Landstar",
+          "file": "jonouchi/p.jpg",
+          "source": {
+            "file": "SwordsmanofLandstar-OW.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "marik",
+      "name": "Marik",
+      "popularity": 4,
+      "avatar": "marik/avatar.jpg",
+      "pieces": {
+        "k": {
+          "name": "Marik",
+          "file": "marik/k.jpg",
+          "source": {
+            "file": "Yami_marik6.png",
+            "crop": {
+              "x": 40,
+              "y": 0,
+              "size": 520
+            }
+          }
+        },
+        "q": {
+          "name": "The Winged Dragon of Ra",
+          "file": "marik/q.jpg",
+          "source": {
+            "file": "TheWingedDragonofRa-OW.png"
+          }
+        },
+        "r": {
+          "name": "Lava Golem",
+          "file": "marik/r.jpg",
+          "source": {
+            "file": "LavaGolem-OW.png"
+          }
+        },
+        "b": {
+          "name": "Helpoemer",
+          "file": "marik/b.jpg",
+          "source": {
+            "file": "Helpoemer-OW.png"
+          }
+        },
+        "n": {
+          "name": "Viser Des",
+          "file": "marik/n.jpg",
+          "source": {
+            "file": "ViserDes-MADU-EN-VG-artwork.png"
+          }
+        },
+        "p": {
+          "name": "Ghoul",
+          "file": "marik/p.jpg",
+          "source": {
+            "file": "Ghouls.png",
+            "crop": {
+              "x": 395,
+              "y": 180,
+              "size": 240
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "yami-bakura",
+      "name": "Yami Bakura",
+      "popularity": 5,
+      "avatar": "yami-bakura/avatar.jpg",
+      "pieces": {
+        "k": {
+          "name": "Yami Bakura",
+          "file": "yami-bakura/k.jpg",
+          "source": {
+            "file": "Yami_Bakura.png",
+            "crop": {
+              "x": 172,
+              "y": 0,
+              "size": 360
+            }
+          }
+        },
+        "q": {
+          "name": "Dark Necrofear",
+          "file": "yami-bakura/q.jpg",
+          "source": {
+            "file": "DarkNecrofear-OW.png"
+          }
+        },
+        "r": {
+          "name": "Earthbound Spirit",
+          "file": "yami-bakura/r.jpg",
+          "source": {
+            "file": "EarthboundSpirit-OW.png"
+          }
+        },
+        "b": {
+          "name": "The Earl of Demise",
+          "file": "yami-bakura/b.jpg",
+          "source": {
+            "file": "TheEarlofDemise-OW.png"
+          }
+        },
+        "n": {
+          "name": "Headless Knight",
+          "file": "yami-bakura/n.jpg",
+          "source": {
+            "file": "HeadlessKnight-OW.png"
+          }
+        },
+        "p": {
+          "name": "Morphing Jar",
+          "file": "yami-bakura/p.jpg",
+          "source": {
+            "file": "MorphingJar-OW.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "mai",
+      "name": "Mai",
+      "popularity": 6,
+      "avatar": "mai/avatar.jpg",
+      "pieces": {
+        "k": {
+          "name": "Mai",
+          "file": "mai/k.jpg",
+          "source": {
+            "file": "MaiKujaku.png",
+            "crop": {
+              "x": 127,
+              "y": 2,
+              "size": 360
+            }
+          }
+        },
+        "q": {
+          "name": "Harpie's Pet Dragon",
+          "file": "mai/q.jpg",
+          "source": {
+            "file": "HarpiesPetDragon-OW.png"
+          }
+        },
+        "r": {
+          "name": "Harpie Lady Sisters",
+          "file": "mai/r.jpg",
+          "source": {
+            "file": "HarpieLadySisters-OW.png"
+          }
+        },
+        "b": {
+          "name": "Cyber Harpie Lady",
+          "file": "mai/b.jpg",
+          "source": {
+            "file": "CyberHarpieLady-MADU-JP-VG-artwork.png"
+          }
+        },
+        "n": {
+          "name": "Harpie Queen",
+          "file": "mai/n.jpg",
+          "source": {
+            "file": "HarpieQueen-MADU-JP-VG-artwork.png"
+          }
+        },
+        "p": {
+          "name": "Harpie Lady",
+          "file": "mai/p.jpg",
+          "source": {
+            "file": "HarpieLady-OW.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "pegasus",
+      "name": "Pegasus",
+      "popularity": 7,
+      "avatar": "pegasus/avatar.jpg",
+      "pieces": {
+        "k": {
+          "name": "Pegasus",
+          "file": "pegasus/k.jpg",
+          "source": {
+            "file": "MaximillionPegasus.jpg",
+            "crop": {
+              "x": 343,
+              "y": 108,
+              "size": 757
+            }
+          }
+        },
+        "q": {
+          "name": "Thousand-Eyes Restrict",
+          "file": "pegasus/q.jpg",
+          "source": {
+            "file": "ThousandEyesRestrict-OW.png"
+          }
+        },
+        "r": {
+          "name": "Blue-Eyes Toon Dragon",
+          "file": "pegasus/r.jpg",
+          "source": {
+            "file": "BlueEyesToonDragon-OW.png"
+          }
+        },
+        "b": {
+          "name": "Toon Mermaid",
+          "file": "pegasus/b.jpg",
+          "source": {
+            "file": "ToonMermaid-OW.png"
+          }
+        },
+        "n": {
+          "name": "Toon Summoned Skull",
+          "file": "pegasus/n.jpg",
+          "source": {
+            "file": "ToonSummonedSkull-OW.png"
+          }
+        },
+        "p": {
+          "name": "Illusionist Faceless Mage",
+          "file": "pegasus/p.jpg",
+          "source": {
+            "file": "IllusionistFacelessMage-OW.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "anzu",
+      "name": "Anzu",
+      "popularity": 8,
+      "avatar": "anzu/avatar.jpg",
+      "pieces": {
+        "k": {
+          "name": "Anzu",
+          "file": "anzu/k.jpg",
+          "source": {
+            "file": "Téa_Gardner.png",
+            "crop": {
+              "x": 242,
+              "y": 0,
+              "size": 536
+            }
+          }
+        },
+        "q": {
+          "name": "Dunames Dark Witch",
+          "file": "anzu/q.jpg",
+          "source": {
+            "file": "DunamesDarkWitch-OW.png"
+          }
+        },
+        "r": {
+          "name": "Shining Friendship",
+          "file": "anzu/r.jpg",
+          "source": {
+            "file": "ShiningFriendship-OW.png"
+          }
+        },
+        "b": {
+          "name": "Magician of Faith",
+          "file": "anzu/b.jpg",
+          "source": {
+            "file": "MagicianofFaith-MADU-EN-VG-artwork.png"
+          }
+        },
+        "n": {
+          "name": "Spirit of the Harp",
+          "file": "anzu/n.jpg",
+          "source": {
+            "file": "SpiritoftheHarp-OW.png"
+          }
+        },
+        "p": {
+          "name": "Happy Lover",
+          "file": "anzu/p.jpg",
+          "source": {
+            "file": "HappyLover-OW.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "ishizu",
+      "name": "Ishizu",
+      "popularity": 9,
+      "avatar": "ishizu/avatar.jpg",
+      "pieces": {
+        "k": {
+          "name": "Ishizu",
+          "file": "ishizu/k.jpg",
+          "source": {
+            "file": "Ishizubcf.png",
+            "crop": {
+              "x": 108,
+              "y": 12,
+              "size": 360
+            }
+          }
+        },
+        "q": {
+          "name": "Exodia Necross",
+          "file": "ishizu/q.jpg",
+          "source": {
+            "file": "ExodiaNecross-OW.png"
+          }
+        },
+        "r": {
+          "name": "Mudora",
+          "file": "ishizu/r.jpg",
+          "source": {
+            "file": "Mudora-OW.png"
+          }
+        },
+        "b": {
+          "name": "Kelbek",
+          "file": "ishizu/b.jpg",
+          "source": {
+            "file": "Kelbek-OW.png"
+          }
+        },
+        "n": {
+          "name": "Keldo",
+          "file": "ishizu/n.jpg",
+          "source": {
+            "file": "Keldo-OW.png"
+          }
+        },
+        "p": {
+          "name": "Agido",
+          "file": "ishizu/p.jpg",
+          "source": {
+            "file": "Agido-OW.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "mokuba",
+      "name": "Mokuba",
+      "popularity": 10,
+      "avatar": "mokuba/avatar.jpg",
+      "pieces": {
+        "k": {
+          "name": "Mokuba",
+          "file": "mokuba/k.jpg",
+          "source": {
+            "file": "Mokuba_Kaiba.png",
+            "crop": {
+              "x": 183,
+              "y": 20,
+              "size": 752
+            }
+          }
+        },
+        "q": {
+          "name": "Blue-Eyes Ultimate Dragon",
+          "file": "mokuba/q.jpg",
+          "source": {
+            "file": "BlueEyesUltimateDragon-OW.png"
+          }
+        },
+        "r": {
+          "name": "Cyber-Stein",
+          "file": "mokuba/r.jpg",
+          "source": {
+            "file": "CyberStein-TF05-JP-VG-artwork.png"
+          }
+        },
+        "b": {
+          "name": "Man-Eating Plant",
+          "file": "mokuba/b.jpg",
+          "source": {
+            "file": "ManEatingPlant-OW.png"
+          }
+        },
+        "n": {
+          "name": "Kanan the Swordmistress",
+          "file": "mokuba/n.jpg",
+          "source": {
+            "file": "KanantheSwordmistress-MADU-JP-VG-artwork.png"
+          }
+        },
+        "p": {
+          "name": "Krokodilus",
+          "file": "mokuba/p.jpg",
+          "source": {
+            "file": "Krokodilus-OW.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "sugoroku",
+      "name": "Sugoroku",
+      "popularity": 11,
+      "avatar": "sugoroku/avatar.jpg",
+      "pieces": {
+        "k": {
+          "name": "Sugoroku",
+          "file": "sugoroku/k.jpg",
+          "source": {
+            "file": "Solomon_Muto.png",
+            "crop": {
+              "x": 613,
+              "y": 27,
+              "size": 810
+            }
+          }
+        },
+        "q": {
+          "name": "Exodia the Forbidden One",
+          "file": "sugoroku/q.jpg",
+          "source": {
+            "file": "ExodiatheForbiddenOne-OW.png"
+          }
+        },
+        "r": {
+          "name": "Summoned Skull",
+          "file": "sugoroku/r.jpg",
+          "source": {
+            "file": "SummonedSkull-OW.png"
+          }
+        },
+        "b": {
+          "name": "Curse of Dragon",
+          "file": "sugoroku/b.jpg",
+          "source": {
+            "file": "CurseofDragon-OW.png"
+          }
+        },
+        "n": {
+          "name": "Celtic Guardian",
+          "file": "sugoroku/n.jpg",
+          "source": {
+            "file": "CelticGuardian-OW.png"
+          }
+        },
+        "p": {
+          "name": "Beaver Warrior",
+          "file": "sugoroku/p.jpg",
+          "source": {
+            "file": "BeaverWarrior-OW.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "odion",
+      "name": "Odion",
+      "popularity": 12,
+      "avatar": "odion/avatar.jpg",
+      "pieces": {
+        "k": {
+          "name": "Odion",
+          "file": "odion/k.jpg",
+          "source": {
+            "file": "Odion.png",
+            "crop": {
+              "x": 104,
+              "y": 0,
+              "size": 432
+            }
+          }
+        },
+        "q": {
+          "name": "Mystical Beast of Serket",
+          "file": "odion/q.jpg",
+          "source": {
+            "file": "MysticalBeastofSerket-OW.png"
+          }
+        },
+        "r": {
+          "name": "Embodiment of Apophis",
+          "file": "odion/r.jpg",
+          "source": {
+            "file": "EmbodimentofApophis-OW.png"
+          }
+        },
+        "b": {
+          "name": "Dark Jeroid",
+          "file": "odion/b.jpg",
+          "source": {
+            "file": "DarkJeroid-OW.png"
+          }
+        },
+        "n": {
+          "name": "Mystical Knight of Jackal",
+          "file": "odion/n.jpg",
+          "source": {
+            "file": "MysticalKnightofJackal-MADU-EN-VG-artwork.png"
+          }
+        },
+        "p": {
+          "name": "Dummy Golem",
+          "file": "odion/p.jpg",
+          "source": {
+            "file": "DummyGolem-MADU-EN-VG-artwork.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "weevil",
+      "name": "Weevil",
+      "popularity": 13,
+      "avatar": "weevil/avatar.jpg",
+      "pieces": {
+        "k": {
+          "name": "Weevil",
+          "file": "weevil/k.jpg",
+          "source": {
+            "file": "Weevil_Underwood.png",
+            "crop": {
+              "x": 116,
+              "y": 0,
+              "size": 408
+            }
+          }
+        },
+        "q": {
+          "name": "Perfectly Ultimate Great Moth",
+          "file": "weevil/q.jpg",
+          "source": {
+            "file": "PerfectlyUltimateGreatMoth-OW.png"
+          }
+        },
+        "r": {
+          "name": "Insect Queen",
+          "file": "weevil/r.jpg",
+          "source": {
+            "file": "InsectQueen-OW.png"
+          }
+        },
+        "b": {
+          "name": "Great Moth",
+          "file": "weevil/b.jpg",
+          "source": {
+            "file": "GreatMoth-OW.png"
+          }
+        },
+        "n": {
+          "name": "Killer Needle",
+          "file": "weevil/n.jpg",
+          "source": {
+            "file": "KillerNeedle-OW.png"
+          }
+        },
+        "p": {
+          "name": "Petit Moth",
+          "file": "weevil/p.jpg",
+          "source": {
+            "file": "PetitMoth-MADU-EN-VG-artwork.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "rex-raptor",
+      "name": "Rex Raptor",
+      "popularity": 14,
+      "avatar": "rex-raptor/avatar.jpg",
+      "pieces": {
+        "k": {
+          "name": "Rex Raptor",
+          "file": "rex-raptor/k.jpg",
+          "source": {
+            "file": "Rex_Raptor.png",
+            "crop": {
+              "x": 103,
+              "y": 0,
+              "size": 408
+            }
+          }
+        },
+        "q": {
+          "name": "Two-Headed King Rex",
+          "file": "rex-raptor/q.jpg",
+          "source": {
+            "file": "TwoHeadedKingRex-OW.png"
+          }
+        },
+        "r": {
+          "name": "Serpent Night Dragon",
+          "file": "rex-raptor/r.jpg",
+          "source": {
+            "file": "SerpentNightDragon-OW.png"
+          }
+        },
+        "b": {
+          "name": "Sword Arm of Dragon",
+          "file": "rex-raptor/b.jpg",
+          "source": {
+            "file": "SwordArmofDragon-OW.png"
+          }
+        },
+        "n": {
+          "name": "Megazowler",
+          "file": "rex-raptor/n.jpg",
+          "source": {
+            "file": "Megazowler-OW.png"
+          }
+        },
+        "p": {
+          "name": "Uraby",
+          "file": "rex-raptor/p.jpg",
+          "source": {
+            "file": "Uraby-MADU-EN-VG-artwork.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "bandit-keith",
+      "name": "Bandit Keith",
+      "popularity": 15,
+      "avatar": "bandit-keith/avatar.jpg",
+      "pieces": {
+        "k": {
+          "name": "Bandit Keith",
+          "file": "bandit-keith/k.jpg",
+          "source": {
+            "file": "Bandit_Keith.png",
+            "crop": {
+              "x": 192,
+              "y": 0,
+              "size": 405
+            }
+          }
+        },
+        "q": {
+          "name": "Barrel Dragon",
+          "file": "bandit-keith/q.jpg",
+          "source": {
+            "file": "BarrelDragon-OW.png"
+          }
+        },
+        "r": {
+          "name": "Blowback Dragon",
+          "file": "bandit-keith/r.jpg",
+          "source": {
+            "file": "BlowbackDragon-MADU-JP-VG-artwork.png"
+          }
+        },
+        "b": {
+          "name": "Slot Machine",
+          "file": "bandit-keith/b.jpg",
+          "source": {
+            "file": "SlotMachine-OW.png"
+          }
+        },
+        "n": {
+          "name": "Launcher Spider",
+          "file": "bandit-keith/n.jpg",
+          "source": {
+            "file": "LauncherSpider-OW.png"
+          }
+        },
+        "p": {
+          "name": "Robotic Knight",
+          "file": "bandit-keith/p.jpg",
+          "source": {
+            "file": "RoboticKnight-MADU-JP-VG-artwork.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "mako",
+      "name": "Mako Tsunami",
+      "popularity": 16,
+      "avatar": "mako/avatar.jpg",
+      "pieces": {
+        "k": {
+          "name": "Mako Tsunami",
+          "file": "mako/k.jpg",
+          "source": {
+            "file": "Mako_Tsunami.jpg",
+            "crop": {
+              "x": 104,
+              "y": 0,
+              "size": 432
+            }
+          }
+        },
+        "q": {
+          "name": "The Legendary Fisherman",
+          "file": "mako/q.jpg",
+          "source": {
+            "file": "TheLegendaryFisherman-OW.png"
+          }
+        },
+        "r": {
+          "name": "Fortress Whale",
+          "file": "mako/r.jpg",
+          "source": {
+            "file": "FortressWhale-OW.png"
+          }
+        },
+        "b": {
+          "name": "Kairyu-Shin",
+          "file": "mako/b.jpg",
+          "source": {
+            "file": "KairyuShin-OW.png"
+          }
+        },
+        "n": {
+          "name": "Fiend Kraken",
+          "file": "mako/n.jpg",
+          "source": {
+            "file": "FiendKraken-OW.png"
+          }
+        },
+        "p": {
+          "name": "Jellyfish",
+          "file": "mako/p.jpg",
+          "source": {
+            "file": "Jellyfish-OW.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "bonz",
+      "name": "Bonz",
+      "popularity": 17,
+      "avatar": "bonz/avatar.jpg",
+      "pieces": {
+        "k": {
+          "name": "Bonz",
+          "file": "bonz/k.jpg",
+          "source": {
+            "file": "Bonz.png",
+            "crop": {
+              "x": 165,
+              "y": 0,
+              "size": 336
+            }
+          }
+        },
+        "q": {
+          "name": "Dragon Zombie",
+          "file": "bonz/q.jpg",
+          "source": {
+            "file": "DragonZombie-OW.png"
+          }
+        },
+        "r": {
+          "name": "Clown Zombie",
+          "file": "bonz/r.jpg",
+          "source": {
+            "file": "ClownZombie-OW.png"
+          }
+        },
+        "b": {
+          "name": "Armored Zombie",
+          "file": "bonz/b.jpg",
+          "source": {
+            "file": "ArmoredZombie-OW.png"
+          }
+        },
+        "n": {
+          "name": "Ryu-Kishin",
+          "file": "bonz/n.jpg",
+          "source": {
+            "file": "RyuKishin-MADU-EN-VG-artwork.png"
+          }
+        },
+        "p": {
+          "name": "Skull Servant",
+          "file": "bonz/p.jpg",
+          "source": {
+            "file": "SkullServant-OW.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "espa-roba",
+      "name": "Espa Roba",
+      "popularity": 18,
+      "avatar": "espa-roba/avatar.jpg",
+      "pieces": {
+        "k": {
+          "name": "Espa Roba",
+          "file": "espa-roba/k.jpg",
+          "source": {
+            "file": "Esper_Roba.png",
+            "crop": {
+              "x": 208,
+              "y": 0,
+              "size": 288
+            }
+          }
+        },
+        "q": {
+          "name": "Jinzo",
+          "file": "espa-roba/q.jpg",
+          "source": {
+            "file": "Jinzo-OW.png"
+          }
+        },
+        "r": {
+          "name": "Steel Scorpion",
+          "file": "espa-roba/r.jpg",
+          "source": {
+            "file": "SteelScorpion-MADU-EN-VG-artwork.png"
+          }
+        },
+        "b": {
+          "name": "Thunder Kid",
+          "file": "espa-roba/b.jpg",
+          "source": {
+            "file": "ThunderKid-TF05-JP-VG-artwork.png"
+          }
+        },
+        "n": {
+          "name": "Swordsman from a Distant Land",
+          "file": "espa-roba/n.jpg",
+          "source": {
+            "file": "SwordsmanfromaDistantLand-MADU-EN-VG-artwork.png"
+          }
+        },
+        "p": {
+          "name": "Zone Eater",
+          "file": "espa-roba/p.jpg",
+          "source": {
+            "file": "ZoneEater-MADU-EN-VG-artwork.png"
+          }
+        }
+      }
+    }
+  ]
+}
