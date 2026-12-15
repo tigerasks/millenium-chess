@@ -1,0 +1,7 @@
+{
+  "1. e4 Nh6": "Develops the knight to the rim, aiming for f7 or g4 later. It is very unusual and lets White take the centre.",
+  "1. e4 Nh6 2. d4": "Takes the full centre, using the time Black spent on the knight move. White aims for quick development.",
+  "1. e4 Nh6 2. d4 g6": "Prepares ...Bg7 to fianchetto. Black aims for a hippopotamus-style set-up with pawns on the third rank.",
+  "1. e4 Nh6 2. d4 g6 3. c4": "Black has handed over the centre, so White grabs more of it, adding c4 to the e4-d4 duo and fencing off d5. The extra pawn advance does leave d4 needing care once Black's bishop arrives on g7.",
+  "1. e4 Nh6 2. d4 g6 3. c4 f6": "Takes e5 and g5 away from White and gives the h6-knight a route to f7, where it shores up the kingside. The cost is real: the e6 square and the diagonal to Black's king are loosened, and development is slow."
+}
