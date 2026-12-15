@@ -38,7 +38,7 @@ export function mount(root: HTMLElement, deps: SetupComputerDeps): () => void {
   const opponent = picker('Opponent', deps.initial.opponent);
 
   const rank = new ChoiceGroup<RankId>({
-    legend: 'Opponent',
+    legend: 'Strength',
     value: deps.initial.rank,
     className: 'choices--ranks',
     choices: RANKS.map((r) => ({ value: r.id, label: `${r.name} (${r.rating})` })),
