@@ -49,11 +49,10 @@ This is the source of truth for what's settled and why. The details live in the 
 | D-41 | Face-to-face: the board stays still and all pieces turn to face the player to move (was: Black's pieces permanently rotated). Black's player area and Black-facing dialogs stay rotated | Owner's clarification (15 Dec 2026) of the original request | FR-27, 02 §8.2 |
 | D-42 | Opening trainer: toggleable panel above the move list naming the opening and explaining the last move. Book from the Lichess chess-openings dataset (CC0), compiled at build time and loaded only when the trainer is on. Explanations layered: move notes for the first three plies, variation notes, family notes | Owner's request (15 Dec 2026). 8,192 distinct book moves are too many to explain one by one, so deeper moves share their variation's or family's note | FR-40 … FR-44, 02 §9a |
 | D-43 | Every one of the 8,192 book moves gets its own note about its motivation; variation notes are dropped; family notes stay as "About this opening" context. Notes are pre-written data, keyed by (position before, move) so transpositions share one note, and written family by family from a build-generated worklist | Owner's request (15 Dec 2026): knowing a move belongs to an opening isn't enough; the point is to understand why it's played. Amends D-42 | FR-43, 02 §9a, M13–M14 |
+| D-44 | The book moves available next are revealable: hidden behind a "Book moves (n)" button that opens a display-only list with each move's note, most common first | Owner's choice (15 Dec 2026): useful for learning, but not shown unasked so it doesn't become a constant hint | FR-41, 02 §8.7 |
+| D-45 | Face-to-face: the opening panel turns to face the player to move, like the pieces | Owner's choice | FR-41 |
+| D-46 | PGN exports carry `ECO` and `Opening` tags for the last named opening reached, whether or not the trainer is on; export loads the book if needed and omits the tags if it can't | Owner's choice | FR-29, FR-44 |
 
 ## Open questions
 
-| ID | Question | Proposed default |
-|---|---|---|
-| O-5 | Should the panel also list the book moves available to the side to move, each with its note? That turns the trainer into a hint (a v1 non-goal), so it's off the table unless wanted | No: explain played moves only |
-| O-6 | Face-to-face: should the panel turn to face the player to move (like the pieces), or always face White? | Turn with the pieces |
-| O-7 | Add the standard PGN `ECO` and `Opening` tags to exports when the game started in the book? | Yes, whether or not the trainer is on |
+None.

@@ -198,9 +198,7 @@ If something isn't covered by the documents and would change the architecture, a
 
 ## M13 — Opening book and trainer
 
-**Implements:** FR-40, FR-41, FR-42, FR-43 (family notes, and move notes for the first three plies), FR-44; 02 §6 (`openingTrainer`), §8.2, §8.7, §9a; D-42, D-43
-
-Start only after the owner has answered O-5 … O-7 in `decisions.md`.
+**Implements:** FR-29 (`ECO`/`Opening` tags), FR-40, FR-41, FR-42, FR-43 (family notes, and move notes for the first three plies), FR-44; 02 §6 (`openingTrainer`), §8.2, §8.7, §9a; D-42 … D-46
 
 1. Vendor the Lichess dataset into `data/openings/lichess/` with its source commit.
 2. `scripts/build-openings.mjs` (in `predev`/`prebuild`, plus `--worklist`) and `core/openings.ts`.
@@ -214,6 +212,10 @@ Start only after the owner has answered O-5 … O-7 in `decisions.md`.
 - Unit: every family has a family note; every move in the first three plies has a move note.
 - e2e: the trainer is off by default; turning it on shows "White chooses an opening…"; after 1. e4 the panel names the King's Pawn Game and shows 1. e4's note; after a non-book move it reads "Out of book"; undo restores the previous text; the toggle is remembered after a reload.
 - e2e: vs Computer, the computer's reply is explained too.
+- e2e: after 1. e4 the panel shows **Book moves (n)** but no move names; tapping it lists the book replies (1…c5 among them) with their notes; tapping a listed move plays nothing; the list is hidden again after the next move.
+- e2e: face-to-face, the panel is rotated 180° while Black is to move, and the book-moves dialog opens on Black's half.
+- Unit: a Najdorf game's PGN has `[ECO "B90"]` and `[Opening "Sicilian Defense: Najdorf Variation"]` after `Termination`; a game that never reached a named opening has neither tag.
+- e2e: exporting a PGN with the trainer off still includes the tags (the book loads for the export).
 - e2e: no request for `book.json` is made until the trainer is turned on.
 - At 360×640 with the trainer on, nothing scrolls sideways, the board stays at least 320 px, and the panel and toggle meet 44×44 px targets.
 

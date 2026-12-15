@@ -380,6 +380,7 @@ Size the board with `min(100vw - 16px, 100dvh - <sum of the other rows>)`. The o
 - A `section` with `aria-live="polite"`: heading (ECO in the gold accent, then the name) and body.
 - Body clamped to three lines (`-webkit-line-clamp`); when clamped, the panel is a button that opens `showDialog` with the full heading and body.
 - The action-bar toggle is an icon button (open-book glyph) with `aria-pressed`, like Sound.
+- **Book moves (n)** is a 44 px text button at the panel's foot; it opens `showDialog` (with the face-to-face placement of the player to move) listing the moves. Nothing about the moves is rendered until it is tapped.
 - Face-to-face: the panel gets the same 180° turn as the pieces while Black is to move (`board--pieces-flipped` state, FR-27).
 
 ## 9. Duellist art pipeline
@@ -451,11 +452,11 @@ The README explains how to change a roster or replace an image.
 
 1. Replays every line with chess.js and records each position by its EPD key (placement, side to move, castling, en passant).
 2. For each position: the deepest named line reaching it (ECO + name) and its family. For each book move (position before + UCI): its canonical path and note.
-3. Writes `public/openings/book.json`: `{ positions: { <epd>: nameIndex }, moves: { <epd> <uci>: noteIndex }, names: [...], families: [...], notes: [...] }`. With every move noted this is roughly 1.7 MB raw and 450 KB gzipped; it is fetched once, only when the trainer is first turned on (FR-44).
+3. Writes `public/openings/book.json`: `{ positions: { <epd>: { n: nameIndex, m: [[uci, san, noteIndex, lines], …] } }, names: [...], families: [...], notes: [...] }`, where `m` lists the position's book moves (for FR-41's revealable list and for finding a move's note) and `lines` counts the named lines through each move (its sort order). With every move noted this is roughly 1.7 MB raw and 450 KB gzipped; it is fetched once, only when the trainer is first turned on (FR-44).
 4. Fails the build if a note's key isn't a canonical path of a book move or a family name (catches typos and stale keys after a dataset update), and prints coverage (moves with notes / 8,192).
 5. With `--worklist`, writes `data/openings/worklist/<family-slug>.json` instead: every move of that family without a note, with its canonical path, the named lines passing through it, and the FEN before and after. This is the input for writing notes; it is not committed.
 
-**Runtime** (`core/openings.ts`, pure): `describe(movesUci, book) → { eco, name, note } | { outOfBook, leftWith, lastName }`, walking the moves from the start position; the UI fetches `book.json` once on first use (FR-44).
+**Runtime** (`core/openings.ts`, pure): `describe(movesUci, book) → { eco, name, note, bookMoves } | { outOfBook, leftWith, lastName }` and `lastNamedOpening(movesUci, book) → { eco, name } | null` (for the PGN tags), walking the moves from the start position. The UI fetches `book.json` once on first use (FR-44); PGN export awaits the same load.
 
 **Notes authoring:** written for this project in short plain English (FR-43), from the worklist, one family per batch (largest: Sicilian Defense, about 850 moves, split by variation; then Queen's Gambit Declined, about 520). Each move's note is written with the whole line in view, so a note can refer to the plan the earlier moves set up. Every batch is a separate commit so the owner can review and edit it; the build's coverage count tracks progress.
 

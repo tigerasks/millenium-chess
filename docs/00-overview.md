@@ -27,6 +27,6 @@
 | 3 | `02-technical-design.md` | How: stack and prohibitions, architecture, file layout, interfaces, storage, engine strength table, UI and theme tokens, art pipeline, sounds, edge cases, build/deploy, testing, conventions |
 | 4 | `03-implementation-plan.md` | Build order: milestones M1–M14, each with acceptance criteria. Work through them in order |
 | 4a | `04-duellists.md` | Duellist list, picker order and every duellist's piece roster |
-| 5 | `decisions.md` | Why things are the way they are: resolved decisions with rationale, and open questions (O-5 … O-7) |
+| 5 | `decisions.md` | Why things are the way they are: resolved decisions with rationale, and open questions (currently none) |
 
 **Status (13 Dec 2026):** spec complete; ready for review before handoff.
