@@ -1,0 +1,16 @@
+{
+  "1. d4 Nf6 2. Nc3 d5 3. Bg5": "Develops the bishop to pin the knight on f6, aiming to control e4 and prepare f3 and e4. White often plans Qd2 and 0-0-0 with a kingside attack, and may give up the bishop to damage Black's pawn structure.",
+  "1. d4 Nf6 2. Nc3 d5 3. Bg5 Bf5": "Develops the bishop actively, controlling e4 and stopping White's planned f3 and e4. Black keeps a solid structure.",
+  "1. d4 Nf6 2. Nc3 d5 3. Bg5 Ne4": "Challenges the bishop on g5 and the knight on c3, aiming to exchange pieces and relieve the pin. Black also takes control of e4.",
+  "1. d4 Nf6 2. Nc3 d5 3. Bg5 c5": "Strikes at d4, aiming to open the c-file and challenge White's centre. If White takes on f6, Black gets the bishop pair at the cost of a damaged pawn structure.",
+  "1. d4 Nf6 2. Nc3 d5 3. Bg5 Nbd7": "Supports the knight on f6 so that Bxf6 can be met by ...Nxf6, keeping Black's pawn structure intact. It prepares ...c5 or ...g6.",
+  "1. d4 Nf6 2. Nc3 d5 3. Bg5 c5 4. Bxf6": "Gives up the bishop to damage Black's kingside pawns, since either recapture leaves doubled f-pawns. White then aims for e4 to open the centre, where Black's king may find it harder to shelter.",
+  "1. d4 Nf6 2. Nc3 d5 3. Bg5 Bf5 4. f3": "Prepares e4 to build a strong centre, using the f-pawn to support it and planning Qd2 and 0-0-0.",
+  "1. d4 Nf6 2. Nc3 d5 3. Bg5 Nbd7 4. Nf3": "Develops the king's knight to control e5 and prepare e3. Black's ...Nbd7 avoided doubled pawns after Bxf6 and prepared ...c5 or ...e5, so White adds a piece to e5 to make the latter harder.",
+  "1. d4 Nf6 2. Nc3 d5 3. Bg5 Bf5 4. Bxf6": "Exchanges on f6 to damage Black's pawn structure before Black can support the knight. Black gains the bishop pair.",
+  "1. d4 Nf6 2. Nc3 d5 3. Bg5 c5 4. Bxf6 gxf6": "Recaptures with the g-pawn, keeping central control with ...e6 later but leaving the kingside pawns broken.",
+  "1. d4 Nf6 2. Nc3 d5 3. Bg5 Nbd7 4. Nf3 g6": "Prepares ...Bg7, aiming the bishop at d4 along the long diagonal in Grünfeld style. The d7 knight can then back up ...c5 or ...e5 to hit d4, though e5 is now covered by White's f3 knight.",
+  "1. d4 Nf6 2. Nc3 d5 3. Bg5 c5 4. Bxf6 gxf6 5. e4": "Strikes in the centre to open lines while Black's kingside is weakened, aiming for quick development.",
+  "1. d4 Nf6 2. Nc3 d5 3. Bg5 c5 4. Bxf6 gxf6 5. e4 dxe4": "Takes the pawn White offered with e4, the point of the Malich Gambit. Black is a pawn up with the bishop pair, but the centre is opening while Black's king has little shelter after the recapture with the g-pawn.",
+  "1. d4 Nf6 2. Nc3 d5 3. Bg5 c5 4. Bxf6 gxf6 5. e4 dxe4 6. d5": "Gains space and closes the long diagonal, cramping Black's position. White aims to regain e4 later with Nxe4."
+}
