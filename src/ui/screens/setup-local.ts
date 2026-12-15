@@ -48,7 +48,7 @@ export function mount(root: HTMLElement, deps: SetupLocalDeps): () => void {
       {
         value: 'face-to-face',
         label: 'Face-to-face',
-        description: 'Lay the device flat between you; each player reads their own side.',
+        description: 'Lay the device flat between you; the pieces turn to face whoever is to move.',
       },
     ],
   });
