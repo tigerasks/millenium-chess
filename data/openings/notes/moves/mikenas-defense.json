@@ -1,0 +1,12 @@
+{
+  "1. d4 Nc6": "Develops the knight in front of the c-pawn, intending ...e5 or ...d5 to challenge d4. It is unusual because it blocks the c-pawn, but it fights directly for the centre.",
+  "1. d4 Nc6 2. c4": "Takes more space and prepares Nc3, building a broad centre while Black's c-pawn is blocked.",
+  "1. d4 Nc6 2. c4 e5": "Strikes at d4 at once, inviting White to advance with d5 or exchange on e5.",
+  "1. d4 Nc6 2. c4 e5 3. d5": "Pushes past the e5 pawn with gain of time on the c6 knight, which must retreat to e7 or b8 or jump to d4. White gains space, but the centre closes, so Black can aim for ...f5 kingside play in King's Indian style.",
+  "1. d4 Nc6 2. c4 e5 3. dxe5": "Takes the pawn. Black will try to regain it with ...Nxe5 and play against c4.",
+  "1. d4 Nc6 2. c4 e5 3. d5 Nd4": "Plants the knight on d4 instead of retreating, a strong central post that White must challenge with e3 or Nf3.",
+  "1. d4 Nc6 2. c4 e5 3. d5 Nce7": "Retreats the knight to e7, heading for g6 and preparing ...f5, a King's Indian-like set-up.",
+  "1. d4 Nc6 2. c4 e5 3. dxe5 Nxe5": "Wins back the pawn and centralises the knight on e5, where it eyes c4, d3 and f3. It already threatens ...Nxc4, so White must decide whether to defend that pawn or sacrifice it for development.",
+  "1. d4 Nc6 2. c4 e5 3. dxe5 Nxe5 4. Nc3": "Develops the knight and leaves the c4 pawn hanging, offering it in the Pozarek Gambit. After ...Nxc4, White can play e4, uncovering the f1 bishop to chase the knight, and hopes the lead in time outweighs the pawn.",
+  "1. d4 Nc6 2. c4 e5 3. dxe5 Nxe5 4. Nc3 Nxc4": "Grabs the c4 pawn, but the knight has now moved four times. White hopes to use the lead in development."
+}
