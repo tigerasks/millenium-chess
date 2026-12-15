@@ -3,3 +3,5 @@ public/engine/
 package-lock.json
 docs/
 .cache/
+data/openings/lichess/
+data/openings/worklist/
