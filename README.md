@@ -46,43 +46,33 @@ request. Pushes to `main` also build the site and deploy it.
 The build reads the sub-path from `VITE_BASE`, which the workflow sets to `/<repository>/`. To
 try it locally: `VITE_BASE=/millenium-chess/ npm run build && npm run preview`.
 
-## Piece art
+## Duellists and piece art
 
-Every piece shows art in a round medallion, with a gold (White) or bronze (Black) ring and a
-small chess-glyph badge. The default images in `public/pieces/` are cropped square and resized to
-320×320 JPEG:
+Each side plays as one of 18 duellists (see `docs/04-duellists.md`). A duellist's pieces are
+their portrait (king) and five of their monsters. Every piece is a round medallion with a gold
+(White) or bronze (Black) ring and a small chess-glyph badge.
 
-- **Monsters:** the art-only ("cropped") card images from the
-  [YGOPRODeck API](https://ygoprodeck.com/api-guide/).
-- **Characters** (the kings and Black's pawns): anime images from the character pages on
-  [Yugipedia](https://yugipedia.com/), cropped to the face or head.
+Everything lives in `public/duellists/`:
 
-| Piece  | White                  | Black                   |
-| ------ | ---------------------- | ----------------------- |
-| King   | Yami Yugi¹             | Yami Marik¹             |
-| Queen  | Slifer the Sky Dragon  | The Winged Dragon of Ra |
-| Rook   | Dark Magician          | Lava Golem              |
-| Bishop | Dark Magician Girl     | Helpoemer               |
-| Knight | Gaia The Fierce Knight | Viser Des               |
-| Pawn   | Kuriboh                | Ghoul (Rare Hunter)¹    |
+- `roster.json` lists the duellists in popularity order, their pieces' names and image files, and
+  where each image came from (`source`).
+- `<duellist-id>/k.jpg … p.jpg` are the pieces (320×320) and `avatar.jpg` the 96×96 portrait.
 
-¹ From Yugipedia's "Yami Yugi", "Yami Marik" and "Rare Hunters" pages. Black's king shows Yami
-Marik (Dark Marik), matching Black's Dark Marik card roster.
+The images come from [Yugipedia](https://yugipedia.com/): for monsters the card's original
+(Japanese/OCG) artwork without the card frame, or Master Duel's artwork where Yugipedia has no
+original-artwork file; for duellists (and Marik's Ghouls) an anime still, cropped to the face.
 
-To replace an image:
+**Changing a roster or an image:**
 
-1. Put a square image (at least 256×256 px; PNG, WebP or JPEG) in `public/pieces/`. File names
-   may contain only letters, digits, `.`, `-` and `_`.
-2. In `public/pieces/manifest.json`, set `file` for the piece to its file name. The keys are
-   `w`/`b` (White/Black) followed by `K Q R B N P`:
+1. Edit `public/duellists/roster.json`: a piece's `name`, and its `source.file` (a Yugipedia file
+   name) with an optional `source.crop` (`{ "x", "y", "size" }` in source pixels) for subjects
+   that aren't centred. Or put your own square image at the piece's `file` path.
+2. On a Mac, run `node scripts/fetch-art.mjs --force --only <duellist-id>`. It downloads from
+   Yugipedia one request at a time (originals are cached in `.cache/art/`), crops and resizes
+   with `sips`, and writes the JPEGs. Without `--force` it only fills in missing images.
+3. Commit the images. The site never loads images from Yugipedia at runtime.
 
-   ```json
-   "wQ": { "name": "Slifer the Sky Dragon", "file": "slifer.webp" },
-   ```
-
-3. Rebuild (or reload the dev server) and deploy.
-
-Set `file` to `null` to use the built-in placeholder token (a large chess glyph) instead. A file
+Set a piece's `file` to `null` to use the built-in placeholder token (a large chess glyph). A file
 that is missing or fails to load also falls back to the placeholder and logs one console warning
 per piece.
 
@@ -143,10 +133,9 @@ Choices made during the build that the documents left open:
 - [chess.js](https://github.com/jhlywa/chess.js), BSD-2-Clause.
 - [Cinzel](https://github.com/NDISCOVER/Cinzel-Font) font by Natanael Gama, SIL Open Font
   License 1.1, bundled via `@fontsource/cinzel`.
-- Card art: Yu-Gi-Oh! artwork © Kazuki Takahashi / Konami, art-only images obtained through the
-  [YGOPRODeck API](https://ygoprodeck.com/api-guide/).
-- Character images (Yami Yugi, Yami Marik, Ghoul): Yu-Gi-Oh! anime © Kazuki Takahashi / Studio
-  Dice / Konami, taken from [Yugipedia](https://yugipedia.com/).
+- Card artwork: Yu-Gi-Oh! © Kazuki Takahashi / Konami; character images from the Yu-Gi-Oh!
+  anime © Kazuki Takahashi / Studio Dice / Konami. All taken from
+  [Yugipedia](https://yugipedia.com/); each image's file name is in `public/duellists/roster.json`.
 - The Eye of Wdjat emblem, ornaments and sounds were made for this project.
 
 ## License
