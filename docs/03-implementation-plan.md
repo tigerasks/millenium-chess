@@ -198,31 +198,31 @@ If something isn't covered by the documents and would change the architecture, a
 
 ## M13 — Opening book and trainer
 
-**Implements:** FR-40, FR-41, FR-42, FR-43 (move and family notes), FR-44; 02 §6 (`openingTrainer`), §8.2, §8.7, §9a; D-42
+**Implements:** FR-40, FR-41, FR-42, FR-43 (family notes, and move notes for the first three plies), FR-44; 02 §6 (`openingTrainer`), §8.2, §8.7, §9a; D-42, D-43
 
-Start only after the owner has answered O-4 … O-7 in `decisions.md`.
+Start only after the owner has answered O-5 … O-7 in `decisions.md`.
 
 1. Vendor the Lichess dataset into `data/openings/lichess/` with its source commit.
-2. `scripts/build-openings.mjs` (in `predev`/`prebuild`) and `core/openings.ts`.
-3. Opening panel and toggle; prefs.
-4. Notes: the 149 family notes and the 445 move notes (first three plies), one commit per ECO letter.
+2. `scripts/build-openings.mjs` (in `predev`/`prebuild`, plus `--worklist`) and `core/openings.ts`.
+3. Opening panel, toggle and prefs.
+4. Notes: the 149 family notes, and move notes for the 445 moves in the first three plies (so the trainer is useful from the first move while M14 fills in the rest).
 
 **Acceptance criteria**
-- Unit: the build covers all 3,865 lines and 7,982 positions, and rejects a note whose key matches nothing.
-- Unit: `describe` names 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 as "B90 · Sicilian Defense: Najdorf Variation"; recognises a transposition (1. Nf3 d5 2. d4 = 1. d4 d5 2. Nf3); reports out of book with the leaving move; resumes on a transposition back.
-- Unit: every move in the first three plies of the book has a move note; every family has a family note.
-- e2e: the trainer is off by default; turning it on shows "White chooses an opening…"; after 1. e4 the panel names the King's Pawn Game and shows its move note; after a non-book move it reads "Out of book"; undo restores the previous text; the toggle is remembered after a reload.
+- Unit: the build covers all 3,865 lines, 7,982 positions and 8,192 moves, rejects a note whose key isn't a canonical path or family, and reports coverage.
+- Unit: transposed move orders reach the same move key (1. Nf3 d5 2. d4 and 1. d4 d5 2. Nf3 reach the same position; the next move from there has one note).
+- Unit: `describe` names 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 as "B90 · Sicilian Defense: Najdorf Variation"; reports out of book with the leaving move; resumes on a transposition back.
+- Unit: every family has a family note; every move in the first three plies has a move note.
+- e2e: the trainer is off by default; turning it on shows "White chooses an opening…"; after 1. e4 the panel names the King's Pawn Game and shows 1. e4's note; after a non-book move it reads "Out of book"; undo restores the previous text; the toggle is remembered after a reload.
 - e2e: vs Computer, the computer's reply is explained too.
 - e2e: no request for `book.json` is made until the trainer is turned on.
 - At 360×640 with the trainer on, nothing scrolls sideways, the board stays at least 320 px, and the panel and toggle meet 44×44 px targets.
-- Face-to-face: the panel is rotated 180° while Black is to move.
 
-## M14 — Variation notes
+## M14 — A note for every book move
 
-**Implements:** FR-43 (variation notes)
+**Implements:** FR-43 (all move notes)
 
-1. Write the 1,428 variation notes, one commit per ECO letter (A … E), for the owner to review.
+1. Generate the worklist and write move notes family by family (149 families, about 7,750 moves after M13), one commit per family or per variation group for the big families.
 
 **Acceptance criteria**
-- Unit: every variation in the dataset has a note; the build reports full coverage.
-- e2e: after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 the panel shows the Najdorf variation note.
+- Unit: all 8,192 book moves have a move note; the build reports 100 % coverage.
+- e2e: after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 the panel shows 5…a6's own note (not the fallback).
