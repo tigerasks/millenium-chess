@@ -46,6 +46,7 @@ This is the source of truth for what's settled and why. The details live in the 
 | D-38 | Rosters in `04-duellists.md` approved, with changes: Espa Roba keeps only one Jinzo; Rare Hunter is replaced by Sugoroku (Yugi's grandfather) with Exodia as his queen only; Mokuba is added. Rosters for Pegasus, Mokuba and Sugoroku draw on the anime, the Capsule Monsters arc and other games | Owner's review (15 Dec 2026): too many Jinzo variants, and five Exodia pieces is too much Exodia | 04 §1–2 |
 | D-39 | Names: Japanese for the main cast (Jonouchi, Anzu, Sugoroku), English for minor duellists (Weevil, Rex Raptor) | Owner approved | 04 §1.1 |
 | D-40 | Marik's pawns stay the hooded Ghouls (character image), not a card | Owner's choice | 04 §2 |
+| D-41 | Face-to-face: the board stays still and all pieces turn to face the player to move (was: Black's pieces permanently rotated). Black's player area and Black-facing dialogs stay rotated | Owner's clarification (15 Dec 2026) of the original request | FR-27, 02 §8.2 |
 
 ## Open questions
 

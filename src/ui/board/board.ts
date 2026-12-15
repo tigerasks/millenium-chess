@@ -1,5 +1,5 @@
 import type { LegalTarget, PlacedPiece } from '../../core/game';
-import type { Color, Square } from '../../core/types';
+import type { Square } from '../../core/types';
 import { NO_ART, createToken, pieceLabel, type ArtSource } from './tokens';
 
 export const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] as const;
@@ -12,8 +12,8 @@ export interface BoardRenderState {
   targets: readonly LegalTarget[];
   /** True when Black is at the bottom (the board is rotated 180°). */
   turned: boolean;
-  /** Pieces of this colour are drawn upside down (face-to-face mode). */
-  upsideDownColor?: Color | undefined;
+  /** Every piece is drawn upside down, facing the far player (face-to-face on Black's turn). */
+  piecesFlipped?: boolean;
 }
 
 /** Column (0 = a) and row (0 = rank 8) of a square in the unrotated board. */
@@ -76,6 +76,7 @@ export class BoardView {
 
   render(state: BoardRenderState): void {
     this.renderOrientation(state.turned);
+    this.element.classList.toggle('board--pieces-flipped', state.piecesFlipped === true);
     this.renderSquares(state);
     this.renderPieces(state);
   }
@@ -188,7 +189,6 @@ export class BoardView {
       setTokenCell(token, square);
       token.dataset['square'] = square;
       token.setAttribute('aria-label', pieceLabel(piece, square, this.art));
-      token.classList.toggle('token--upside-down', state.upsideDownColor === piece.color);
     }
     this.tokens = next;
   }

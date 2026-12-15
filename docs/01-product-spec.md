@@ -181,7 +181,8 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
 
 - **FR-26 Manual flip (vs Computer only).** A **Flip** button turns the board 180° with pieces kept upright. The flip state is kept for the game. The game starts with the human's colour at the bottom. There is no Flip button in local modes.
 - **FR-27 Face-to-face mode.**
-  - White is at the bottom for the whole game, and Black's pieces are drawn rotated 180°.
+  - The board never turns: White is at the bottom for the whole game.
+  - All pieces, of both colours, turn to face the player whose move it is: upright on White's turn, rotated 180° on Black's turn. They turn after each move (once its animation has finished), taking about 400 ms; instantly when `prefers-reduced-motion` is set.
   - Black's player area (name, clock, captured pieces, menu) is at the top, rotated 180°.
   - Dialogs aimed at Black (Black's promotion picker, Black's resign confirmation, the draw-offer response when Black must answer) appear on Black's half, rotated 180°.
   - Shared overlays (pause, game over) show their main text twice, once each way up.

@@ -40,7 +40,7 @@ export interface GameScreenDeps {
   onHome: () => void;
 }
 
-/** Duration of a piece move animation; the pass-and-play turn waits for it (FR-28). */
+/** Duration of a piece move animation; the turn toward the next player waits for it. */
 const MOVE_ANIMATION_MS = 150;
 
 function prefersReducedMotion(): boolean {
@@ -137,6 +137,8 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   }
 
   let bottomColor: Color = baseBottomColor();
+  /** Face-to-face (FR-27): the colour all pieces face, following the side to move. */
+  let piecesFacing: Color = session.state.turn;
   let picker: PromotionPicker | null = null;
   let gameOverDialog: DialogHandle | null = null;
   let pauseDialog: DialogHandle | null = null;
@@ -334,7 +336,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
       selected: input.selected,
       targets: input.targets,
       turned: bottomColor === 'b',
-      upsideDownColor: faceToFace ? 'b' : undefined,
+      piecesFlipped: faceToFace && piecesFacing === 'b',
     });
   }
 
@@ -362,7 +364,8 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
       bottomColor = baseBottomColor();
       placeAreas();
     }
-    if (passAndPlay && state.turn !== bottomColor && turnTimer === null) scheduleTurn();
+    const facing = passAndPlay ? bottomColor : faceToFace ? piecesFacing : state.turn;
+    if (state.turn !== facing && turnTimer === null) scheduleTurn();
     renderBoard(state);
     renderPlayers(state);
     renderExtras(state);
@@ -399,16 +402,23 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     }
   }
 
+  /**
+   * After a move's animation, turn toward the side to move: the whole board in pass-and-play
+   * (FR-28), only the pieces in face-to-face (FR-27).
+   */
   function scheduleTurn(): void {
-    if (!passAndPlay) return;
+    if (!passAndPlay && !faceToFace) return;
     if (turnTimer !== null) clearTimeout(turnTimer);
     turnTimer = setTimeout(
       () => {
         turnTimer = null;
         const next = session.state.turn;
-        if (next === bottomColor) return;
-        bottomColor = next;
-        placeAreas();
+        if (faceToFace) {
+          piecesFacing = next;
+        } else if (next !== bottomColor) {
+          bottomColor = next;
+          placeAreas();
+        }
         renderBoard(session.state);
       },
       prefersReducedMotion() ? 0 : MOVE_ANIMATION_MS,

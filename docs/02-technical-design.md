@@ -312,7 +312,7 @@ Size the board with `min(100vw - 16px, 100dvh - <sum of the other rows>)`.
 **Face-to-face** (FR-27):
 - The top player area becomes a full rotated mirror of the bottom one, including its own compact action bar (Undo, Pause, Sound, ⋯ with Resign/Offer draw for Black).
 - The move list is shown only under the bottom area.
-- Black's pieces get `rotate: 180deg`.
+- The board doesn't turn. On Black's turn the board gets `board--pieces-flipped`, which turns every piece token's body `rotate: 180deg` (400 ms transition), after the move animation, as in pass-and-play.
 
 **Pass-and-play** (FR-28):
 - Rotate the board container 180° with a 400 ms transition, while pieces and coordinates counter-rotate so they stay upright.

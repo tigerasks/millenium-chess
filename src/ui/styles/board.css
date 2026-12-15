@@ -154,12 +154,8 @@
 }
 
 .board--turned .token__body,
-.token--upside-down .token__body {
+.board--pieces-flipped .token__body {
   rotate: 180deg;
-}
-
-.board--turned .token--upside-down .token__body {
-  rotate: 0deg;
 }
 
 .token__disc {
