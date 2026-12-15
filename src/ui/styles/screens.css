@@ -534,9 +534,10 @@
     --board-size: min(calc(100dvh - 16px), calc(100vw - var(--panel-w) - 32px));
     display: grid;
     grid-template-columns: var(--board-size) var(--panel-w);
-    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
     grid-template-areas:
       'board top'
+      'board trainer'
       'board moves'
       'board bottom'
       'board actions';
@@ -586,6 +587,16 @@
   .game .actions,
   .game .game-over-banner {
     grid-area: actions;
+  }
+
+  .game .opening {
+    grid-area: trainer;
+    height: auto;
+  }
+
+  .game .opening__body {
+    display: block;
+    -webkit-line-clamp: unset;
   }
 }
 
@@ -739,4 +750,143 @@
 
 .duellist-grid__name {
   line-height: 1.2;
+}
+
+/* Opening trainer (FR-41, 02 §8.7) */
+
+.game--trainer {
+  --trainer-h: 86px;
+  --chrome: calc(
+    2 * var(--area-h) + var(--moves-h) + var(--actions-h) + var(--trainer-h) + 5 * var(--gap) + 16px
+  );
+}
+
+@media (min-height: 760px) {
+  .game--trainer {
+    --trainer-h: 103px;
+  }
+
+  .opening__body {
+    -webkit-line-clamp: 3;
+  }
+}
+
+.opening {
+  position: relative;
+  height: var(--trainer-h);
+  border: 1px solid var(--gold-faint);
+  border-radius: var(--radius);
+  background: var(--panel);
+  overflow: hidden;
+  transition: transform var(--turn-ms) ease-in-out;
+}
+
+.opening--flipped {
+  transform: rotate(180deg);
+}
+
+.opening__summary {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0 10px 6px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.opening__heading {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  color: var(--gold);
+}
+
+.opening__top:has(.opening__book-moves:not([hidden])) .opening__heading {
+  padding-right: 118px;
+}
+
+.opening__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.opening__eco {
+  flex: none;
+  margin-right: 0.3em;
+  color: var(--text-muted);
+}
+
+.opening__body {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.opening__book-moves {
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.dialog--opening .dialog__message {
+  text-align: left;
+}
+
+.opening-dialog__about {
+  margin-top: 14px;
+  text-align: left;
+}
+
+.opening-dialog__about h3 {
+  font-size: 15px;
+  color: var(--gold);
+}
+
+.opening-dialog__about p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+}
+
+/* Long dialogs scroll inside; 70% keeps them clear of the top or bottom anchoring (FR-27). */
+.dialog--book-moves,
+.dialog--opening {
+  max-height: 70dvh;
+  overflow-y: auto;
+}
+
+.book-moves {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.book-moves__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 0;
+  border-top: 1px solid var(--gold-faint);
+}
+
+.book-moves__san {
+  color: var(--gold);
+}
+
+.book-moves__note {
+  font-size: 14px;
 }

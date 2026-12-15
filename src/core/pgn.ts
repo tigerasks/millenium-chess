@@ -12,6 +12,8 @@ export interface PgnInput {
   outcome?: Outcome | undefined;
   /** Page URL without query string. */
   site: string;
+  /** The last named opening reached, for the ECO and Opening tags (FR-29). */
+  opening?: { eco: string; name: string } | null | undefined;
   /** Duellist names per colour, used for local games. */
   names?: Readonly<Record<Color, string>> | undefined;
   date: Date;
@@ -86,6 +88,7 @@ export function buildPgn(input: PgnInput): string {
     ],
     ['Termination', termination(input.outcome)],
   ];
+  if (input.opening) tags.push(['ECO', input.opening.eco], ['Opening', input.opening.name]);
   const header = tags.map(([key, value]) => `[${key} "${escapeTag(value)}"]`).join('\n');
   return `${header}\n\n${movetext(input.sans, result)}\n`;
 }

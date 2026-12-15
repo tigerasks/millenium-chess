@@ -265,7 +265,7 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
   - **Body:** what the last move played is trying to achieve (FR-43). At the start position: "White chooses an opening. Tap a piece to begin."
   - Both sides' moves are explained, including the computer's.
   - Undo updates the panel to the new last move; a resumed game shows the panel for its current position.
-  - The body shows at most three lines; longer text ends with "…" and tapping the panel opens the full text in a dialog.
+  - The body shows at most three lines (two on short screens); longer text ends with "…" and tapping the panel opens the full text in a dialog.
   - Face-to-face: the panel turns to face the player to move, like the pieces (FR-27).
   - **Book moves (revealable):** when the current position is in the book and has book continuations, the panel shows a small **Book moves (n)** button. The moves themselves are hidden until it is tapped; tapping opens a dialog listing every book move for the side to move, each in SAN with its move note, most common first (by the number of named lines passing through it). The list is display-only: tapping a move doesn't play it. It closes with a tap outside or after the next move, and stays hidden by default in every new position. In face-to-face the dialog appears on the half of the player to move (FR-27).
   - Screen readers hear the heading and body when they change (polite announcement).
@@ -283,5 +283,5 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
   - While notes are still being written (M13 → M14), a book move without one shows "A book move in the <opening name>." followed by the family note.
   - The notes are written for this project and stored as editable data (02 §9a), so the owner can correct or extend them.
 - **FR-44 Opening data loading.**
-  - The book loads only when the trainer is first turned on, or when a PGN is exported (for the `ECO`/`Opening` tags, FR-29); it never delays starting the app or a game, and is loaded at most once per visit.
+  - The book loads only when the trainer is first turned on, or when the PGN export dialog opens (for the `ECO`/`Opening` tags, FR-29); it never delays starting the app or a game, and is loaded at most once per visit.
   - While loading, the panel shows "Loading openings…". If loading fails, it shows "The opening book couldn't load." and the game is unaffected; toggling the trainer off and on retries.

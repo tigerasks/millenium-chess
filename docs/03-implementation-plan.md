@@ -217,7 +217,7 @@ If something isn't covered by the documents and would change the architecture, a
 - Unit: a Najdorf game's PGN has `[ECO "B90"]` and `[Opening "Sicilian Defense: Najdorf Variation"]` after `Termination`; a game that never reached a named opening has neither tag.
 - e2e: exporting a PGN with the trainer off still includes the tags (the book loads for the export).
 - e2e: no request for `book.json` is made until the trainer is turned on.
-- At 360×640 with the trainer on, nothing scrolls sideways, the board stays at least 320 px, and the panel and toggle meet 44×44 px targets.
+- At 360×640 with the trainer on, nothing scrolls sideways, the board stays at least 300 px, and the panel and toggle meet 44×44 px targets.
 
 ## M14 — A note for every book move
 

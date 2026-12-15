@@ -25,6 +25,7 @@ describe('prefs storage', () => {
     const prefs = loadPrefs(memoryStore());
     expect(prefs).toEqual({
       muted: false,
+      openingTrainer: false,
       computerSetup: {
         rank: 4,
         colourChoice: 'w',
