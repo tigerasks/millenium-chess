@@ -337,7 +337,7 @@ Size the board with `min(100vw - 16px, 100dvh - <sum of the other rows>)`.
 
 ## 9. Piece art pipeline
 
-`public/pieces/manifest.json` ships pointing at the default art in `public/pieces/`: the art-only ("cropped") card images from the YGOPRODeck API, cropped square and resized to 320×320 JPEG (`decisions.md` D-30). The owner can replace any file or set an entry's `file` to `null` to use the placeholder.
+`public/pieces/manifest.json` ships pointing at the default art in `public/pieces/`: the art-only ("cropped") card images from the YGOPRODeck API for monsters and anime images from Yugipedia for the kings and Black's pawns, cropped square and resized to 320×320 JPEG (`decisions.md` D-30). The owner can replace any file or set an entry's `file` to `null` to use the placeholder.
 
 ```json
 {
