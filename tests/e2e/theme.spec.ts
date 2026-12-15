@@ -32,7 +32,7 @@ test('every piece shows the shipped card art', async ({ page }) => {
   );
   await expect(pieceOn(page, 'e8').locator('img.token__art')).toHaveAttribute(
     'src',
-    /pieces\/gravekeepers-chief\.jpg$/,
+    /pieces\/yami-marik\.jpg$/,
   );
 });
 
