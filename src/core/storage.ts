@@ -25,6 +25,8 @@ export const PREFS_KEY = 'millennium-chess/v1/prefs';
 
 export interface Prefs {
   muted: boolean;
+  /** FR-40: the opening trainer panel is shown. */
+  openingTrainer: boolean;
   computerSetup: {
     rank: RankId;
     colourChoice: ColourChoice;
@@ -43,6 +45,7 @@ export interface Prefs {
 export function defaultPrefs(): Prefs {
   return {
     muted: false,
+    openingTrainer: false,
     computerSetup: {
       rank: DEFAULT_RANK,
       colourChoice: 'w',
@@ -127,6 +130,7 @@ export function loadPrefs(store: KeyValueStore): Prefs {
   if (!isRecord(data)) return prefs;
 
   if (typeof data['muted'] === 'boolean') prefs.muted = data['muted'];
+  if (typeof data['openingTrainer'] === 'boolean') prefs.openingTrainer = data['openingTrainer'];
 
   const computer = data['computerSetup'];
   if (isRecord(computer)) {
