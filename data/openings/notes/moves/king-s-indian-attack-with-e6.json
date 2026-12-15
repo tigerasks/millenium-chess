@@ -1,0 +1,5 @@
+{
+  "1. Nf3 Nf6 2. g3 d5 3. Bg2 e6": "Supports d5 and opens the f8 bishop. Black aims for a solid Queen's Gambit-style set-up.",
+  "1. Nf3 Nf6 2. g3 d5 3. Bg2 e6 4. O-O": "Tucks the king away behind the g2 bishop. Black's ...e6 has shut in the c8 bishop, so White can aim for c4 and Catalan-style pressure on d5, or d3 and e4 to attack Black's centre with pawns.",
+  "1. Nf3 Nf6 2. g3 d5 3. Bg2 e6 4. O-O Be7": "Develops the bishop to e7 so Black can castle at once, a modest but safe square behind the e6 pawn. The bishop does little against White's kingside from there, and Black's c8 bishop is still shut in behind e6."
+}
