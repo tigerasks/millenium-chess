@@ -1,0 +1,7 @@
+{
+  "1. d4 Nf6 2. c4 e6 3. Nf3 c5 4. d5 b5": "Black offers the b-pawn to deflect White's c4-pawn. If White takes, Black aims for ...exd5 and a big pawn centre with ...d5, as well as active piece play.",
+  "1. d4 Nf6 2. c4 e6 3. Nf3 c5 4. d5 b5 5. Bg5": "The bishop pins the f6-knight against the queen, weakening Black's control of d5. White aims to keep the centre and blunt Black's play.",
+  "1. d4 Nf6 2. c4 e6 3. Nf3 c5 4. d5 b5 5. Bg5 exd5": "Black captures on d5, opening the e-file and aiming for central control. Black hopes for quick development and active pieces.",
+  "1. d4 Nf6 2. c4 e6 3. Nf3 c5 4. d5 b5 5. Bg5 exd5 6. cxd5": "White recaptures with the c-pawn, keeping a pawn on d5. White's centre is solid, but the b5-pawn is still active.",
+  "1. d4 Nf6 2. c4 e6 3. Nf3 c5 4. d5 b5 5. Bg5 exd5 6. cxd5 h6": "Black asks the bishop to commit. Retreating keeps the pin, while taking on f6 gives up the bishop pair."
+}
