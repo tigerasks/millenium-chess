@@ -1,0 +1,94 @@
+# 04 — Duellists
+
+**Status: draft for the owner's review.** Rosters marked *(to confirm)* are educated guesses;
+every card name below exists in the card database (checked against the YGOPRODeck API on
+15 Dec 2026). Requirements are in `01-product-spec.md` (FR-36 … FR-38); the art pipeline is in
+`02-technical-design.md` §9.
+
+## 1. Who is in
+
+Duellists from the Battle City arc, following the opponents of *Yu-Gi-Oh! The Sacred Cards*
+(GBA), plus Pegasus at the owner's request (he is only mentioned in that game).
+
+### 1.1 Order in the picker
+
+The picker lists **Random** first, then the duellists in this order (most popular first). The
+order is data (`popularity` in the roster file), so it can be changed without code changes.
+
+| # | Id | On-screen name | Other names |
+|---|---|---|---|
+| — | `random` | Random | |
+| 1 | `yami-yugi` | Yami Yugi | Atem, the Pharaoh |
+| 2 | `kaiba` | Kaiba | Seto Kaiba |
+| 3 | `jonouchi` | Jonouchi | Katsuya Jonouchi, Joey Wheeler |
+| 4 | `marik` | Marik | Yami Marik, Dark Marik |
+| 5 | `yami-bakura` | Yami Bakura | |
+| 6 | `mai` | Mai | Mai Kujaku, Mai Valentine |
+| 7 | `pegasus` | Pegasus | Pegasus J. Crawford, Maximillion Pegasus |
+| 8 | `anzu` | Anzu | Anzu Mazaki, Téa Gardner |
+| 9 | `ishizu` | Ishizu | Ishizu Ishtar |
+| 10 | `odion` | Odion | Rishid |
+| 11 | `weevil` | Weevil | Insector Haga, Weevil Underwood |
+| 12 | `rex-raptor` | Rex Raptor | Dinosaur Ryuzaki |
+| 13 | `bandit-keith` | Bandit Keith | Keith Howard |
+| 14 | `mako` | Mako Tsunami | Kajiki Ryota |
+| 15 | `bonz` | Bonz | Ghost Kotsuzuka |
+| 16 | `espa-roba` | Espa Roba | Esper Roba |
+| 17 | `rare-hunter` | Rare Hunter | |
+
+**Naming:** the main cast use the names the owner uses (Japanese for Jonouchi and Anzu); minor
+duellists use their English names, as the owner does for Weevil. See `decisions.md` O-2.
+
+### 1.2 Left out (candidates)
+
+From the game's cast, these are not included in v1: Honda/Tristan and Mokuba (no distinctive
+Battle City deck), Solomon Muto, Strings (a puppet that plays Slifer, which Yami Yugi already
+uses), Lumis & Umbra (a tag team, not one duellist), Arkana (his ace is Dark Magician, already
+Yami Yugi's) and Jean-Claude Magnum (anime-original). Any of them can be added later as data.
+
+## 2. Rosters
+
+Every duellist fields the same piece types. Following D-3, pieces that come in pairs or eights
+are monsters or faceless groups, never named people.
+
+- **King:** the duellist (character portrait, not a card). The same picture is the duellist's
+  avatar in the picker and in the player area.
+- **Queen:** the duellist's ace (for god-card holders, their Egyptian God).
+- **Rook, bishop, knight:** signature monsters.
+- **Pawn:** a low-level monster the duellist fields in numbers.
+
+| Duellist | Queen | Rook | Bishop | Knight | Pawn |
+|---|---|---|---|---|---|
+| Yami Yugi | Slifer the Sky Dragon | Dark Magician | Dark Magician Girl | Gaia The Fierce Knight | Kuriboh |
+| Kaiba | Obelisk the Tormentor | Blue-Eyes White Dragon | Lord of D. | Vorse Raider | Saggi the Dark Clown |
+| Jonouchi | Red-Eyes Black Dragon | Jinzo | Time Wizard | Gearfried the Iron Knight | Swordsman of Landstar |
+| Marik | The Winged Dragon of Ra | Lava Golem | Helpoemer | Viser Des | Ghoul¹ |
+| Yami Bakura | Dark Necrofear | Earthbound Spirit | The Earl of Demise | Headless Knight | Morphing Jar |
+| Mai | Harpie's Pet Dragon | Harpie Lady Sisters | Cyber Harpie Lady | Harpie Queen | Harpie Lady |
+| Pegasus | Thousand-Eyes Restrict | Blue-Eyes Toon Dragon | Toon Mermaid | Toon Summoned Skull | Illusionist Faceless Mage |
+| Anzu *(to confirm)* | Dunames Dark Witch | Shining Friendship | Magician of Faith | Spirit of the Harp | Happy Lover |
+| Ishizu | Exodia Necross | Mudora | Kelbek | Keldo | Agido |
+| Odion *(to confirm)* | Mystical Beast of Serket | Embodiment of Apophis | Dark Jeroid | Mystical Knight of Jackal | Dummy Golem |
+| Weevil | Perfectly Ultimate Great Moth | Insect Queen | Great Moth | Killer Needle | Petit Moth |
+| Rex Raptor | Two-Headed King Rex | Serpent Night Dragon | Sword Arm of Dragon | Megazowler | Uraby |
+| Bandit Keith | Barrel Dragon | Blowback Dragon | Slot Machine | Launcher Spider | Robotic Knight |
+| Mako Tsunami | The Legendary Fisherman | Fortress Whale | Kairyu-Shin | Fiend Kraken | Jellyfish |
+| Bonz | Dragon Zombie | Clown Zombie | Armored Zombie | Ryu-Kishin | Skull Servant |
+| Espa Roba *(to confirm)* | Jinzo | Jinzo #7 | Psychic Kappa | Cyber Raider | Jinzo - Returner |
+| Rare Hunter | Exodia the Forbidden One | Right Arm of the Forbidden One | Left Arm of the Forbidden One | Right Leg of the Forbidden One | Sangan |
+
+¹ Marik's pawns stay the hooded Ghouls (a faceless group, so a character image rather than a
+card). The card alternative is Revival Jam. See `decisions.md` O-3.
+
+Cards appearing in two rosters (Jinzo for Jonouchi and Espa Roba) are allowed; each roster is
+independent.
+
+## 3. Art
+
+- **Monster pieces:** the Japanese (OCG) card artwork, art only, no card frame. Where the
+  OCG and TCG artwork differ, the OCG version is used.
+- **Kings (and Marik's Ghouls):** character images, cropped to the face or head.
+- Every image is cropped square and stored at 320×320; a 96×96 thumbnail of each king doubles as
+  the picker avatar.
+
+Sources and processing are in `02-technical-design.md` §9.
