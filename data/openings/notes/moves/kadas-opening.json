@@ -1,0 +1,23 @@
+{
+  "1. h4": "An unusual first move that grabs space on the rim and opens h3 for the rook. It does nothing for the centre or development, so Black can take the centre freely.",
+  "1. h4 d5": "Takes the centre and opens the c8 bishop's diagonal towards h3. Black simply uses the extra time White has spent on the flank.",
+  "1. h4 a5": "A mirror-image reply that also does nothing for the centre. It is more of a joke move than a serious plan.",
+  "1. h4 c5": "Takes central space with a flank pawn, preparing ...Nc6 and ...d5. Black gets a Sicilian-like setup with an extra tempo.",
+  "1. h4 e5": "Takes the centre and opens lines for the queen and bishop. Black uses White's slow start to develop freely.",
+  "1. h4 g5": "A gambit: Black offers the g-pawn to open the h-file and develop quickly. It weakens Black's kingside, but White's h-pawn has also left its post.",
+  "1. h4 f5": "Takes e4 under control and prepares a Dutch-style setup. It invites White to strike with e4.",
+  "1. h4 d5 2. Rh3": "Brings the rook out via h3, but it simply hangs: after ...d5 the c8 bishop's diagonal is open, so ...Bxh3 wins the rook outright. It is a classic beginner's blunder rather than a real plan.",
+  "1. h4 c5 2. b4": "A wing gambit offering the b-pawn to deflect Black's c-pawn. White hopes for central control with d4 and e4.",
+  "1. h4 d5 2. d4": "Takes central space. White aims for a normal-looking setup, with h4 as a slightly odd extra.",
+  "1. h4 e5 2. d4": "Challenges e5 straight away, offering the d-pawn. White hopes to open lines for quick development.",
+  "1. h4 f5 2. e4": "A gambit: White strikes at f5 to open lines against Black's king. If Black takes, White hopes to develop with tempo.",
+  "1. h4 d5 2. d4 c5": "Strikes at d4, aiming to open the c-file. Black takes the initiative in the centre.",
+  "1. h4 e5 2. d4 exd4": "Takes the d4 pawn White offered, leaving Black a pawn up in the centre. White's h4 has done nothing for development, so White will need open lines to justify the pawn.",
+  "1. h4 f5 2. e4 fxe4": "Takes the e4 pawn White offered. Black is a pawn up, but ...f5 and ...fxe4 have opened the e8–h5 diagonal, so Qh5+ ideas and quick development are White's compensation.",
+  "1. h4 d5 2. d4 c5 3. Nf3": "Develops the knight to guard d4 against ...cxd4, the natural follow-up to Black's challenge. The early h4 has done little for White, so the knight at least adds central control and covers e5.",
+  "1. h4 e5 2. d4 exd4 3. c3": "Offers a second pawn: if ...dxc3, Nxc3 brings a knight out and opens lines for the bishops and queen. White bets that rapid development outweighs the material deficit.",
+  "1. h4 d5 2. d4 c5 3. e4": "Strikes at d5 with the e-pawn while d4 is under fire from c5, offering material to open the centre fast. If Black captures, White hopes open lines and quick development make up for the early h4.",
+  "1. h4 f5 2. e4 fxe4 3. d3": "Challenges the e4 pawn at once and opens the c1 bishop. If ...exd3, Bxd3 develops with the bishop eyeing g6, which combines with Qh5+ ideas against Black's loosened king.",
+  "1. h4 d5 2. d4 c5 3. Nf3 cxd4": "Exchanges on d4 to open the c-file and leave White without a central pawn for now. White can recapture with the knight or queen, or offer the pawn with c3 for open lines.",
+  "1. h4 d5 2. d4 c5 3. Nf3 cxd4 4. c3": "Offers a pawn to open lines. White plays for quick development and the d4 square."
+}
