@@ -1,0 +1,19 @@
+{
+  "1. d4 d5 2. Nf3 Nf6 3. e3 e6 4. Bd3 Bd6": "Mirrors White's setup, placing the bishop on its most active diagonal towards h2. Black aims for a solid, symmetrical position and quick castling.",
+  "1. d4 Nf6 2. Nf3 e6 3. e3 c5 4. Bd3 d5 5. b3": "Prepares Bb2, the key idea of this system: the bishop supports a later e4 or Ne5 and adds pressure along the long diagonal towards Black's kingside.",
+  "1. d4 d5 2. Nf3 Nf6 3. e3 e6 4. Bd3 Bd6 5. O-O": "Castles, completing kingside development. White keeps options of b3 with Bb2, or c4 and Nbd2 with e4.",
+  "1. d4 Nf6 2. Nf3 e6 3. e3 c5 4. Bd3 d5 5. b3 Nc6": "Develops and adds pressure on d4. Black has a solid, active setup, ready for ...Bd6 or ...Be7.",
+  "1. d4 d5 2. Nf3 Nf6 3. e3 e6 4. Bd3 Bd6 5. O-O O-O": "Castles, getting the king safe. The symmetrical position will be decided by who carries out their central break, e4 or ...e5, more effectively.",
+  "1. d4 Nf6 2. Nf3 e6 3. e3 c5 4. Bd3 d5 5. b3 Nc6 6. O-O": "Castles before committing the queen's knight, with the king now sheltered behind the f3 knight. White's plan is Bb2 and Nbd2, then Ne5 or e4, the Colle-Zukertort recipe for pressure on Black's kingside.",
+  "1. d4 d5 2. Nf3 Nf6 3. e3 e6 4. Bd3 Bd6 5. O-O O-O 6. b3": "Prepares Bb2 for the Colle-Zukertort set-up, aiming the dark-squared bishop at Black's castled king through d4 and e5. Plans include Ne5 and f4, but the c3 square is slightly loosened.",
+  "1. d4 Nf6 2. Nf3 e6 3. e3 c5 4. Bd3 d5 5. b3 Nc6 6. O-O Bd6": "Puts the bishop on d6, aiming at h2 and supporting a later ...e5 break. It is more ambitious than ...Be7, and Black can follow with castling and ...Qe7 or ...Qc7 to back up that central push.",
+  "1. d4 Nf6 2. Nf3 e6 3. e3 c5 4. Bd3 d5 5. b3 Nc6 6. O-O Be7": "A modest development that keeps the bishop safe and prepares castling. Black keeps a solid setup.",
+  "1. d4 d5 2. Nf3 Nf6 3. e3 e6 4. Bd3 Bd6 5. O-O O-O 6. b3 Nbd7": "Develops the knight to support ...e5. Black prepares the central break to free the c8 bishop.",
+  "1. d4 Nf6 2. Nf3 e6 3. e3 c5 4. Bd3 d5 5. b3 Nc6 6. O-O Bd6 7. Bb2": "Puts the c1 bishop on the long diagonal behind d4, where it comes alive if the centre opens. It supports d4 against ...cxd4 and the coming ...e5, and White can follow with Ne5 or Nbd2 and c4.",
+  "1. d4 Nf6 2. Nf3 e6 3. e3 c5 4. Bd3 d5 5. b3 Nc6 6. O-O Be7 7. Bb2": "Develops the bishop to the long diagonal. White prepares Ne5 and f4 for a kingside attack.",
+  "1. d4 d5 2. Nf3 Nf6 3. e3 e6 4. Bd3 Bd6 5. O-O O-O 6. b3 Nbd7 7. Bb2": "Develops the bishop to the long diagonal. White aims for Ne5 and f4 or c4.",
+  "1. d4 Nf6 2. Nf3 e6 3. e3 c5 4. Bd3 d5 5. b3 Nc6 6. O-O Bd6 7. Bb2 O-O": "Castles, getting Black's king out of the centre before deciding on ...e5. Black can prepare that break with ...Qe7 or ...Qc7, or develop the c8 bishop, shut in by ...e6, with ...b6 and ...Bb7.",
+  "1. d4 Nf6 2. Nf3 e6 3. e3 c5 4. Bd3 d5 5. b3 Nc6 6. O-O Be7 7. Bb2 O-O": "Castles behind the e7 bishop, a more reserved choice than ...Bd6. Black is less focused on ...e5 here and more likely to play ...b6 and ...Bb7, or ...cxd4 to open the c-file.",
+  "1. d4 d5 2. Nf3 Nf6 3. e3 e6 4. Bd3 Bd6 5. O-O O-O 6. b3 Nbd7 7. Bb2 c6": "Props up d5 and prepares ...e5, the break that would shut out White's b2 bishop and free Black's game. The c6 pawn takes away the knight's square but makes Black's centre very solid.",
+  "1. d4 d5 2. Nf3 Nf6 3. e3 e6 4. Bd3 Bd6 5. O-O O-O 6. b3 Nbd7 7. Bb2 c6 8. Nbd2": "Puts the knight on d2 so it doesn't block the b2 bishop, supporting an Ne5 jump or an e4 push. Black, meanwhile, is ready for ...e5, so both sides are racing to strike in the centre first."
+}
