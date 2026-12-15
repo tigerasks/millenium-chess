@@ -60,6 +60,8 @@ export interface SessionDeps {
   engine?: EngineClient | null;
   /** Page URL without query string, for the PGN Site tag. */
   site?: string;
+  /** Duellist names per colour, for PGN player names in local games (FR-29). */
+  duellistNames?: Record<Color, string>;
   /** Receives the game to save after each change, and a clear when it ends (FR-25). */
   persist?: GamePersistence;
 }
@@ -393,6 +395,7 @@ export class GameSession {
       sans: this.game.history.map((m) => m.san),
       outcome: this.outcome,
       site: this.deps.site ?? '',
+      names: this.deps.duellistNames,
       date,
     });
   }
@@ -400,7 +403,7 @@ export class GameSession {
   /** The game as saved: everything needed to resume it (02 §6). */
   toSaved(): Omit<SavedGame, 'savedAt'> {
     return {
-      schemaVersion: 1,
+      schemaVersion: 2,
       config: this.config,
       movesUci: this.game.movesUci,
       clockSnapshots: this.clockSnapshots.map((s) => ({ ...s })),

@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
+import { DEFAULT_MATCH } from '../helpers/match';
 import { GAME_KEY, clearGame, loadGame, saveGame, type SavedGame } from '../../../src/core/storage';
 import { memoryStore } from '../helpers/memory-store';
 
 function sample(): Omit<SavedGame, 'savedAt'> {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     config: {
       mode: 'computer',
+      ...DEFAULT_MATCH,
       timeControl: { baseMinutes: 10, incrementSeconds: 0 },
       computer: { rank: 4, humanColor: 'b', colourChoice: 'random' },
     },
@@ -46,7 +48,8 @@ describe('saved game storage', () => {
 
   it.each([
     ['corrupt JSON', '{"schemaVersion":1,'],
-    ['another schema version', JSON.stringify({ ...sample(), schemaVersion: 2, savedAt: 'x' })],
+    ['an older schema version', JSON.stringify({ ...sample(), schemaVersion: 1, savedAt: 'x' })],
+    ['a newer schema version', JSON.stringify({ ...sample(), schemaVersion: 3, savedAt: 'x' })],
     [
       'an illegal move',
       JSON.stringify({
@@ -75,6 +78,14 @@ describe('saved game storage', () => {
   ])('discards %s', (_label, raw) => {
     const store = memoryStore({ [GAME_KEY]: raw });
     expect(loadGame(store)).toBeNull();
+    expect(store.data.has(GAME_KEY)).toBe(false);
+  });
+
+  it('discards a save naming a duellist missing from the roster', () => {
+    const store = memoryStore();
+    saveGame(store, sample(), SAVED_AT);
+    expect(loadGame(store, ['yami-yugi', 'marik'])).not.toBeNull();
+    expect(loadGame(store, ['yami-yugi', 'kaiba'])).toBeNull();
     expect(store.data.has(GAME_KEY)).toBe(false);
   });
 });

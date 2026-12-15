@@ -38,9 +38,7 @@ test('playing Marik puts Black at the bottom and the computer moves first', asyn
   await startComputerGame(page, { rank: 'Hobbyist (100)', colour: 'Marik (Black)' });
   await expect(page.locator('.board')).toHaveClass(/board--turned/);
   await expect(area(page, 'bottom')).toHaveAttribute('data-color', 'b');
-  await expect(area(page, 'top').locator('.player__label')).toHaveText(
-    'Yami Yugi · Hobbyist (100)',
-  );
+  await expect(area(page, 'top').locator('.player__label')).toHaveText('Marik · Hobbyist (100)');
   await expect(page.locator('.moves__san')).toHaveCount(1, { timeout: 5000 });
   await expect(clock(page, 'w')).toHaveText('10:00');
 });

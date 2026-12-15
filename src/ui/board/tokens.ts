@@ -15,20 +15,26 @@ export function glyph(type: PieceType): string {
   return GLYPHS[type];
 }
 
-/** Supplies art URLs for pieces; returns null when a piece has no art. */
+/** Supplies art URLs and character names for pieces; url() is null when a piece has no art. */
 export interface ArtSource {
   url(color: Color, type: PieceType): string | null;
+  /** e.g. "Slifer the Sky Dragon"; empty when the piece has no character name. */
+  name(color: Color, type: PieceType): string;
   /** Called when an image fails to load, so later tokens use the placeholder. */
   markBroken(color: Color, type: PieceType): void;
 }
 
 export const NO_ART: ArtSource = {
   url: () => null,
+  name: (color, type) => ROSTER[color][type],
   markBroken: () => {},
 };
 
-export function pieceLabel(piece: Piece, square?: Square): string {
-  const base = `${COLOR_NAMES[piece.color]} ${PIECE_TYPE_NAMES[piece.type]}, ${ROSTER[piece.color][piece.type]}`;
+/** e.g. "White queen, Slifer the Sky Dragon, on d1". */
+export function pieceLabel(piece: Piece, square?: Square, art: ArtSource = NO_ART): string {
+  const character = art.name(piece.color, piece.type);
+  const kind = `${COLOR_NAMES[piece.color]} ${PIECE_TYPE_NAMES[piece.type]}`;
+  const base = character ? `${kind}, ${character}` : kind;
   return square ? `${base}, on ${square}` : base;
 }
 
@@ -48,7 +54,7 @@ export function createToken(piece: Piece, art: ArtSource = NO_ART): HTMLElement 
   token.className = `token token--${piece.color}`;
   token.dataset['piece'] = `${piece.color}${piece.type}`;
   token.setAttribute('role', 'img');
-  token.setAttribute('aria-label', pieceLabel(piece));
+  token.setAttribute('aria-label', pieceLabel(piece, undefined, art));
 
   const body = document.createElement('div');
   body.className = 'token__body';

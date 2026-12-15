@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { DEFAULT_MATCH } from '../helpers/match';
 import { GameSession } from '../../../src/app/session';
 import { seededRandom } from '../../../src/core/random';
 import type { GameConfig } from '../../../src/core/types';
@@ -6,6 +7,7 @@ import type { EngineClient } from '../../../src/engine/worker-client';
 
 const LOCAL: GameConfig = {
   mode: 'local',
+  ...DEFAULT_MATCH,
   timeControl: 'unlimited',
   local: { orientation: 'pass-and-play' },
 };
@@ -70,6 +72,7 @@ describe('GameSession with unlimited time', () => {
     const session = new GameSession(
       {
         mode: 'computer',
+        ...DEFAULT_MATCH,
         timeControl: 'unlimited',
         computer: { rank: 10, humanColor: 'w', colourChoice: 'w' },
       },

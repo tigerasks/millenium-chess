@@ -2,7 +2,7 @@ import type { GameSession, SessionState } from '../../app/session';
 import { soundForMove, type SoundEvent } from '../../audio/sounds';
 import { capturedPieces, materialLead } from '../../core/material';
 import { getRank } from '../../core/ranks';
-import { ROSTER, SIDE_NAMES } from '../../core/roster';
+import { ROSTER } from '../../core/roster';
 import { opposite, type Color, type Outcome, type Square } from '../../core/types';
 import { BoardView } from '../board/board';
 import { BoardInput } from '../board/input';
@@ -18,7 +18,7 @@ import {
   type PromotionPicker,
 } from '../parts/dialogs';
 import { MoveList } from '../parts/move-list';
-import { describeOutcome } from '../parts/outcome-text';
+import { describeOutcome, sideNames } from '../parts/outcome-text';
 import { showExportDialog } from '../parts/pgn-export';
 import { PlayerArea } from '../parts/player-area';
 
@@ -32,6 +32,8 @@ export interface SoundControl {
 export interface GameScreenDeps {
   session: GameSession;
   art?: ArtSource;
+  /** Duellist names per colour (FR-35); defaults to Yugi and Marik. */
+  names?: Record<Color, string>;
   sound?: SoundControl;
   onRematch: () => void;
   onNewGame: () => void;
@@ -83,11 +85,14 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   if (config.local) screen.dataset['orientation'] = config.local.orientation;
 
   /** FR-35: "Yugi"/"Marik" locally; "You" and e.g. "Marik · Duelist (900)" vs Computer. */
+  const names = sideNames(deps.names);
+
+  /** FR-35: duellist names locally; "You" and "<duellist> · <rank>" vs the computer. */
   function labelFor(color: Color): string {
-    if (!computer) return SIDE_NAMES[color];
+    if (!computer) return names[color];
     if (color === computer.humanColor) return 'You';
     const rank = getRank(computer.rank);
-    return `${ROSTER[color].k} \u00B7 ${rank.name} (${rank.rating})`;
+    return `${deps.names?.[color] ?? ROSTER[color].k} \u00B7 ${rank.name} (${rank.rating})`;
   }
 
   const areas: Record<Color, PlayerArea> = {
@@ -205,7 +210,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
       showDialog({
         host: screen,
         title: 'Resign?',
-        message: `${SIDE_NAMES[color]} resigns the game.`,
+        message: computer ? 'You resign the game.' : `${names[color]} resigns the game.`,
         ...placementFor(color),
         onDismiss: () => {},
         actions: [
@@ -228,7 +233,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     track(
       showMenu({
         host: screen,
-        title: SIDE_NAMES[color],
+        title: names[color],
         ...placementFor(color),
         items: [
           {
@@ -313,9 +318,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
           controls.push(undo, pause);
         }
         controls.push(
-          iconButton('player-menu', `${SIDE_NAMES[color]} menu`, '\u22EF', () =>
-            openPlayerMenu(color),
-          ),
+          iconButton('player-menu', `${names[color]} menu`, '\u22EF', () => openPlayerMenu(color)),
         );
         area.extra.replaceChildren(...controls);
       }
@@ -440,7 +443,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     picker = null;
     closeTransient();
     input.clear();
-    const text = describeOutcome(outcome, config);
+    const text = describeOutcome(outcome, config, deps.names);
     gameOverDialog = showDialog({
       host: screen,
       title: text.headline,

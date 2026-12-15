@@ -1,15 +1,18 @@
 import { describe, expect, it } from 'vitest';
+import { DEFAULT_MATCH } from '../helpers/match';
 import { buildPgn, movetext, pgnFilename, playerName } from '../../../src/core/pgn';
 import type { GameConfig } from '../../../src/core/types';
 
 const LOCAL: GameConfig = {
   mode: 'local',
+  ...DEFAULT_MATCH,
   timeControl: { baseMinutes: 10, incrementSeconds: 0 },
   local: { orientation: 'pass-and-play' },
 };
 
 const COMPUTER: GameConfig = {
   mode: 'computer',
+  ...DEFAULT_MATCH,
   timeControl: { baseMinutes: 3, incrementSeconds: 2 },
   computer: { rank: 4, humanColor: 'b', colourChoice: 'random' },
 };
@@ -96,5 +99,19 @@ describe('helpers', () => {
   it('names local players by side', () => {
     expect(playerName(LOCAL, 'w')).toBe('Yugi');
     expect(playerName(LOCAL, 'b')).toBe('Marik');
+  });
+});
+
+describe('duellist names', () => {
+  it('names local players after their duellists', () => {
+    const pgn = buildPgn({
+      config: LOCAL,
+      sans: [],
+      site: SITE,
+      date: DATE,
+      names: { w: 'Kaiba', b: 'Mai' },
+    });
+    expect(pgn).toContain('[White "Kaiba"]');
+    expect(pgn).toContain('[Black "Mai"]');
   });
 });

@@ -1,4 +1,4 @@
-import { COLOR_NAMES, PIECE_TYPE_NAMES, ROSTER } from '../../core/roster';
+import { COLOR_NAMES, PIECE_TYPE_NAMES } from '../../core/roster';
 import type { Color, PromotionPiece } from '../../core/types';
 import { createToken, type ArtSource } from '../board/tokens';
 import { ornament } from './ornaments';
@@ -168,7 +168,7 @@ export function showPromotionPicker(options: {
     button.dataset['promotion'] = type;
     button.setAttribute(
       'aria-label',
-      `Promote to ${PIECE_TYPE_NAMES[type]}, ${ROSTER[options.color][type]}`,
+      `Promote to ${PIECE_TYPE_NAMES[type]}, ${options.art.name(options.color, type)}`,
     );
     const token = createToken({ color: options.color, type }, options.art);
     token.classList.add('token--static');

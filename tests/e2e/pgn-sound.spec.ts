@@ -29,7 +29,7 @@ test('export downloads the PGN and Copy PGN copies the same text', async ({ page
   const path = await download.path();
   const pgn = await readFile(path, 'utf8');
   expect(pgn).toContain('[Event "Millennium Chess"]');
-  expect(pgn).toContain('[White "Yugi"]');
+  expect(pgn).toContain('[White "Yami Yugi"]');
   expect(pgn).toContain('[Termination "normal"]');
   expect(pgn).toContain('1. f3 e5 2. g4 Qh4# 0-1');
 

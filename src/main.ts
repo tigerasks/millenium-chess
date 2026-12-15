@@ -10,7 +10,7 @@ import { App } from './app/router';
 import { SoundPlayer } from './audio/sounds';
 import type { RandomSource } from './core/random';
 import type { KeyValueStore } from './core/storage';
-import { loadArt } from './ui/board/art';
+import { loadRoster } from './ui/board/art';
 
 const found = document.getElementById('app');
 if (!found) throw new Error('Missing #app root element');
@@ -37,13 +37,14 @@ document.addEventListener('pointerdown', unlockAudio, { once: true, capture: tru
 document.addEventListener('keydown', unlockAudio, { once: true, capture: true });
 
 async function boot(): Promise<void> {
-  const art = await loadArt(import.meta.env.BASE_URL);
+  const { duellists } = await loadRoster(import.meta.env.BASE_URL);
   const app = new App({
     root,
     store: browserStore(),
     now: () => performance.now(),
     random: () => random(),
-    art,
+    roster: duellists,
+    baseUrl: import.meta.env.BASE_URL,
     engineHost,
     site: `${window.location.origin}${window.location.pathname}`,
     sound,

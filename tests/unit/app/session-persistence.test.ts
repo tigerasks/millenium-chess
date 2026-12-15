@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { DEFAULT_MATCH } from '../helpers/match';
 import { GameSession, type GamePersistence } from '../../../src/app/session';
 import { seededRandom } from '../../../src/core/random';
 import type { SavedGame } from '../../../src/core/storage';
@@ -6,6 +7,7 @@ import type { GameConfig } from '../../../src/core/types';
 
 const LOCAL: GameConfig = {
   mode: 'local',
+  ...DEFAULT_MATCH,
   timeControl: { baseMinutes: 5, incrementSeconds: 2 },
   local: { orientation: 'face-to-face' },
 };
@@ -48,7 +50,7 @@ describe('GameSession persistence', () => {
     session.pause();
     const last = persist.saved.at(-1);
     expect(last).toEqual({
-      schemaVersion: 1,
+      schemaVersion: 2,
       config: LOCAL,
       movesUci: ['e2e4', 'e7e5'],
       clockSnapshots: [
@@ -114,7 +116,7 @@ describe('GameSession persistence', () => {
 
   it('rejects a save with an illegal move', () => {
     const saved: SavedGame = {
-      schemaVersion: 1,
+      schemaVersion: 2,
       config: LOCAL,
       movesUci: ['e2e5'],
       clockSnapshots: [

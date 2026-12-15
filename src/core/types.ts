@@ -1,3 +1,5 @@
+import type { DuellistChoice, DuellistId } from './duellists';
+
 export type Color = 'w' | 'b';
 export type PieceType = 'k' | 'q' | 'r' | 'b' | 'n' | 'p';
 export type PromotionPiece = 'q' | 'r' | 'b' | 'n';
@@ -45,6 +47,10 @@ export interface Outcome {
 export interface GameConfig {
   mode: Mode;
   timeControl: ClockSetting;
+  /** The duellist each colour plays as, with any Random choice already drawn (FR-37). */
+  duellists: Record<Color, DuellistId>;
+  /** The choices behind them, so a Rematch can draw Random again. */
+  duellistChoices: Record<Color, DuellistChoice>;
   computer?: { rank: RankId; humanColor: Color; colourChoice: ColourChoice };
   local?: { orientation: Orientation };
 }

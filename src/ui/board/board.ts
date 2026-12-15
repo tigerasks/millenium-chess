@@ -187,7 +187,7 @@ export class BoardView {
       if (!piece) continue;
       setTokenCell(token, square);
       token.dataset['square'] = square;
-      token.setAttribute('aria-label', pieceLabel(piece, square));
+      token.setAttribute('aria-label', pieceLabel(piece, square, this.art));
       token.classList.toggle('token--upside-down', state.upsideDownColor === piece.color);
     }
     this.tokens = next;

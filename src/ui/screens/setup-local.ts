@@ -50,7 +50,11 @@ export function mount(root: HTMLElement, deps: SetupLocalDeps): () => void {
   play.className = 'btn btn--primary btn--large setup__play';
   play.textContent = 'Play';
   play.addEventListener('click', () =>
-    deps.onPlay({ orientation: orientation.value, timeControl: timeControl.timeControl }),
+    deps.onPlay({
+      ...deps.initial,
+      orientation: orientation.value,
+      timeControl: timeControl.timeControl,
+    }),
   );
 
   screen.append(header, ornament('papyrus'), orientation.element, timeControl.element, play);
