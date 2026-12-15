@@ -74,11 +74,17 @@ are monsters or faceless groups, never named people.
 | Bandit Keith | Barrel Dragon | Blowback Dragon | Slot Machine | Launcher Spider | Robotic Knight |
 | Mako Tsunami | The Legendary Fisherman | Fortress Whale | Kairyu-Shin | Fiend Kraken | Jellyfish |
 | Bonz | Dragon Zombie | Clown Zombie | Armored Zombie | Ryu-Kishin | Skull Servant |
-| Espa Roba *(to confirm)* | Jinzo | Jinzo #7 | Psychic Kappa | Cyber Raider | Jinzo - Returner |
+| Espa Roba *(to confirm)* | Jinzo | Steel Scorpion | Thunder Kid | Swordsman from a Distant Land | Zone Eater |
 | Rare Hunter | Exodia the Forbidden One | Right Arm of the Forbidden One | Left Arm of the Forbidden One | Right Leg of the Forbidden One | Sangan |
 
 ¹ Marik's pawns stay the hooded Ghouls (a faceless group, so a character image rather than a
 card). The card alternative is Revival Jam. See `decisions.md` O-3.
+
+Where the rosters come from, for the less obvious ones:
+
+- **Espa Roba:** Jinzo, then monsters from his *Sacred Cards* deck. In that game Steel Scorpion,
+  Thunder Kid and Swordsman from a Distant Land are called Steel Scorpion, Kaminarikozou and
+  Swordsman from a Foreign Land.
 
 Cards appearing in two rosters (Jinzo for Jonouchi and Espa Roba) are allowed; each roster is
 independent.
