@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { DEFAULT_MATCH } from '../helpers/match';
 import { GameSession } from '../../../src/app/session';
 import { seededRandom } from '../../../src/core/random';
 import type { Color, GameConfig } from '../../../src/core/types';
@@ -30,6 +31,7 @@ function scriptedEngine(moves: string[], thinkMs = 500): EngineClient & { sent: 
 function computerConfig(humanColor: Color): GameConfig {
   return {
     mode: 'computer',
+    ...DEFAULT_MATCH,
     timeControl: { baseMinutes: 10, incrementSeconds: 0 },
     computer: { rank: 10, humanColor, colourChoice: humanColor },
   };
@@ -105,7 +107,7 @@ describe('GameSession (computer)', () => {
     session.flip();
     expect(session.state.flipped).toBe(true);
     const local = new GameSession(
-      { mode: 'local', timeControl: { baseMinutes: 10, incrementSeconds: 0 } },
+      { mode: 'local', timeControl: { baseMinutes: 10, incrementSeconds: 0 }, ...DEFAULT_MATCH },
       { now: () => Date.now(), random: seededRandom(1) },
     );
     local.flip();

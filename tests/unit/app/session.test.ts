@@ -1,10 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { DEFAULT_MATCH } from '../helpers/match';
 import { GameSession } from '../../../src/app/session';
 import { seededRandom } from '../../../src/core/random';
 import type { GameConfig } from '../../../src/core/types';
 
 const LOCAL_10_0: GameConfig = {
   mode: 'local',
+  ...DEFAULT_MATCH,
   timeControl: { baseMinutes: 10, incrementSeconds: 0 },
   local: { orientation: 'pass-and-play' },
 };

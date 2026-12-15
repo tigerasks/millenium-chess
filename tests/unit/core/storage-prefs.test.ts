@@ -29,10 +29,14 @@ describe('prefs storage', () => {
         rank: 4,
         colourChoice: 'w',
         timeControl: { baseMinutes: 10, incrementSeconds: 0 },
+        you: 'yami-yugi',
+        opponent: 'marik',
       },
       localSetup: {
         orientation: 'pass-and-play',
         timeControl: { baseMinutes: 10, incrementSeconds: 0 },
+        white: 'yami-yugi',
+        black: 'marik',
       },
     });
   });
@@ -44,6 +48,8 @@ describe('prefs storage', () => {
     prefs.localSetup = {
       orientation: 'face-to-face',
       timeControl: { baseMinutes: 3, incrementSeconds: 2 },
+      white: 'kaiba',
+      black: 'random',
     };
     prefs.computerSetup.rank = 9;
     prefs.computerSetup.colourChoice = 'random';
@@ -69,6 +75,8 @@ describe('prefs storage', () => {
       rank: 4,
       colourChoice: 'b',
       timeControl: { baseMinutes: 10, incrementSeconds: 0 },
+      you: 'yami-yugi',
+      opponent: 'marik',
     });
     expect(prefs.localSetup.orientation).toBe('face-to-face');
   });
