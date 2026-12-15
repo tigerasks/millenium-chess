@@ -95,6 +95,10 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     b: new PlayerArea('b', labelFor('b'), art),
   };
   if (faceToFace) areas.b.element.classList.add('player--rotated');
+  if (!session.timed) {
+    areas.w.setUnlimited();
+    areas.b.setUnlimited();
+  }
 
   const topSlot = document.createElement('div');
   topSlot.className = 'game__slot game__slot--top';
