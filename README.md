@@ -48,22 +48,26 @@ try it locally: `VITE_BASE=/millenium-chess/ npm run build && npm run preview`.
 
 ## Piece art
 
-Every piece shows card art in a round medallion, with a gold (White) or bronze (Black) ring and a
-small chess-glyph badge. The default images in `public/pieces/` are the art-only ("cropped") card
-images from the [YGOPRODeck API](https://ygoprodeck.com/api-guide/), downloaded once, cropped
-square and resized to 320×320 JPEG:
+Every piece shows art in a round medallion, with a gold (White) or bronze (Black) ring and a
+small chess-glyph badge. The default images in `public/pieces/` are cropped square and resized to
+320×320 JPEG:
 
-| Piece  | White                  | Black                                      |
-| ------ | ---------------------- | ------------------------------------------ |
-| King   | Spirit of the Pharaoh¹ | Gravekeeper's Chief¹                       |
-| Queen  | Slifer the Sky Dragon  | The Winged Dragon of Ra                    |
-| Rook   | Dark Magician          | Lava Golem                                 |
-| Bishop | Dark Magician Girl     | Helpoemer                                  |
-| Knight | Gaia The Fierce Knight | Viser Des                                  |
-| Pawn   | Kuriboh                | Gravekeeper's Spy¹ (cropped to the figure) |
+- **Monsters:** the art-only ("cropped") card images from the
+  [YGOPRODeck API](https://ygoprodeck.com/api-guide/).
+- **Characters** (the kings and Black's pawns): anime images from the character pages on
+  [Yugipedia](https://yugipedia.com/), cropped to the face or head.
 
-¹ Stand-ins: Yami Yugi, Marik and the Ghouls aren't cards. The pieces keep their roster names
-(for example in screen-reader labels); only the pictures are stand-ins.
+| Piece  | White                  | Black                   |
+| ------ | ---------------------- | ----------------------- |
+| King   | Yami Yugi¹             | Yami Marik¹             |
+| Queen  | Slifer the Sky Dragon  | The Winged Dragon of Ra |
+| Rook   | Dark Magician          | Lava Golem              |
+| Bishop | Dark Magician Girl     | Helpoemer               |
+| Knight | Gaia The Fierce Knight | Viser Des               |
+| Pawn   | Kuriboh                | Ghoul (Rare Hunter)¹    |
+
+¹ From Yugipedia's "Yami Yugi", "Yami Marik" and "Rare Hunters" pages. Black's king shows Yami
+Marik (Dark Marik), matching Black's Dark Marik card roster.
 
 To replace an image:
 
@@ -141,6 +145,8 @@ Choices made during the build that the documents left open:
   License 1.1, bundled via `@fontsource/cinzel`.
 - Card art: Yu-Gi-Oh! artwork © Kazuki Takahashi / Konami, art-only images obtained through the
   [YGOPRODeck API](https://ygoprodeck.com/api-guide/).
+- Character images (Yami Yugi, Yami Marik, Ghoul): Yu-Gi-Oh! anime © Kazuki Takahashi / Studio
+  Dice / Konami, taken from [Yugipedia](https://yugipedia.com/).
 - The Eye of Wdjat emblem, ornaments and sounds were made for this project.
 
 ## License
