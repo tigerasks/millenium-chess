@@ -15,6 +15,9 @@ export interface TimeControl {
   incrementSeconds: number;
 }
 
+/** A timed control, or no clock at all (FR-39). */
+export type ClockSetting = TimeControl | 'unlimited';
+
 export interface ClockSnapshot {
   wMs: number;
   bMs: number;
