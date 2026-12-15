@@ -7,7 +7,7 @@
 
 ## 1. Problem statement
 
-A fan-made, Yu-Gi-Oh!-themed chess game in the browser. It plays like standard chess, but the pieces are Yugi's side and Marik's side from the Battle City era, set in an Egyptian / Millennium theme. It must be fun on a phone. You can play a computer opponent with adjustable strength, or play a friend on the same device.
+A fan-made, Yu-Gi-Oh!-themed chess game in the browser. It plays like standard chess, but each side's pieces belong to a duellist from the Battle City era (Yami Yugi vs Marik by default; the players can pick others), set in an Egyptian / Millennium theme. It must be fun on a phone. You can play a computer opponent with adjustable strength, or play a friend on the same device.
 
 ## 2. Goals
 
@@ -15,7 +15,8 @@ A fan-made, Yu-Gi-Oh!-themed chess game in the browser. It plays like standard c
 - Comfortable to play on a phone in portrait; also works on desktop.
 - A computer opponent with 10 named strength ranks, modelled on chess.com's "Play Coach" ladder.
 - Two people can play on one device: sitting face-to-face, or passing the device.
-- A chess clock with a configurable base time and increment.
+- A choice of duellists for each side, with their own piece art.
+- A chess clock with a configurable base time and increment, or no clock at all.
 - Quality-of-life features: undo, pause, resume after reload, move list, PGN export, sound.
 - Static hosting on GitHub Pages; no backend.
 
@@ -44,9 +45,15 @@ The agent must **not** build these:
 
 ## 5. Reference tables
 
-### 5.1 Piece roster
+### 5.1 Duellists and piece roster
 
-| Piece  | White — Yugi's side     | Black — Marik's side           |
+Each side plays as a duellist (FR-36). A duellist's pieces are their king (the duellist
+themself) and five signature monsters for queen, rook, bishop, knight and pawn. The duellist list,
+their order and every roster are in `04-duellists.md`.
+
+**Default match:** Yami Yugi vs Marik (FR-5).
+
+| Piece  | Yami Yugi (default for White / the player) | Marik (default for Black / the opponent) |
 |--------|-------------------------|--------------------------------|
 | King   | Yami Yugi               | Marik                          |
 | Queen  | Slifer the Sky Dragon   | The Winged Dragon of Ra        |
@@ -55,7 +62,7 @@ The agent must **not** build these:
 | Knight | Gaia the Fierce Knight  | Viser Des                      |
 | Pawn   | Kuriboh                 | Ghoul                          |
 
-**Side names** used in all on-screen text: White is **Yugi**; Black is **Marik**.
+**Side names** in on-screen text are the duellists' names from `04-duellists.md` (FR-35).
 
 ### 5.2 Computer ranks
 
@@ -76,7 +83,7 @@ Ratings are labels shown to the player. How each rank maps to engine settings is
 
 ### 5.3 Time-control presets
 
-`1+0`, `3+0`, `3+2`, `5+0`, **`10+0` (default)**, `15+10`, `30+0`, and **Custom**. The format is minutes + increment in seconds.
+`1+0`, `3+0`, `3+2`, `5+0`, **`10+0` (default)**, `15+10`, `30+0`, **Unlimited** (no clock, FR-39), and **Custom**. The format is minutes + increment in seconds.
 
 ---
 
@@ -86,20 +93,22 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
 
 ### Setup and navigation
 
-- **FR-1 Home screen.** Shows the app title and the buttons **Play vs Computer** and **Play a Friend**. When a saved in-progress game exists (FR-25), it also shows **Resume game**, listed first.
+- **FR-1 Home screen.** Shows the app title and the buttons **Play vs Computer** and **Play a Friend**. When a saved in-progress game exists (FR-25), it also shows **Resume game**, listed first, with a smaller **New game** link under it. **New game** asks "Abandon the current game?" (**Abandon** / **Cancel**); Abandon discards the saved game and leaves Home showing only **Play vs Computer** and **Play a Friend**, Cancel just closes the question.
 - **FR-2 Computer setup screen.** Shows:
+  - a **You play as** duellist picker and an **Opponent** duellist picker (FR-36);
   - the 10 ranks from §5.2 as a selectable list, each row showing the rank name and its rating in brackets;
-  - a colour selector with three options: **Yugi (White)**, **Random**, **Marik (Black)**;
+  - a colour selector with three options: **White**, **Random**, **Black**;
   - the time-control picker (FR-4);
   - a **Play** button.
-  When Random is chosen, the colour is decided when the game starts and is shown on the game screen.
+  When Random is chosen (colour or duellist), it is decided when the game starts and shown on the game screen. The opponent's duellist only changes the pieces and labels; its strength comes from the rank alone.
 - **FR-3 Local setup screen.** Shows:
+  - a **White** duellist picker and a **Black** duellist picker (FR-36);
   - an orientation choice: **Pass-and-play** or **Face-to-face**, each with a one-line explanation;
   - the time-control picker (FR-4);
   - a **Play** button.
   Orientation can't be changed after the game starts.
-- **FR-4 Time-control picker.** Shows the presets from §5.3. **Custom** reveals two whole-number inputs: base minutes (1–180) and increment seconds (0–60). Values outside those ranges are clamped to the nearest limit when the input loses focus.
-- **FR-5 Remembered setup.** The last choices on each setup screen (rank, colour, time control, orientation) are remembered across visits. On a first visit the defaults are: rank Duelist, colour Yugi (White), time control 10+0, orientation Pass-and-play.
+- **FR-4 Time-control picker.** Shows the presets from §5.3. **Unlimited** turns the clock off (FR-39). **Custom** reveals two whole-number inputs: base minutes (1–180) and increment seconds (0–60). Values outside those ranges are clamped to the nearest limit when the input loses focus.
+- **FR-5 Remembered setup.** The last choices on each setup screen (duellists, rank, colour, time control, orientation) are remembered across visits. On a first visit the defaults are: you play as Yami Yugi against Marik (computer) or White Yami Yugi vs Black Marik (local), rank Duelist, colour White, time control 10+0, orientation Pass-and-play.
 - **FR-6 Abandon confirmation.** Starting a new game while a saved in-progress game exists asks "Abandon the current game?" with **Abandon** and **Cancel**. Abandon discards the saved game; Cancel returns to the previous screen.
 
 ### Board and input
@@ -113,7 +122,7 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
 - **FR-9 Highlights.** The from-square and to-square of the last move are tinted gold. A king in check gets a red glow.
 - **FR-10 Promotion.** When a pawn reaches the last rank, a picker shows queen, rook, bishop and knight in that side's art. Picking one completes the move. Dismissing the picker (tapping outside it) puts the pawn back; no move is made, and the clock keeps running.
 - **FR-11 Piece appearance.**
-  - Each piece is drawn as a round medallion token showing the art from §5.1: a gold ring for White, a dark bronze ring for Black.
+  - Each piece is drawn as a round medallion token showing the art of that side's duellist (§5.1, `04-duellists.md`): a gold ring for White, a dark bronze ring for Black.
   - A small chess-glyph badge in the token's corner shows the piece type, so pieces are readable even when the player doesn't know the card art.
   - When a piece's art file is missing, the token shows a large chess glyph in its place.
 - **FR-12 Coordinates.** Files a–h and ranks 1–8 are labelled along the board edges and follow the current orientation.
@@ -138,8 +147,8 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
 - **FR-19 End detection.** The game ends automatically on checkmate, stalemate, threefold repetition, the fifty-move rule, insufficient material (as defined by chess.js), timeout (FR-17), resignation (FR-21), or draw by agreement (FR-22).
 - **FR-20 Game-over dialog.**
   - When the game ends, the clocks stop, input is disabled, and the saved game is cleared (FR-25).
-  - A dialog shows the result headline and the reason. Headlines: "Yugi wins", "Marik wins", "Draw", or, vs Computer, "You win" / "You lose" / "Draw". Reasons: "by checkmate", "on time", "by resignation", "by stalemate", "by repetition", "by the fifty-move rule", "by insufficient material", "by agreement", "timeout vs insufficient material".
-  - Buttons: **Rematch** (same settings; Random colour is re-drawn), **New game** (to that mode's setup screen), **Export PGN** (FR-29), **View board**.
+  - A dialog shows the result headline and the reason. Headlines: "<duellist> wins" (e.g. "Kaiba wins"), "Draw", or, vs Computer, "You win" / "You lose" / "Draw". Reasons: "by checkmate", "on time", "by resignation", "by stalemate", "by repetition", "by the fifty-move rule", "by insufficient material", "by agreement", "timeout vs insufficient material".
+  - Buttons: **Rematch** (same settings; a Random colour or duellist is re-drawn), **New game** (to that mode's setup screen), **Export PGN** (FR-29), **View board**.
   - **View board** closes the dialog and leaves a small "Game over" banner with the same buttons.
 - **FR-21 Resign.** Available in both modes; always asks for confirmation.
   - Vs Computer: one Resign action for the human.
@@ -194,9 +203,9 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
     - `White`
     - `Black`
     - `Result` — `1-0`, `0-1`, `1/2-1/2`, or `*` while in progress
-    - `TimeControl "<base seconds>+<increment seconds>"`
+    - `TimeControl "<base seconds>+<increment seconds>"`, or `"-"` for Unlimited
     - `Termination` — `normal`, `time forfeit`, or `unterminated`
-  - Player names: in local games, `Yugi` for White and `Marik` for Black. Vs Computer, the human is `Player` and the computer is `Computer (<Rank> <rating>)`, e.g. `Computer (Duelist 900)`.
+  - Player names: in local games, each side's duellist name (e.g. `Yami Yugi`, `Marik`). Vs Computer, the human is `Player` and the computer is `Computer (<Rank> <rating>)`, e.g. `Computer (Duelist 900)`.
   - Delivery: where the browser can share files (the Web Share API), the device share sheet opens with the file. Otherwise the file downloads. A **Copy PGN** option is always offered as well.
   - Filename: `millennium-chess-YYYYMMDD-HHMM.pgn` (local time).
 - **FR-30 Sound.**
@@ -216,6 +225,27 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
   - If, during a game, the engine doesn't return a move within its time budget plus 5 s, the computer plays a random legal move, logs a console warning, and the game continues.
 - **FR-34 Computer strength.** The computer plays using the settings for the selected rank in 02 §7. Higher ranks are stronger. Pharaoh plays at full engine strength.
 - **FR-35 Player labels.**
-  - Local: the player areas are labelled "Yugi" and "Marik".
-  - Vs Computer: the human's area is labelled "You". The computer's area is labelled with its king's name and rank, e.g. "Marik · Duelist (900)".
-  - Each player area also shows that side's king art as a small avatar (placeholder glyph if the art is missing).
+  - Local: each player area is labelled with its duellist's name, e.g. "Yami Yugi" and "Marik". When both sides play the same duellist, the colour is added: "Kaiba (White)", "Kaiba (Black)".
+  - Vs Computer: the human's area is labelled "You". The computer's area is labelled with its duellist's name and rank, e.g. "Marik · Duelist (900)".
+  - Each player area also shows that side's duellist portrait (the king art) as a small avatar (placeholder glyph if the art is missing).
+
+### Duellists and unlimited time
+
+- **FR-36 Duellist picker.** Used for every duellist choice (FR-2, FR-3).
+  - It shows the current choice as one item: the duellist's portrait (a small round picture) with their name underneath. **Random** has its own picture (the Eye of Wdjat with a question mark) and is always the first option.
+  - Arrow buttons on either side step to the previous or next option; swiping the item sideways does the same. The list wraps around at both ends. Each step animates the item sliding in the direction of travel (instant under `prefers-reduced-motion`).
+  - Tapping the item opens a panel showing every option at once as a grid of portraits with names, in the same order; tapping one selects it and closes the panel. Tapping outside closes it without a change.
+  - Order: Random first, then the duellists by popularity (`04-duellists.md` §1.1).
+  - Keyboard: Left/Right arrows step when the picker has focus; Enter opens the panel.
+  - The name of the current choice is announced to screen readers when it changes.
+- **FR-37 Duellist choice rules.**
+  - Both sides may pick the same duellist (the gold and bronze rings tell the sides apart; labels follow FR-35).
+  - **Random** picks uniformly among all duellists except the one chosen for the other side. When both sides are Random, the first is drawn from all duellists and the second from the rest.
+  - Duellists are cosmetic: they change piece art, names and labels, never the rules or the computer's strength.
+  - The resolved duellists are part of the saved game (FR-25), so a resumed game keeps them.
+- **FR-38 Duellist art.** Monster pieces show the Japanese (OCG) card artwork, art only, without the card frame. Kings show the duellist's portrait. Sources and processing are in 02 §9.
+- **FR-39 Unlimited time.**
+  - With **Unlimited**, no clock is shown or runs: each player area shows `∞` where the clock would be.
+  - There are no timeouts and no low-time sound. Undo, pause, resume, draw offers and everything else work as usual.
+  - Vs Computer, the computer thinks for its rank's move-time cap (02 §7.3).
+  - The PGN `TimeControl` tag is `"-"` (FR-29).

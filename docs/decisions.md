@@ -7,7 +7,7 @@ This is the source of truth for what's settled and why. The details live in the 
 | ID | Decision | Rationale | Details in |
 |---|---|---|---|
 | D-1 | Standard FIDE chess; pieces are themed visuals with no special abilities | Keeps scope small; the engine works unchanged | 01 §2–3 |
-| D-2 | Piece roster: Yugi's side vs Marik's side (Battle City). Black uses Dark Marik's manga cards (Viser Des, Helpoemer, Lava Golem) | Most iconic manga picks; master/apprentice pairing on White (Dark Magician rook > Dark Magician Girl bishop) | 01 §5.1 |
+| D-2 | Piece roster: Yugi's side vs Marik's side (Battle City). Black uses Dark Marik's manga cards (Viser Des, Helpoemer, Lava Golem). Since D-34 this is the default match | Most iconic manga picks; master/apprentice pairing on White (Dark Magician rook > Dark Magician Girl bishop) | 01 §5.1 |
 | D-3 | Pieces that come in pairs or eights are monsters or faceless groups, never named people | Avoids two copies of one character on the board | 01 §5.1 |
 | D-4 | Static site on GitHub Pages; fully client-side | Free and simple to share. No custom headers, so single-threaded engine only | 02 §1, §12 |
 | D-5 | Mobile-first; also works on desktop | Owner's main device is a phone | FR-31 |
@@ -36,7 +36,18 @@ This is the source of truth for what's settled and why. The details live in the 
 | D-28 | Captured pieces and material lead shown next to each clock | Standard in chess apps; cheap to build | FR-13 |
 | D-29 | Weakened ranks (1–5) use depth limits plus random choice among top engine lines, with a human-feel delay; ranks 6–9 use UCI_Elo; Pharaoh plays at full strength | Stockfish can't limit itself below ≈1320 | 02 §7 |
 | D-30 | Default piece art is the art-only ("cropped") card images from the YGOPRODeck API, downloaded once, cropped square and committed to `public/pieces/`. The kings and Black's pawns aren't cards; they use anime images from Yugipedia's character pages (Yami Yugi, Yami Marik, a hooded Ghoul), cropped to the face. Supersedes the download ban in D-8 | Owner's request (13 Dec 2026); card stand-ins for the characters didn't work, so the owner asked for other sources (15 Dec 2026). The owner can still replace any image through the manifest | 02 §9, README |
+| D-31 | Home: when a game is saved, the link under **Resume game** reads **New game** (was "Abandon saved game"); it still asks before discarding | Owner's request (15 Dec 2026) | FR-1 |
+| D-32 | All monster pieces use the Japanese (OCG) card artwork, art only, from Yugipedia's official-artwork files (`<Card>-OW.png`); the YGOPRODeck (TCG) images are replaced. Kings and faceless groups use character images | Owner's request (15 Dec 2026). Amends D-30 | FR-38, 02 §9, 04 §3 |
+| D-33 | **Unlimited** time: no clock, no timeouts; the computer thinks for its rank's cap; PGN `TimeControl "-"` | Owner's request | FR-39, 02 §7.3 |
+| D-34 | Each side picks a duellist (with Random); default Yami Yugi vs Marik. Duellists are cosmetic (art, names, labels). Same duellist on both sides is allowed; Random never repeats the other side's pick | Owner's request; mirror matches are harmless because rings show the colour | FR-36, FR-37, 04 |
+| D-35 | Duellist list follows the Battle City opponents of *The Sacred Cards* plus Pegasus, ordered by popularity with Random first. The picker steps through options with arrows or swipes, or opens a grid to pick directly, and shows portraits, not just text | Owner's request (15 Dec 2026) | FR-36, 02 §8.6, 04 §1 |
+| D-36 | Colour choice labels become **White / Random / Black** (were "Yugi (White)" / "Marik (Black)"), since sides are no longer fixed to Yugi and Marik | Follows from D-34 | FR-2 |
+| D-37 | Saved-game schema goes to version 2; version 1 saves are discarded rather than migrated | Simplest; loses at most one in-progress game once | 02 §6 |
 
 ## Open questions
 
-None.
+| ID | Question | Proposed default |
+|---|---|---|
+| O-1 | Are the rosters in `04-duellists.md` §2 right? Anzu, Odion and Espa Roba are marked *(to confirm)*; any card can be swapped | Use the draft as written |
+| O-2 | Naming: main cast as the owner writes them (Jonouchi, Anzu), minor duellists by English name (Weevil, Rex Raptor)? Or Japanese names throughout (Insector Haga, Dinosaur Ryuzaki), or English throughout (Joey, Téa)? | Mixed, as drafted |
+| O-3 | Marik's pawns: keep the hooded Ghouls (character image), or use a card (Revival Jam) like everyone else? | Keep the Ghouls |
