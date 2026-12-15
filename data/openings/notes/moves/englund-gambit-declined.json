@@ -1,0 +1,11 @@
+{
+  "1. d4 e5 2. d5": "Declines the pawn by advancing past it, gaining space and cramping Black's queenside knight. The e5 pawn stays in place, so Black gets a free hand on the dark squares.",
+  "1. d4 e5 2. Nf3": "Develops and attacks e5 without taking it. Black can push ...e4 to kick the knight, giving a reversed Alekhine-type position.",
+  "1. d4 e5 2. e3": "Supports d4 so that ...exd4 can be met by exd4, keeping a pawn in the centre. The structure resembles a French Defence with colours reversed.",
+  "1. d4 e5 2. d5 Bc5": "Develops the bishop actively, aiming at f2 and the g1–a7 diagonal. Black plans ...Qh4 or ...d6 to use the dark squares.",
+  "1. d4 e5 2. Nf3 e4": "Kicks the knight with tempo, grabbing space. The advanced pawn can become a target, though, as in the Alekhine Defence.",
+  "1. d4 e5 2. d5 Bc5 3. e4": "Takes the centre and opens the f1 bishop. It leaves f2 a little weak, which Black's bishop and queen can try to exploit.",
+  "1. d4 e5 2. Nf3 e4 3. Ng1": "Retreats the knight home, avoiding any targets. White plans c4, Nc3 and f3 to attack the advanced e4 pawn later.",
+  "1. d4 e5 2. Nf3 e4 3. Ne5": "Centralises the knight on an outpost. It can be harassed with ...d6, so White must be ready to retreat or support it.",
+  "1. d4 e5 2. d5 Bc5 3. e4 Qh4": "The queen attacks f2 with the bishop, threatening mate, and also hits e4. White must defend carefully, though the early queen can become a target."
+}
