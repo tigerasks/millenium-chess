@@ -100,11 +100,11 @@ test('a finished game is not resumable', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Resume game' })).toHaveCount(0);
 });
 
-test('a saved game can be abandoned from Home', async ({ page }) => {
+test('New game on Home abandons the saved game', async ({ page }) => {
   await startLocalGame(page);
   await tapMoves(page, 'e2e4');
   await page.reload();
-  const abandon = page.getByRole('button', { name: 'Abandon saved game' });
+  const abandon = page.getByRole('button', { name: 'New game', exact: true });
   await abandon.click();
   await page.locator('.dialog--abandon [data-action="cancel"]').click();
   await expect(page.getByRole('button', { name: 'Resume game' })).toBeVisible();
