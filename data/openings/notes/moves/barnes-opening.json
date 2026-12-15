@@ -1,0 +1,20 @@
+{
+  "1. f3": "A very weak first move: it takes the natural f3 square from the knight and opens the e1–h4 diagonal toward White's king. Its only real point is to prepare e4 with extra support.",
+  "1. f3 e5": "Takes the centre and opens the diagonal for Black's queen toward h4, exploiting White's loosened kingside.",
+  "1. f3 d5": "Occupies the centre. Black aims for quick development, while White's f3 pawn has blocked the knight's natural square.",
+  "1. f3 f5": "Copies White's move, controlling e4. It slightly weakens Black's own king, but Black hopes White's lack of purpose shows first.",
+  "1. f3 e5 2. g4": "A dreadful blunder that fully opens the e1–h4 diagonal. Black can now play ...Qh4, which is checkmate.",
+  "1. f3 d5 2. e4": "A gambit: White offers the e-pawn, planning to recapture or develop quickly after ...dxe4. The f3 pawn means White can play fxe4 to open the f-file.",
+  "1. f3 f5 2. e4": "Offers the e-pawn. If ...fxe4 fxe4, the f-file opens and White hopes for fast development against Black's loosened kingside.",
+  "1. f3 e5 2. Kf2": "A joke move: the king walks into the open with no purpose other than to provoke. It blocks the king's own development and invites ...d5 and ...Bc5+ with tempo.",
+  "1. f3 e5 2. e4": "Settles the centre with f3 supporting e4. White has lost a tempo and the knight's natural square but has a solid pawn duo.",
+  "1. f3 e5 2. g4 Qh4#": "Checkmate. The queen hits the king down the open e1–h4 diagonal, and nothing can block on g3 or capture the queen.",
+  "1. f3 d5 2. e4 g6": "Declines to exchange on e4 for now and prepares ...Bg7 to aim at White's centre along the long diagonal. White's f3 has weakened the e1–h4 diagonal and taken the g1 knight's square, so Black is happy to develop and let White overextend.",
+  "1. f3 f5 2. e4 fxe4": "Accepts the pawn, opening the f-file for both sides. Black hopes to keep the extra material.",
+  "1. f3 e5 2. e4 Nf6": "Develops and attacks e4, which is already supported by the f3 pawn. Black aims for quick development and ...d5.",
+  "1. f3 d5 2. e4 g6 3. d4": "Grabs more centre with d4. If Black takes on e4, White can recapture with the f-pawn or leave the pawn as a gambit and develop with Nc3, though the g7 bishop will soon bear down on d4.",
+  "1. f3 f5 2. e4 fxe4 3. Nc3": "Develops instead of recapturing, in gambit style. If ...exf3, Nxf3 brings White's pieces out quickly with the f-file half-open.",
+  "1. f3 e5 2. e4 Nf6 3. Bc4": "Develops the bishop toward f7, using the solid e4 pawn as support. White hopes the extra protection of e4 makes up for the lost tempo and the knight's missing f3 square.",
+  "1. f3 d5 2. e4 g6 3. d4 dxe4": "Takes on e4, testing White's set-up at once. White can recapture with fxe4 for a broad but loose pawn duo, or treat it as a gambit with Nc3, in which case Black keeps the pawn and must survive White's quicker development.",
+  "1. f3 d5 2. e4 g6 3. d4 dxe4 4. c3": "Offers more material, in Blackmar–Diemer style: after ...exf3 Nxf3, White hopes rapid development and open lines make up for the pawn."
+}
