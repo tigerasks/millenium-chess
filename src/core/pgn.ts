@@ -12,6 +12,8 @@ export interface PgnInput {
   outcome?: Outcome | undefined;
   /** Page URL without query string. */
   site: string;
+  /** Duellist names per colour, used for local games. */
+  names?: Readonly<Record<Color, string>> | undefined;
   date: Date;
 }
 
@@ -23,10 +25,14 @@ function escapeTag(value: string): string {
   return value.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
 }
 
-/** FR-29 player names. */
-export function playerName(config: GameConfig, color: Color): string {
+/** FR-29 player names: duellist names locally; Player and Computer (rank) vs the computer. */
+export function playerName(
+  config: GameConfig,
+  color: Color,
+  names?: Readonly<Record<Color, string>>,
+): string {
   const computer = config.mode === 'computer' ? config.computer : undefined;
-  if (!computer) return SIDE_NAMES[color];
+  if (!computer) return names?.[color] ?? SIDE_NAMES[color];
   if (color === computer.humanColor) return 'Player';
   const rank = getRank(computer.rank);
   return `Computer (${rank.name} ${rank.rating})`;
@@ -69,8 +75,8 @@ export function buildPgn(input: PgnInput): string {
     ['Site', input.site],
     ['Date', `${date.getFullYear()}.${pad(date.getMonth() + 1)}.${pad(date.getDate())}`],
     ['Round', '-'],
-    ['White', playerName(config, 'w')],
-    ['Black', playerName(config, 'b')],
+    ['White', playerName(config, 'w', input.names)],
+    ['Black', playerName(config, 'b', input.names)],
     ['Result', result],
     [
       'TimeControl',
