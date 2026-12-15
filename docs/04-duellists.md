@@ -8,7 +8,9 @@ every card name below exists in the card database (checked against the YGOPRODec
 ## 1. Who is in
 
 Duellists from the Battle City arc, following the opponents of *Yu-Gi-Oh! The Sacred Cards*
-(GBA), plus Pegasus at the owner's request (he is only mentioned in that game).
+(GBA), plus Pegasus and Sugoroku (Yugi's grandfather) at the owner's request. Pegasus is only
+mentioned in that game and Sugoroku appears but doesn't duel, so their rosters draw on the anime,
+the Capsule Monsters arc and other games instead.
 
 ### 1.1 Order in the picker
 
@@ -27,14 +29,14 @@ order is data (`popularity` in the roster file), so it can be changed without co
 | 7 | `pegasus` | Pegasus | Pegasus J. Crawford, Maximillion Pegasus |
 | 8 | `anzu` | Anzu | Anzu Mazaki, Téa Gardner |
 | 9 | `ishizu` | Ishizu | Ishizu Ishtar |
-| 10 | `odion` | Odion | Rishid |
-| 11 | `weevil` | Weevil | Insector Haga, Weevil Underwood |
-| 12 | `rex-raptor` | Rex Raptor | Dinosaur Ryuzaki |
-| 13 | `bandit-keith` | Bandit Keith | Keith Howard |
-| 14 | `mako` | Mako Tsunami | Kajiki Ryota |
-| 15 | `bonz` | Bonz | Ghost Kotsuzuka |
-| 16 | `espa-roba` | Espa Roba | Esper Roba |
-| 17 | `rare-hunter` | Rare Hunter | |
+| 10 | `sugoroku` | Sugoroku | Sugoroku Mutou, Solomon Muto, Grandpa |
+| 11 | `odion` | Odion | Rishid |
+| 12 | `weevil` | Weevil | Insector Haga, Weevil Underwood |
+| 13 | `rex-raptor` | Rex Raptor | Dinosaur Ryuzaki |
+| 14 | `bandit-keith` | Bandit Keith | Keith Howard |
+| 15 | `mako` | Mako Tsunami | Kajiki Ryota |
+| 16 | `bonz` | Bonz | Ghost Kotsuzuka |
+| 17 | `espa-roba` | Espa Roba | Esper Roba |
 
 **Naming:** the main cast use the names the owner uses (Japanese for Jonouchi and Anzu); minor
 duellists use their English names, as the owner does for Weevil. See `decisions.md` O-2.
@@ -42,9 +44,11 @@ duellists use their English names, as the owner does for Weevil. See `decisions.
 ### 1.2 Left out (candidates)
 
 From the game's cast, these are not included in v1: Honda/Tristan and Mokuba (no distinctive
-Battle City deck), Solomon Muto, Strings (a puppet that plays Slifer, which Yami Yugi already
+Battle City deck), Strings (a puppet that plays Slifer, which Yami Yugi already
 uses), Lumis & Umbra (a tag team, not one duellist), Arkana (his ace is Dark Magician, already
-Yami Yugi's) and Jean-Claude Magnum (anime-original). Any of them can be added later as data.
+Yami Yugi's), Rare Hunter
+(an all-Exodia deck; Sugoroku takes Exodia as his queen instead) and Jean-Claude Magnum
+(anime-original). Any of them can be added later as data.
 
 ## 2. Rosters
 
@@ -68,6 +72,7 @@ are monsters or faceless groups, never named people.
 | Pegasus | Thousand-Eyes Restrict | Blue-Eyes Toon Dragon | Toon Mermaid | Toon Summoned Skull | Illusionist Faceless Mage |
 | Anzu *(to confirm)* | Dunames Dark Witch | Shining Friendship | Magician of Faith | Spirit of the Harp | Happy Lover |
 | Ishizu | Exodia Necross | Mudora | Kelbek | Keldo | Agido |
+| Sugoroku | Exodia the Forbidden One | Summoned Skull | Curse of Dragon | Celtic Guardian | Beaver Warrior |
 | Odion *(to confirm)* | Mystical Beast of Serket | Embodiment of Apophis | Dark Jeroid | Mystical Knight of Jackal | Dummy Golem |
 | Weevil | Perfectly Ultimate Great Moth | Insect Queen | Great Moth | Killer Needle | Petit Moth |
 | Rex Raptor | Two-Headed King Rex | Serpent Night Dragon | Sword Arm of Dragon | Megazowler | Uraby |
@@ -75,13 +80,14 @@ are monsters or faceless groups, never named people.
 | Mako Tsunami | The Legendary Fisherman | Fortress Whale | Kairyu-Shin | Fiend Kraken | Jellyfish |
 | Bonz | Dragon Zombie | Clown Zombie | Armored Zombie | Ryu-Kishin | Skull Servant |
 | Espa Roba *(to confirm)* | Jinzo | Steel Scorpion | Thunder Kid | Swordsman from a Distant Land | Zone Eater |
-| Rare Hunter | Exodia the Forbidden One | Right Arm of the Forbidden One | Left Arm of the Forbidden One | Right Leg of the Forbidden One | Sangan |
 
 ¹ Marik's pawns stay the hooded Ghouls (a faceless group, so a character image rather than a
 card). The card alternative is Revival Jam. See `decisions.md` O-3.
 
 Where the rosters come from, for the less obvious ones:
 
+- **Sugoroku:** his old deck, given to Yugi (Exodia, Celtic Guardian, Beaver Warrior), plus the
+  two capsules he uses in the Capsule Monsters arc (Summoned Skull, Curse of Dragon).
 - **Espa Roba:** Jinzo, then monsters from his *Sacred Cards* deck. In that game Steel Scorpion,
   Thunder Kid and Swordsman from a Distant Land are called Steel Scorpion, Kaminarikozou and
   Swordsman from a Foreign Land.
