@@ -1,17 +1,21 @@
 import { RANKS } from '../../core/ranks';
+import type { Duellist } from '../../core/duellists';
 import type { Prefs } from '../../core/storage';
 import type { ColourChoice, RankId } from '../../core/types';
 import { ChoiceGroup } from '../parts/choice-group';
+import { DuellistPicker } from '../parts/duellist-picker';
 import { ornament } from '../parts/ornaments';
 import { TimeControlPicker } from '../parts/time-control-picker';
 
 export interface SetupComputerDeps {
   initial: Prefs['computerSetup'];
+  roster: readonly Duellist[];
+  baseUrl: string;
   onPlay: (setup: Prefs['computerSetup']) => void;
   onBack: () => void;
 }
 
-/** FR-2: rank, colour and time control for a game against the computer. */
+/** FR-2: duellists, rank, colour and time control for a game against the computer. */
 export function mount(root: HTMLElement, deps: SetupComputerDeps): () => void {
   const screen = document.createElement('main');
   screen.className = 'screen setup';
@@ -27,6 +31,11 @@ export function mount(root: HTMLElement, deps: SetupComputerDeps): () => void {
   const title = document.createElement('h1');
   title.textContent = 'Play vs Computer';
   header.append(back, title);
+
+  const picker = (legend: string, value: string): DuellistPicker =>
+    new DuellistPicker({ legend, value, roster: deps.roster, baseUrl: deps.baseUrl, host: root });
+  const you = picker('You play as', deps.initial.you);
+  const opponent = picker('Opponent', deps.initial.opponent);
 
   const rank = new ChoiceGroup<RankId>({
     legend: 'Opponent',
@@ -52,7 +61,8 @@ export function mount(root: HTMLElement, deps: SetupComputerDeps): () => void {
   play.textContent = 'Play';
   play.addEventListener('click', () =>
     deps.onPlay({
-      ...deps.initial,
+      you: you.value,
+      opponent: opponent.value,
       rank: rank.value,
       colourChoice: colour.value,
       timeControl: timeControl.timeControl,
@@ -62,6 +72,8 @@ export function mount(root: HTMLElement, deps: SetupComputerDeps): () => void {
   screen.append(
     header,
     ornament('papyrus'),
+    you.element,
+    opponent.element,
     rank.element,
     colour.element,
     timeControl.element,

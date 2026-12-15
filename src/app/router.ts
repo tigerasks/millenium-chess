@@ -89,6 +89,8 @@ export class App {
     this.mount('setup-local', (root) =>
       mountSetupLocal(root, {
         initial: this.prefs.localSetup,
+        roster: this.deps.roster,
+        baseUrl: this.deps.baseUrl,
         onBack: () => this.showHome(),
         onPlay: (setup) => {
           this.updatePrefs({ ...this.prefs, localSetup: setup });
@@ -103,6 +105,8 @@ export class App {
     this.mount('setup-computer', (root) =>
       mountSetupComputer(root, {
         initial: this.prefs.computerSetup,
+        roster: this.deps.roster,
+        baseUrl: this.deps.baseUrl,
         onBack: () => this.showHome(),
         onPlay: (setup) => {
           this.updatePrefs({ ...this.prefs, computerSetup: setup });
