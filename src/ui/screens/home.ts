@@ -45,7 +45,7 @@ export function mount(root: HTMLElement, deps: HomeScreenDeps): () => void {
     const abandon = document.createElement('button');
     abandon.type = 'button';
     abandon.className = 'btn btn--quiet home__abandon';
-    abandon.textContent = 'Abandon saved game';
+    abandon.textContent = 'New game';
     abandon.addEventListener('click', deps.onAbandon);
     menu.append(abandon);
   }
