@@ -15,6 +15,9 @@ export interface TimeControl {
   incrementSeconds: number;
 }
 
+/** A timed control, or no clock at all (FR-39). */
+export type ClockSetting = TimeControl | 'unlimited';
+
 export interface ClockSnapshot {
   wMs: number;
   bMs: number;
@@ -41,7 +44,7 @@ export interface Outcome {
 
 export interface GameConfig {
   mode: Mode;
-  timeControl: TimeControl;
+  timeControl: ClockSetting;
   computer?: { rank: RankId; humanColor: Color; colourChoice: ColourChoice };
   local?: { orientation: Orientation };
 }

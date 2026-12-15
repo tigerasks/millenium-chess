@@ -24,6 +24,7 @@ export class PlayerArea {
   private readonly noticeEl: HTMLElement;
   private readonly clockEl: HTMLElement;
   private capturedKey = '';
+  private unlimited = false;
 
   constructor(
     readonly color: Color,
@@ -97,7 +98,17 @@ export class PlayerArea {
     this.leadEl.textContent = state.lead > 0 ? `+${state.lead}` : '';
   }
 
+  /** FR-39: no clock; shows ∞ instead of the time. */
+  setUnlimited(): void {
+    this.unlimited = true;
+    this.clockEl.textContent = '\u221E';
+    this.clockEl.classList.add('player__clock--unlimited');
+    this.clockEl.removeAttribute('role');
+    this.clockEl.setAttribute('aria-label', 'No clock');
+  }
+
   updateClock(ms: number, running: boolean): void {
+    if (this.unlimited) return;
     const text = formatClock(ms);
     if (this.clockEl.textContent !== text) this.clockEl.textContent = text;
     this.clockEl.classList.toggle('player__clock--running', running);

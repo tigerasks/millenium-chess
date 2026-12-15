@@ -4,6 +4,8 @@ import {
   TIME_PRESETS,
   clampBaseMinutes,
   clampIncrementSeconds,
+  clockSettingLabel,
+  isClockSetting,
   isPreset,
   isTimeControl,
   timeControlLabel,
@@ -43,5 +45,13 @@ describe('time controls', () => {
     expect(isTimeControl({ baseMinutes: 0, incrementSeconds: 2 })).toBe(false);
     expect(isTimeControl({ baseMinutes: 3 })).toBe(false);
     expect(isTimeControl(null)).toBe(false);
+  });
+
+  it('accepts unlimited as a clock setting', () => {
+    expect(isClockSetting('unlimited')).toBe(true);
+    expect(isClockSetting({ baseMinutes: 5, incrementSeconds: 0 })).toBe(true);
+    expect(isClockSetting('forever')).toBe(false);
+    expect(clockSettingLabel('unlimited')).toBe('Unlimited');
+    expect(clockSettingLabel({ baseMinutes: 3, incrementSeconds: 2 })).toBe('3+2');
   });
 });

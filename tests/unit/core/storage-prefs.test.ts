@@ -81,4 +81,12 @@ describe('prefs storage', () => {
     expect(loadPrefs(brokenStore)).toEqual(defaultPrefs());
     expect(savePrefs(brokenStore, defaultPrefs())).toBe(false);
   });
+
+  it('round-trips unlimited time', () => {
+    const store = memoryStore();
+    const prefs = defaultPrefs();
+    prefs.localSetup.timeControl = 'unlimited';
+    savePrefs(store, prefs);
+    expect(loadPrefs(store).localSetup.timeControl).toBe('unlimited');
+  });
 });

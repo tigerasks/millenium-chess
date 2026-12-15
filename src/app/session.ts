@@ -137,6 +137,11 @@ export class GameSession {
     this.controllers = createControllers(config, deps);
   }
 
+  /** False for Unlimited time (FR-39): the clock never runs. */
+  get timed(): boolean {
+    return this.config.timeControl !== 'unlimited';
+  }
+
   get state(): SessionState {
     const now = this.deps.now();
     const state: SessionState = {
@@ -221,7 +226,9 @@ export class GameSession {
     this.clockSnapshots.length = ply + 1;
     this.clock.restore(this.clockSnapshots[ply] as ClockSnapshot);
     this.clockStarted = ply > 0;
-    if (this.clockStarted && !this.paused) this.clock.start(this.game.turn, this.deps.now());
+    if (this.clockStarted && !this.paused && this.timed) {
+      this.clock.start(this.game.turn, this.deps.now());
+    }
     this.drawOffer = undefined;
     this.scheduleTimers();
     this.requestNextMove();
@@ -248,7 +255,7 @@ export class GameSession {
   resume(): void {
     if (!this.paused || this.status !== 'playing') return;
     this.paused = false;
-    if (this.clockStarted) this.clock.start(this.game.turn, this.deps.now());
+    if (this.clockStarted && this.timed) this.clock.start(this.game.turn, this.deps.now());
     this.scheduleTimers();
     this.requestNextMove();
     this.emitChange();
@@ -359,7 +366,9 @@ export class GameSession {
     if (!record) return false;
     this.cancelRequest();
     const now = this.deps.now();
-    this.clock.switchAfterMove(record.color, incrementMs(this.config.timeControl), now);
+    if (this.timed) {
+      this.clock.switchAfterMove(record.color, incrementMs(this.config.timeControl), now);
+    }
     this.clockSnapshots.push(this.clock.snapshot(now));
     this.clockStarted = true;
     if (this.drawOffer === opposite(record.color)) this.withdrawDrawOffer();
@@ -439,7 +448,8 @@ export class GameSession {
       startFen: this.game.startFen,
       fen: this.game.fen,
       movesUci: this.game.movesUci,
-      myClockMs: this.clock.remaining(color, this.deps.now()),
+      // Unlimited time: no clock, so the engine thinks for its rank's cap (02 §7.3).
+      myClockMs: this.timed ? this.clock.remaining(color, this.deps.now()) : Infinity,
       incrementMs: incrementMs(this.config.timeControl),
     };
     this.controllers[color].requestMove(ctx, request.signal).then(

@@ -1,4 +1,4 @@
-import type { TimeControl } from './types';
+import type { ClockSetting, TimeControl } from './types';
 
 /** Presets from 01 §5.3; Custom is offered separately. */
 export const TIME_PRESETS: readonly TimeControl[] = [
@@ -63,4 +63,13 @@ export function isTimeControl(value: unknown): value is TimeControl {
     v['incrementSeconds'] >= INCREMENT_SECONDS_RANGE.min &&
     v['incrementSeconds'] <= INCREMENT_SECONDS_RANGE.max
   );
+}
+
+export function isClockSetting(value: unknown): value is ClockSetting {
+  return value === 'unlimited' || isTimeControl(value);
+}
+
+/** "10+0" for timed controls, "Unlimited" otherwise. */
+export function clockSettingLabel(setting: ClockSetting): string {
+  return setting === 'unlimited' ? 'Unlimited' : timeControlLabel(setting);
 }

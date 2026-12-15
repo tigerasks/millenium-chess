@@ -1,10 +1,12 @@
-import { opposite, type ClockSnapshot, type Color, type TimeControl } from './types';
+import { opposite, type ClockSetting, type ClockSnapshot, type Color } from './types';
 
-export function baseTimeMs(tc: TimeControl): number {
+export function baseTimeMs(tc: ClockSetting): number {
+  if (tc === 'unlimited') return 0;
   return tc.baseMinutes * 60_000;
 }
 
-export function incrementMs(tc: TimeControl): number {
+export function incrementMs(tc: ClockSetting): number {
+  if (tc === 'unlimited') return 0;
   return tc.incrementSeconds * 1000;
 }
 
@@ -23,7 +25,7 @@ export class Clock {
     this.bMs = initial.bMs;
   }
 
-  static fromTimeControl(tc: TimeControl): Clock {
+  static fromTimeControl(tc: ClockSetting): Clock {
     const base = baseTimeMs(tc);
     return new Clock({ wMs: base, bMs: base });
   }
