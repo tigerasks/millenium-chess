@@ -1,0 +1,23 @@
+{
+  "1. d4 Nf6 2. c4 c5 3. d5 b5": "Black offers the b-pawn to undermine White's c4-pawn and open the a- and b-files. In return for the pawn Black gets long-term pressure on White's queenside with rooks and the fianchettoed bishop.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. g4": "A provocative counter-thrust: White offers the g-pawn to deflect the f6-knight and gain time, instead of dealing with the queenside. It is sharp and weakens White's kingside.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. Nc3": "White develops rather than taking on a6, offering to return the pawn. The idea is to meet ...axb5 with e4 and a quick advance that hits the b5-pawn and the f6-knight.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. Nc3 axb5": "Black regains the pawn and opens the a-file. White now plans e4 and e5 to drive the f6-knight away.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. bxa6 Bxa6": "Black recaptures with the bishop, which now sits on a useful diagonal towards f1. Black is a pawn down but has open files and good development.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. Nc3 axb5 6. e4": "White builds the centre and threatens e5 to kick the knight. The pawn move also opens the f1-bishop's diagonal, so the b5-pawn comes under fire.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. bxa6 Bxa6 6. Nc3": "The knight develops and supports e4. White plans to build the centre and consolidate the extra pawn.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. Nc3 axb5 6. e4 b4": "The pawn kicks the c3-knight before White can push e5. Black gains time and space on the queenside.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. bxa6 Bxa6 6. Nc3 d6": "Black secures the centre and prepares ...g6 and ...Bg7. Black's pieces will aim at the queenside.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. Nc3 axb5 6. e4 b4 7. Nb5": "The knight jumps to b5, eyeing d6 and c7. White aims to use the outpost and push e5.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. bxa6 Bxa6 6. Nc3 d6 7. Nf3": "Develops the knight, covering e5 and d4 and preparing to castle. Black's a6 bishop is aimed at f1, so White must choose between g3 and Bg2 or pushing e4 and accepting ...Bxf1 with Kxf1.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. bxa6 g6 6. Nc3 Bxa6 7. e4": "White builds the centre, aiming to consolidate the extra pawn. The bishop on f1 will be exchanged by Black.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. Nc3 axb5 6. e4 b4 7. Nb5 d6": "Black takes the d6 square away from the knight and blocks the e5 push, so the f6-knight stays secure. Black can then aim to win the e4-pawn or chase the b5-knight.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. bxa6 Bxa6 6. Nc3 d6 7. Nf3 g6": "Black prepares ...Bg7, aiming the bishop at the queenside. This is the typical Benko set-up.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. bxa6 g6 6. Nc3 Bxa6 7. e4 Bxf1": "Captures on f1 as soon as White's e4 has opened the a6-f1 diagonal, forcing Kxf1 and costing White the right to castle. While White's king is stuck in the centre, Black's pressure down the queenside files gains in strength.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. Nc3 axb5 6. e4 b4 7. Nb5 d6 8. Bc4": "The bishop develops actively, aiming at f7. White aims to use the b5-knight and e5 push.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. bxa6 Bxa6 6. Nc3 d6 7. Nf3 g6 8. g3": "White fianchettoes, protecting the king and putting the bishop on the long diagonal. White aims to hold the extra pawn.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. bxa6 Bxa6 6. Nc3 d6 7. Nf3 g6 8. Nd2": "The knight reroutes to c4, where it eyes b6 and d6. White aims to blunt Black's queenside pressure.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. bxa6 g6 6. Nc3 Bxa6 7. e4 Bxf1 8. Kxf1": "The king recaptures and can no longer castle. White will play g3 and Kg2 to tuck the king away.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. bxa6 g6 6. Nc3 Bxa6 7. e4 Bxf1 8. Kxf1 d6": "Puts the d-pawn on d6, supporting c5 and stopping e5 from gaining space with tempo on the f6 knight. Black can now follow with ...Bg7, ...O-O and ...Nbd7 while White spends moves tucking the king away.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. bxa6 g6 6. Nc3 Bxa6 7. e4 Bxf1 8. Kxf1 d6 9. g3": "Prepares Kg2, the standard way to give White's king a safe home after losing castling. The g3 pawn also covers f4 and h4, but White's king's knight is still on g1, so development lags behind."
+}
