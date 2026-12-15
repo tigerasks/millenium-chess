@@ -47,6 +47,11 @@ describe('compileBook', () => {
     expect(report.unknownFamilyKeys).toEqual(['Sicillian Defense']);
   });
 
+  it('lists every family, including those owning no moves', () => {
+    expect(compiled.families).toHaveLength(149);
+    expect(new Set(compiled.edges.map((e) => e.family)).size).toBeLessThan(149);
+  });
+
   it('gives every move a unique canonical path', () => {
     const paths = compiled.edges.map((e) => e.path);
     expect(new Set(paths).size).toBe(8192);
