@@ -1,0 +1,13 @@
+{
+  "1. Nh3": "A rare opening move that puts the knight on the edge, eyeing f4 and g5. It does little for the centre, so White usually follows with g3 or f4 in an unusual set-up.",
+  "1. Nh3 d5": "Black occupies the centre with a pawn. Against White's slow opening, Black can freely build a broad centre.",
+  "1. Nh3 d5 2. g3": "White prepares Bg2 to fianchetto, aiming at d5. The knight on h3 can later support f4.",
+  "1. Nh3 d5 2. g3 e5": "Black takes a big centre with pawns on d5 and e5. White's offbeat set-up has given Black a free hand.",
+  "1. Nh3 d5 2. g3 e5 3. f4": "A gambit: White offers the f-pawn to open the f-file and challenge e5. The knight on h3 supports f4.",
+  "1. Nh3 d5 2. g3 e5 3. f4 Bxh3": "Black takes the knight, gaining material and removing the piece that supported f4. It gives White the bishop pair.",
+  "1. Nh3 d5 2. g3 e5 3. f4 Bxh3 4. Bxh3": "White recaptures with the bishop, which now eyes the long h3-c8 diagonal. White hopes to use the bishop pair and open lines.",
+  "1. Nh3 d5 2. g3 e5 3. f4 Bxh3 4. Bxh3 exf4": "Black takes the pawn, opening the e-file and gaining material. White will look for compensation on the f-file.",
+  "1. Nh3 d5 2. g3 e5 3. f4 Bxh3 4. Bxh3 exf4 5. O-O": "White castles, putting the rook on the f-file. White ignores the threat to g3, offering more material for activity.",
+  "1. Nh3 d5 2. g3 e5 3. f4 Bxh3 4. Bxh3 exf4 5. O-O fxg3": "Black takes another pawn, opening lines near White's king. Black is well ahead in material.",
+  "1. Nh3 d5 2. g3 e5 3. f4 Bxh3 4. Bxh3 exf4 5. O-O fxg3 6. hxg3": "White recaptures, opening the h-file. White hopes for activity with the rook on f1 and the bishop pair."
+}
