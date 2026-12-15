@@ -1,0 +1,12 @@
+{
+  "1. d4 Nf6 2. Nf3 d5": "Takes a share of the centre and stops White from playing e4. Black keeps a classical structure and waits to see whether White chooses c4 or a system such as the London.",
+  "1. d4 Nf6 2. Nf3 g6 3. Bf4": "Develops the bishop outside the pawn chain before playing e3, the hallmark of the London System. White aims for a solid set-up with e3, h3, Be2 or Bd3 and 0-0 that works against almost any Black reply.",
+  "1. d4 Nf6 2. Nf3 d5 3. Bf4": "Develops the bishop to f4 before closing it in with e3. White aims for a sturdy pyramid of pawns on c3, d4 and e3 with pieces on natural squares, and a later Ne5 or kingside play.",
+  "1. d4 Nf6 2. Nf3 g6 3. Bf4 Bg7": "Completes the fianchetto, aiming the bishop at d4 and the long diagonal. Black prepares ...0-0 and a later ...d6 with ...e5 or ...c5 to challenge the centre.",
+  "1. d4 Nf6 2. Nf3 d5 3. Bf4 c5": "Strikes at d4 immediately and prepares ...Qb6, which hits b2 now that White's bishop has left c1. This is one of the most direct tries against the London.",
+  "1. d4 Nf6 2. Nf3 g6 3. Bf4 Bg7 4. e3": "Supports d4 and opens the f1-bishop, completing the London pawn structure. White prepares Be2 or Bd3, h3 and 0-0.",
+  "1. d4 Nf6 2. Nf3 d5 3. Bf4 c5 4. e3": "Supports d4 with a pawn, keeping the London structure. White is ready to meet ...cxd4 with exd4 and to answer ...Qb6 with Nc3 or Qc1.",
+  "1. d4 Nf6 2. Nf3 g6 3. Bf4 Bg7 4. e3 d6": "Prepares ...e5 to challenge the centre and blunt the bishop on f4. Black keeps a King's Indian-style set-up.",
+  "1. d4 Nf6 2. Nf3 d5 3. Bf4 c5 4. e3 Qb6": "Attacks the b2-pawn, which the bishop on c1 would normally protect. Black hopes White must spend a tempo or concede a pawn.",
+  "1. d4 Nf6 2. Nf3 d5 3. Bf4 c5 4. e3 Qb6 5. Nc3": "Develops and offers the b2-pawn. If Black grabs it, White hopes for quick development and ideas such as Nb5 aiming at c7, or Rb1 to harass the queen."
+}

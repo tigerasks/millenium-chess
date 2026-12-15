@@ -1,0 +1,23 @@
+{
+  "1. d4 b6": "Prepares ...Bb7 to control e4 and the long diagonal from a distance. It leaves the centre to White on purpose, planning to undermine it later.",
+  "1. d4 b6 2. c4": "Takes more central space and prepares Nc3 and e4 for a broad centre. Black's ...Bb7 and ...e6 will target e4, and later the bishop may pin with ...Bb4, so White must support that square well.",
+  "1. d4 e6 2. c4 b6": "Prepares ...Bb7 to press on e4. With ...e6 played, Black keeps options of ...Bb4 and ...f5 to fight for the light squares.",
+  "1. d4 b6 2. c4 Bb7": "Puts the bishop on the long diagonal, targeting e4 before White occupies it and keeping an eye on g2. Black plans ...e6 and ...Bb4 or ...f5 to fight for e4, while White still has the bigger centre.",
+  "1. d4 b6 2. c4 Bb7 3. Nc3": "Prepares e4 by adding a defender, so the b7 bishop's pressure is met head-on. The knight can be pinned by ...Bb4 once Black plays ...e6, which is how Black hopes to keep fighting for e4.",
+  "1. c4 e6 2. d4 b6 3. Nc3": "Develops the knight to support e4, which would give White a broad pawn centre on c4, d4 and e4. Black's ...b6 prepares ...Bb7 to hit e4, so the knight's extra cover of that square matters.",
+  "1. d4 e6 2. c4 b6 3. e4": "Occupies the full centre with three pawns, daring Black to attack it. Black's ...Bb7, ...Bb4+ and ...f5 are all aimed at e4, so White must keep it well supported.",
+  "1. d4 b6 2. c4 Bb7 3. Nc3 e5": "A gambit striking at d4 at once, hoping to open lines for the b7 bishop and fight for the dark squares.",
+  "1. c4 e6 2. d4 b6 3. Nc3 Bb7": "Develops the bishop on the long diagonal, pressing on e4 before White can play it.",
+  "1. d4 e6 2. c4 b6 3. e4 Bb7": "Develops with an immediate attack on e4, forcing White to commit a piece or pawn to its defence. The bishop on the long diagonal will keep pressing on e4 and g2 for the rest of the opening.",
+  "1. c4 e6 2. d4 b6 3. Nc3 Bb7 4. e4": "Completes a big pawn centre on c4, d4 and e4, with the c3 knight defending e4 against the b7 bishop. It is ambitious but gives Black targets, such as ...f5 to undermine e4 or ...Bb4 to pin its defender.",
+  "1. d4 e6 2. c4 b6 3. e4 Bb7 4. Bd3": "Holds e4 with the bishop, keeping the f-pawn free and the centre intact. The bishop can be challenged by ...Nc6-b4, and Black can also strike with ...f5 to undermine e4.",
+  "1. d4 e6 2. c4 b6 3. e4 Bb7 4. f3": "Supports e4 with a pawn so it can't be won easily. It takes f3 from the g1 knight and loosens the e1-h4 diagonal and dark squares around White's king, giving Black targets.",
+  "1. c4 e6 2. d4 b6 3. Nc3 Bb7 4. e4 f5": "A gambit hitting e4: Black offers a pawn to open the f-file and gain play on the light squares.",
+  "1. d4 e6 2. c4 b6 3. e4 Bb7 4. Bd3 Nc6": "Prepares ...Nb4 to swap off the d3 bishop, the main defender of e4, and keeps ...e5 in reserve to hit d4. The knight blocks Black's c-pawn, so ...c5 is ruled out for now.",
+  "1. d4 e6 2. c4 b6 3. e4 Bb7 4. f3 f5": "A gambit that strikes at e4 at once, hoping to exploit the loosened e1-h4 diagonal and White's slow development. If White takes on f5, Black gets open lines and chances for ...Qh4+ type ideas.",
+  "1. c4 e6 2. d4 b6 3. Nc3 Bb7 4. e4 f5 5. exf5": "Takes the f5 pawn, accepting the Hartlaub Gambit. White wins material, but with e4 gone the b7 bishop's diagonal toward g2 is open and Black's kingside development can come quickly.",
+  "1. c4 e6 2. d4 b6 3. Nc3 Bb7 4. e4 f5 5. d5": "Ignores the f5 pawn and pushes past, blocking the b7 bishop's long diagonal and gaining space. The d5 pawn also takes c6 from Black's knight and presses on e6, though ...fxe4 remains possible.",
+  "1. d4 e6 2. c4 b6 3. e4 Bb7 4. f3 f5 5. exf5": "Accepts the pawn, opening the e-file and the h5-e8 diagonal. White is a pawn up but has weakened the kingside and delayed development, so Black's quick piece play is the price.",
+  "1. c4 e6 2. d4 b6 3. Nc3 Bb7 4. e4 f5 5. exf5 Nf6": "Develops the knight and takes control of e4, a key square now that White's e-pawn has gone. Black can regain material later with ...exf5, while the b7 bishop already aims down the open long diagonal.",
+  "1. d4 e6 2. c4 b6 3. e4 Bb7 4. f3 f5 5. exf5 Nh6": "Heads for f5 via h6, aiming to win back the pawn and plant the knight on a strong square."
+}

@@ -1,0 +1,6 @@
+{
+  "1. d4 Nf6 2. c4 e6 3. Nf3 c5 4. d5 b5 5. dxe6": "Takes on e6 to break up Black's centre. White wants to avoid ...exd5 and leave Black with isolated or weak central pawns.",
+  "1. d4 Nf6 2. c4 e6 3. Nf3 c5 4. d5 b5 5. dxe6 fxe6": "Recaptures, opening the f-file. Black gets a pawn centre on e6 and c5 but the e6-pawn can become a target.",
+  "1. d4 Nf6 2. c4 e6 3. Nf3 c5 4. d5 b5 5. dxe6 fxe6 6. cxb5": "Takes the b5-pawn, accepting the gambit. White is a pawn up, but Black gets central control and quick development.",
+  "1. d4 Nf6 2. c4 e6 3. Nf3 c5 4. d5 b5 5. dxe6 fxe6 6. cxb5 d5": "Builds a broad pawn centre with pawns on c5, d5 and e6. Black's compensation for the pawn is space and active development."
+}

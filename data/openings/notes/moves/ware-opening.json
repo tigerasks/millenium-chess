@@ -1,0 +1,20 @@
+{
+  "1. a4": "An unusual first move that ignores the centre. The main idea is to lift the rook via a3 to the kingside or centre, but it gives Black a free hand to occupy the middle.",
+  "1. a4 b6": "Prepares ...Bb7 to put the bishop on the long diagonal. Black develops flexibly against White's slow start.",
+  "1. a4 e5": "Takes the centre straight away. Black uses White's quiet first move to claim space and open lines for the pieces.",
+  "1. a4 a5": "Mirrors White's move. It is equally slow, so neither side gains much from the exchange of tempi.",
+  "1. a4 b5": "A gambit offering the b-pawn. If White takes, Black hopes ...Bb7 and quick development on the long diagonal give enough play.",
+  "1. a4 b6 2. d4": "Takes the centre. White finally stakes a claim in the middle, making Black's fianchetto less effective.",
+  "1. a4 e5 2. h4": "Another rook-pawn move, preparing to lift both rooks. It does nothing for the centre or development, so Black gets a comfortable lead.",
+  "1. a4 e5 2. Ra3": "Lifts the rook at once, but it stands on the diagonal of Black's f8 bishop. That allows ...Bxa3, giving up a rook for a bishop.",
+  "1. a4 e5 2. a5": "Grabs more queenside space and prepares a6 to undermine b7. It is slow, and Black can respond by occupying the centre.",
+  "1. a4 b5 2. axb5": "Takes the pawn Black offered on b5, opening the a-file. White is a pawn up, but Black hopes for quick development, play on the half-open lines and ...Bb7 aiming down the long diagonal at g2.",
+  "1. a4 b6 2. d4 d5": "Supports the centre with a pawn and opens the c8-h3 diagonal. Black aims for a solid set-up with ...Bb7 later.",
+  "1. a4 e5 2. a5 d5": "Builds a broad centre. Black uses White's slow play to grab space with both central pawns.",
+  "1. a4 b5 2. axb5 Bb7": "Develops the bishop to the long diagonal, the compensation for the gambit pawn. Black aims at White's kingside and the centre.",
+  "1. a4 b6 2. d4 d5 3. Nc3": "Puts the knight on c3 to hit d5 and prepare e4, challenging Black's centre directly. If e4 later comes as a pawn offer, the knight is already out to help White develop quickly and use the open lines.",
+  "1. a4 e5 2. a5 d5 3. e3": "Opens the f1 bishop and supports d4. White still plays slowly, giving Black time to build up.",
+  "1. a4 b6 2. d4 d5 3. Nc3 Nd7": "Develops the knight while keeping the c-pawn free and preparing ...Ngf6. It is a modest move that blocks the c8 bishop for now.",
+  "1. a4 e5 2. a5 d5 3. e3 f5": "Adds a third central pawn, grabbing even more space. Black's position becomes a little loose but very active.",
+  "1. a4 e5 2. a5 d5 3. e3 f5 4. a6": "Attacks the b7 pawn as a gambit. If Black takes with ...bxa6 or ...Nxa6, White's rook on a1 gains activity along the a-file."
+}

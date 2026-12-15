@@ -1,0 +1,5 @@
+{
+  "1. a3": "A waiting move that controls b4 and prepares b4 without allowing ...Bb4 or ...Nb4. It does nothing for the centre, so Black can take a free share of it.",
+  "1. a3 a5": "Black copies White's waiting move, stopping b4 for now. It's a symmetrical reply that keeps the game quiet.",
+  "1. a3 a5 2. b4": "A gambit: White pushes b4 anyway, offering the pawn. If Black takes, White hopes to recapture or open the a-file for the rook."
+}

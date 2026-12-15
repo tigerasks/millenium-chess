@@ -1,0 +1,19 @@
+{
+  "1. Nf3": "A flexible developing move that controls e5 and d4 and keeps every central pawn option open. White can head for a Colle with d4 and e3, a Réti with c4 or a King's Indian Attack.",
+  "1. Nf3 c5": "Fights for d4 from the side, Sicilian-style, and keeps Black's structure flexible. Black waits to see whether White commits to d4 or a fianchetto.",
+  "1. d4 g6": "Prepares ...Bg7 to aim at d4 along the long diagonal, a Modern-style set-up. Black lets White take the centre and plans to attack it with ...c5 or ...d6 and ...e5.",
+  "1. Nf3 c5 2. e3": "A modest move that prepares d4 with pawn support, so that White can recapture on d4 with the e-pawn or a piece. It keeps a solid Colle-type structure.",
+  "1. d4 g6 2. Nf3": "Develops while controlling e5, making ...e5 harder for Black. White keeps a flexible set-up, ready for e3 and Bd3 or c4.",
+  "1. Nf3 c5 2. e3 g6": "Prepares ...Bg7 to add pressure on d4 once White plays it. Black combines the ...c5 pawn with a fianchettoed bishop aimed at the centre.",
+  "1. Nf3 c5 2. e3 g6 3. d4": "Takes the centre, supported by the e3-pawn and the knight. White invites ...cxd4 exd4 for a solid structure.",
+  "1. d4 g6 2. Nf3 Bg7 3. e3": "Solidly supports d4 against the g7 bishop and opens the f1 bishop. White sets up a Colle-style structure.",
+  "1. Nf3 c5 2. e3 g6 3. d4 Bg7": "Completes the fianchetto, adding pressure on d4 together with the c5-pawn. Black aims to make White's centre uncomfortable.",
+  "1. d4 g6 2. Nf3 Bg7 3. e3 c5": "Strikes at d4, combining the c-pawn with the g7 bishop. Black aims to open the long diagonal for the bishop.",
+  "1. Nf3 c5 2. e3 g6 3. d4 Bg7 4. dxc5": "Takes the c-pawn, opening the long diagonal for Black's bishop but hoping to hold on to the extra pawn. White gains time if Black's recapture is slow.",
+  "1. d4 g6 2. Nf3 Bg7 3. e3 c5 4. Bd3": "Develops the bishop to its Colle diagonal, aiming at h7 and preparing O-O. White keeps d4 supported by the e3-pawn.",
+  "1. Nf3 c5 2. e3 g6 3. d4 Bg7 4. dxc5 Qa5+": "A check that also targets the c5-pawn, so Black can regain it next move. The queen comes out early but gains time against White's development.",
+  "1. d4 g6 2. Nf3 Bg7 3. e3 c5 4. Bd3 Qa5+": "A check that disrupts White's development, forcing a block on c3, d2 or with the knight. Black's queen also eyes the queenside and supports pressure against d4.",
+  "1. d4 g6 2. Nf3 Bg7 3. e3 c5 4. Bd3 cxd4": "Exchanges on d4, opening the c-file and the g7 bishop's diagonal. Black aims to put pressure on White's centre with pieces.",
+  "1. d4 g6 2. Nf3 Bg7 3. e3 c5 4. Bd3 cxd4 5. Nxd4": "Recaptures with the knight, keeping the e3-pawn as a solid support. The knight stands in the centre but faces the g7 bishop.",
+  "1. d4 g6 2. Nf3 Bg7 3. e3 c5 4. Bd3 cxd4 5. Nxd4 Qa5+": "A check that forces White to block and keeps the d4 knight under fire from the g7 bishop. Black hopes to exploit any loose pieces on the queenside."
+}

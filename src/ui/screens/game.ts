@@ -287,16 +287,28 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     render(session.state);
   }
 
-  /** FR-29: the ECO/Opening tags need the book; start loading it as the dialog opens. */
+  /** Longest wait for the opening book before exporting without the ECO/Opening tags. */
+  const EXPORT_BOOK_WAIT_MS = 3000;
+
+  /** FR-29: the ECO/Opening tags need the book; exporting waits for it (briefly). */
   function openExport(): void {
-    void deps.trainer?.loader.load();
+    const ready = deps.trainer
+      ? Promise.race([
+          deps.trainer.loader.load(),
+          new Promise((done) => setTimeout(done, EXPORT_BOOK_WAIT_MS)),
+        ])
+      : undefined;
     const opening = (): ReturnType<typeof lastNamedOpening> => {
       const book = deps.trainer?.loader.current;
       if (!book || session.position.startFen !== START_FEN) return null;
       return lastNamedOpening(session.position.movesUci, book);
     };
     track(
-      showExportDialog({ host: screen, getPgn: () => session.exportPgn(new Date(), opening()) }),
+      showExportDialog({
+        host: screen,
+        getPgn: () => session.exportPgn(new Date(), opening()),
+        ...(ready ? { ready } : {}),
+      }),
     );
   }
 

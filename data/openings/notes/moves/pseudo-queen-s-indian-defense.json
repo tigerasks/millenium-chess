@@ -1,0 +1,10 @@
+{
+  "1. d4 Nf6 2. Nf3 b6 3. e3": "Supports d4 and opens the f1 bishop, a modest set-up that prepares Bd3 and castling rather than an early c4.",
+  "1. d4 Nf6 2. Nf3 b6 3. e3 Bb7": "Develops the bishop to the long diagonal, where it eyes e4 and, beyond it, White's kingside. With White choosing e3 rather than c4, the game turns into a fight for e4 against White's coming Bd3.",
+  "1. d4 Nf6 2. Nf3 b6 3. e3 Bb7 4. Bd3": "Posts the bishop on d3, contesting e4 against the b7 bishop and aiming at h7. It clears f1 so White can castle, with Nbd2 and a later e4 as the natural follow-up.",
+  "1. d4 Nf6 2. Nf3 b6 3. e3 Bb7 4. Bd3 e6": "Frees the f8 bishop and prepares castling, with ...d5 or ...c5 to come. The e6 pawn also covers d5 and f5, which matters if White later expands with e4.",
+  "1. d4 Nf6 2. Nf3 b6 3. e3 Bb7 4. Bd3 e6 5. Nbd2": "Brings the queen's knight to d2, adding a second piece to the fight for e4 alongside the d3 bishop. Choosing d2 over c3 leaves the c-pawn free to move to c3 or c4 later.",
+  "1. d4 Nf6 2. Nf3 b6 3. e3 Bb7 4. Bd3 e6 5. Nbd2 c5": "Strikes at d4 with the c-pawn, gaining queenside space and making White think about dxc5 or c3. It challenges White's centre before e4 can come, though the d6 square loses its pawn cover.",
+  "1. d4 Nf6 2. Nf3 b6 3. e3 Bb7 4. Bd3 e6 5. Nbd2 c5 6. b3": "Prepares Bb2, freeing the c1 bishop that e3 shut in and placing it behind d4. White's queenside now mirrors Black's, and the bishop will help support d4 against ...cxd4.",
+  "1. d4 Nf6 2. Nf3 b6 3. e3 Bb7 4. Bd3 e6 5. Nbd2 c5 6. b3 Be7": "Develops the bishop to e7, clearing f8 for castling. It is a modest post that keeps the dark squares near Black's king covered, while the c5 pawn and b7 bishop do the active work."
+}

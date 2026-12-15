@@ -1,0 +1,11 @@
+{
+  "1. e4 e5 2. d4 exd4 3. c3 dxc3": "Accepts the gambit, grabbing a second pawn. Black is ahead in material but behind in development, and White's bishops are about to get open diagonals.",
+  "1. e4 e5 2. d4 exd4 3. c3 Ne7": "Develops the knight to e7, keeping the d4-pawn and preparing ...d5. Black declines the extra pawn in favour of solid development.",
+  "1. e4 e5 2. d4 exd4 3. c3 dxc3 4. Bc4": "Offers the b2-pawn too, developing the bishop to aim at f7. White bets on rapid development and attacking chances.",
+  "1. e4 e5 2. d4 exd4 3. c3 dxc3 4. Bc4 cxb2": "Grabs a third pawn. Black is ahead in material but must survive White's open lines and two active bishops.",
+  "1. e4 e5 2. d4 exd4 3. c3 dxc3 4. Bc4 cxb2 5. Bxb2": "Recaptures with the bishop, which now rakes the long diagonal towards g7. White's bishops are both aimed at Black's kingside.",
+  "1. e4 e5 2. d4 exd4 3. c3 dxc3 4. Bc4 cxb2 5. Bxb2 Qe7": "Attacks e4 and covers the e-file, aiming to hold the extra pawns while slowing White's attack.",
+  "1. e4 e5 2. d4 exd4 3. c3 dxc3 4. Bc4 cxb2 5. Bxb2 Nf6": "Develops while attacking e4, blocking the b2 bishop's view of g7. Black aims to keep the extra pawns and develop quickly.",
+  "1. e4 e5 2. d4 exd4 3. c3 dxc3 4. Bc4 cxb2 5. Bxb2 Bb4+": "A check that gains time and offers to trade White's attacking pieces. Black aims to simplify.",
+  "1. e4 e5 2. d4 exd4 3. c3 dxc3 4. Bc4 cxb2 5. Bxb2 d5": "Returns a pawn to block the c4 bishop's diagonal and open lines for Black's pieces. Black gives back material to blunt White's attack."
+}

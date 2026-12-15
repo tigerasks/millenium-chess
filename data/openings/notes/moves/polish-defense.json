@@ -1,0 +1,6 @@
+{
+  "1. d4 b5": "A flank move preparing ...Bb7 to control e4 and the long diagonal. The b5 pawn can become a target, especially to a bishop on the f1-a6 diagonal.",
+  "1. d4 b5 2. e4": "Seizes the centre and opens the f1 bishop's diagonal, so Bxb5 is threatened. Black must defend with ...a6 or counter with ...Bb7, hitting e4 and accepting the risk to the b5 pawn.",
+  "1. d4 b5 2. e4 Bb7": "Attacks e4 and ignores the threat to b5. Black offers the b-pawn in return for pressure on e4.",
+  "1. d4 b5 2. e4 Bb7 3. Bxb5": "Accepts the pawn and develops the bishop. Black will usually take on e4, making the material level again but with lines open."
+}

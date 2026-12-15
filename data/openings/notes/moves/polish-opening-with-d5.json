@@ -1,0 +1,6 @@
+{
+  "1. b4 d5": "Takes the centre with the d-pawn. Black controls e4 and c4, while preparing ...Bf5, ...Qd6 or ...Nf6 to exploit the loose b4 pawn.",
+  "1. b4 d5 2. Bb2": "Develops the bishop to the long diagonal, controlling e5 and watching g7. White ignores the centre for now and aims to restrain ...e5.",
+  "1. b4 d5 2. Bb2 Nf6": "Develops the knight, guarding d5 and shielding g7 from the b2 bishop. Black can follow with ...e6, freeing the f8 bishop, which would then attack the unprotected b4 pawn.",
+  "1. b4 d5 2. Bb2 Nf6 3. Nf3": "Develops and adds control of e5, discouraging ...e5. White aims for a flexible set-up with e3 and c4."
+}

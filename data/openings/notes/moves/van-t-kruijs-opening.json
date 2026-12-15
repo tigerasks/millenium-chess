@@ -1,0 +1,17 @@
+{
+  "1. e3 e5 2. Bc4": "Develops the bishop to the diagonal against f7. White aims for quick development, though the bishop can be harassed.",
+  "1. e3 e5 2. Nc3": "Develops the knight, controlling e4 and d5. White keeps options open, including a later f4 gambit.",
+  "1. e3 e5 2. Bc4 b5": "A gambit that offers the b-pawn to deflect the bishop from its diagonal. Black hopes to gain time.",
+  "1. e3 e5 2. Nc3 Nf6": "Develops and controls e4, preparing ...d5 to claim the centre. White's f4 push would be a gambit, since the e-pawn on e5 can capture there.",
+  "1. e3 e5 2. Nc3 Nc6": "Develops and supports e5, preparing ...d5 or ...Nf6 for a classical set-up. White's quiet opening hints at f4, which offers a pawn in the Keoni-Hiva Gambit.",
+  "1. e3 e5 2. Bc4 b5 3. Bb3": "Retreats the bishop, keeping it on the diagonal towards f7. White declines the pawn to keep the bishop active.",
+  "1. e3 e5 2. Nc3 Nf6 3. f4": "A gambit that offers the f-pawn to open the f-file. White hopes for quick development.",
+  "1. e3 e5 2. Nc3 Nc6 3. f4": "A gambit that offers the f-pawn to open the f-file. White hopes for central control.",
+  "1. e3 e5 2. Nc3 d5 3. f4": "A gambit that offers the f-pawn to open the f-file. White aims to break up Black's centre.",
+  "1. e3 e5 2. Nc3 Nf6 3. f4 exf4": "Accepts the pawn, opening the f-file and the diagonal towards White's king. Black's knight on f6 blocks ...Qh4+, so Black relies on ...d5 or ...fxe3 for counterplay.",
+  "1. e3 e5 2. Nc3 Nc6 3. f4 exf4": "Takes the offered pawn and opens the e1-h4 diagonal for ...Qh4+ ideas. White can recapture with the e3 pawn but would rather develop first, so Black must watch White's quick development.",
+  "1. e3 e5 2. Nc3 d5 3. f4 exf4": "Takes the pawn, opening the d8-h4 diagonal so ...Qh4+ becomes a real threat. White's e3 pawn can recapture, but the f-file and the king's position are now looser.",
+  "1. e3 e5 2. Nc3 Nf6 3. f4 exf4 4. Nf3": "Develops before recapturing on f4, aiming for a quick d4 and Bd3. If Black takes on e3, White trades a pawn for open lines and a lead in development.",
+  "1. e3 e5 2. Nc3 Nc6 3. f4 exf4 4. Nf3": "Develops while covering h4, so ...Qh4+ is no longer possible, and prepares exf4 to win back the pawn. It allows ...fxe3, leaving White a pawn down but with open lines.",
+  "1. e3 e5 2. Nc3 d5 3. f4 exf4 4. Nf3": "Covers h4 against ...Qh4+ and prepares exf4. With Black's d-pawn on d5, White's knight on c3 is less useful, so White relies on open lines for compensation."
+}

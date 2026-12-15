@@ -1,0 +1,11 @@
+{
+  "1. e4 e5 2. Nf3 Nc6 3. Nc3": "Develops the queen's knight and defends e4. White invites ...Nf6, reaching a Four Knights, but Black can choose a different third move.",
+  "1. e4 e5 2. Nf3 Nc6 3. Nc3 Bb4": "Pins the c3 knight, adding pressure on e4. Black develops actively and avoids the symmetrical Four Knights.",
+  "1. e4 e5 2. Nf3 Nc6 3. Nc3 g6": "Prepares ...Bg7 to support e5 from the long diagonal. It is a solid but slightly slow approach.",
+  "1. e4 e5 2. Nf3 Nc6 3. Nc3 f5": "A sharp counterattack on e4, in Latvian Gambit style. Black aims for open lines but loosens the kingside.",
+  "1. e4 e5 2. Nf3 Nc6 3. Nc3 Bb4 4. Nd5": "Jumps into d5 to attack the b4 bishop, which was hoping to pin the c3 knight. White can win the bishop pair with Nxb4, but the move ignores normal development and leaves e4 without the knight's protection.",
+  "1. e4 e5 2. Nf3 Nc6 3. Nc3 g6 4. d4": "Opens the centre before Black's bishop reaches g7. White aims to exploit the slow fianchetto.",
+  "1. e4 e5 2. Nf3 Nc6 3. Nc3 Bb4 4. Nd5 Nf6": "Develops and challenges the d5 knight, offering a trade. Black aims to neutralise White's central knight.",
+  "1. e4 e5 2. Nf3 Nc6 3. Nc3 g6 4. d4 exd4": "Captures on d4, opening lines for the coming g7 bishop. Black expects to recapture or regain the pawn later.",
+  "1. e4 e5 2. Nf3 Nc6 3. Nc3 g6 4. d4 exd4 5. Nd5": "Plants the knight on d5, eyeing f6 and the dark squares weakened by ...g6. White plays for activity rather than recapturing the pawn at once."
+}

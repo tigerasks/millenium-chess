@@ -1,0 +1,14 @@
+{
+  "1. d4 e5": "A provocative gambit: Black offers the e-pawn at once, hoping for quick development and tricks against an unwary opponent. After dxe5 Black is a pawn down and must rely on activity to win it back.",
+  "1. d4 e5 2. dxe5": "Takes the pawn, accepting the gambit. White is a pawn up and will try to hold on to the e5-pawn while developing.",
+  "1. d4 e5 2. dxe5 Nc6": "Develops while attacking e5, the main idea of the gambit. Black hopes to regain the pawn with ...Qe7 or ...Nge7-g6.",
+  "1. d4 e5 2. dxe5 d6": "Offers a second pawn to open lines for the c8 bishop. If exd6, Black recaptures with the bishop for fast development.",
+  "1. d4 e5 2. dxe5 Qh4": "An early queen sortie that eyes h2 and f2 and hopes to swing to the centre against e5 or b4. The queen is exposed and White can gain time by hitting it.",
+  "1. d4 e5 2. dxe5 f6": "Offers another pawn to open the f-file. Black hopes for fast development, but weakens the king.",
+  "1. d4 e5 2. dxe5 Nc6 3. Nf3": "Develops while defending e5, the most natural reply. White aims to keep the extra pawn and stays alert to tricks with ...Qe7 and ...Qb4+.",
+  "1. d4 e5 2. dxe5 Nc6 3. Nf3 Bc5": "Develops the bishop to aim at f2, ignoring e5 for now. Black plays for activity and attacking chances.",
+  "1. d4 e5 2. dxe5 Nc6 3. Nf3 Qe7": "Attacks e5 a second time and sets a well-known trap: if White defends with Bf4, ...Qb4+ forks the bishop and b2, and greedy play from White can even end in mate on c1.",
+  "1. d4 e5 2. dxe5 Nc6 3. Nf3 f6": "Offers a pawn to open the f-file and speed development. Black hopes for activity against White's king.",
+  "1. d4 e5 2. dxe5 Nc6 3. Nf3 Nge7": "Prepares ...Ng6 to attack e5 a second time. Black aims to win the pawn back with pieces.",
+  "1. d4 e5 2. dxe5 Nc6 3. Nf3 Qe7 4. Qd5": "Defends e5 with the queen, avoiding the ...Qb4+ trick. White keeps the extra pawn, though the queen can be chased by ...Nb4 or ...f6."
+}

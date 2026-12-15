@@ -1,0 +1,16 @@
+{
+  "1. e4 e5 2. b3": "Prepares Bb2 to attack e5 along the long diagonal. It is slow, so Black can develop freely.",
+  "1. e4 e5 2. Qg4": "An early queen move that eyes g7 and d7. It can be harassed easily, and Black gains time by developing with attacks on the queen.",
+  "1. e4 e5 2. Qe2": "Protects e4 and keeps the queen flexible, but blocks the f1 bishop. White steers clear of main-line theory.",
+  "1. e4 e5 2. Qg4 Nf6": "Develops with tempo on the queen. Black uses White's early queen sortie to speed up development.",
+  "1. e4 e5 2. Qe2 Nc6": "Develops the queen's knight towards the centre, covering d4 and e5. White's early Qe2 blocks the f1 bishop and threatens nothing, so Black simply gets pieces out and lets White show where the queen is heading.",
+  "1. e4 e5 2. Qg4 Nf6 3. Qf5": "Keeps the queen active, eyeing e5 and f7. It remains exposed, and ...d5 can gain further time against it.",
+  "1. e4 e5 2. Qe2 Nc6 3. c3": "Prepares d4 to build a pawn centre. White plays a Ponziani-like set-up with the queen on e2.",
+  "1. e4 e5 2. Qe2 Nc6 3. c3 Nf6": "Develops and attacks e4. Black hits the centre while White's pieces are slow to come out.",
+  "1. e4 e5 2. Qe2 Nc6 3. c3 Nf6 4. Nf3": "Develops the king's knight with a hit on e5, backing up the plan of d4 with the c3 pawn. The queen already guards e4, but the set-up is slow and the f1 bishop is still blocked in.",
+  "1. e4 e5 2. Qe2 Nc6 3. c3 Nf6 4. Nf3 Bc5": "Develops the bishop to an active diagonal aimed at f2. Black is ready to meet d4 actively.",
+  "1. e4 e5 2. Qe2 Nc6 3. c3 Nf6 4. Nf3 Bc5 5. d4": "Strikes in the centre, gaining time on the bishop. White is ready to offer a pawn for central control.",
+  "1. e4 e5 2. Qe2 Nc6 3. c3 Nf6 4. Nf3 Bc5 5. d4 exd4": "Takes the pawn that was attacking the c5 bishop, opening that bishop's diagonal towards f2. White can recapture on d4 with gain of time on the bishop, but the exchange also opens the e-file towards White's queen.",
+  "1. e4 e5 2. Qe2 Nc6 3. c3 Nf6 4. Nf3 Bc5 5. d4 exd4 6. cxd4": "Recaptures to build a pawn centre, gaining time on the c5 bishop. It leaves d4 open to a tactical capture.",
+  "1. e4 e5 2. Qe2 Nc6 3. c3 Nf6 4. Nf3 Bc5 5. d4 exd4 6. cxd4 Nxd4": "Takes the pawn with gain of time, as the knight on d4 attacks White's queen on e2. White must move the queen and hope for development as compensation."
+}

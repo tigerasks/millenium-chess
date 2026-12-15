@@ -1,0 +1,21 @@
+{
+  "1. e4 d6": "A flexible move that supports a later ...e5 and opens the c8-bishop. Black lets White build a centre and keeps options of a Pirc, Modern or Philidor set-up.",
+  "1. e4 d6 2. d4": "Takes the full centre with two pawns, the most natural reply to Black's modest first move.",
+  "1. e4 d6 2. f4": "Grabs kingside space and supports e5, aiming for an aggressive set-up. It loosens White's king slightly.",
+  "1. e4 d6 2. h4": "An eccentric flank thrust preparing h5 or a rook lift, but it does little for the centre or development.",
+  "1. e4 d6 2. g4": "A provocative pawn lunge gaining kingside space and preparing g5 to harass a knight on f6. It weakens White's kingside.",
+  "1. d4 e6 2. e4": "Takes the centre with a second pawn, transposing to French-type positions unless Black chooses something else.",
+  "1. d4 d6 2. c4 e5": "Strikes at d4 immediately, aiming to exchange or provoke d5. Black hopes that if White exchanges on e5, the queen trade or the gambit lines give enough play.",
+  "1. e4 d6 2. d4 f5": "Strikes at e4 at once in a Dutch-like style, aiming to undermine White's centre. It weakens Black's kingside and the e6 square.",
+  "1. e4 d6 2. d4 Nd7": "Supports ...e5 with the knight, keeping a flexible set-up. It blocks the c8-bishop for now and is quite passive.",
+  "1. e4 d6 2. f4 d5": "Strikes at e4 now that f4 has left it slightly weaker, offering a pawn if White exchanges.",
+  "1. e4 g6 2. d4 d6": "Controls e5 and prepares ...Bg7 or ...Nf6, a flexible hypermodern approach allowing White to build a broad centre.",
+  "1. d4 e6 2. e4 d6": "Keeps a compact structure with pawns on d6 and e6, preparing ...Nf6 or ...c5. It is solid but cramped.",
+  "1. d4 d6 2. c4 e5 3. dxe5": "Takes the pawn, inviting a queen trade with ...dxe5 Qxd8+ that would cost Black castling rights. Black can instead offer the pawn with ...Nc6 or ...Nd7 to keep queens on and develop quickly.",
+  "1. e4 d6 2. f4 d5 3. exd5": "Accepts the pawn Black has offered. Black can recapture on d5 with the queen or a knight, hoping that f4's weakening of the e1-h4 diagonal gives some counterplay.",
+  "1. e4 g6 2. d4 d6 3. Nc3": "Develops the queen's knight to guard e4 and watch d5, ready for Be3 and Qd2 or the f4 push. If Black follows with ...c6 and ...d5 to hit e4, the knight is already there to support it.",
+  "1. d4 d6 2. c4 e5 3. dxe5 Nc6": "Offers a pawn for development, aiming to regain it on e5 or gain time with ...dxe5 after exd6.",
+  "1. d4 d6 2. c4 e5 3. dxe5 Be6": "Develops the bishop and offers the pawn, aiming for quick development and pressure on c4.",
+  "1. e4 d6 2. f4 d5 3. exd5 Nf6": "Develops while offering the pawn, aiming to regain d5 later with ...Nxd5 and use the loosened e1-h4 diagonal.",
+  "1. e4 g6 2. d4 d6 3. Nc3 c6": "Prepares ...b5 or ...d5, a flexible move that avoids committing the knight to f6 and keeps White guessing."
+}

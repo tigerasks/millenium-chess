@@ -1,0 +1,6 @@
+{
+  "1. e4 e5 2. Nf3 Nc6": "Develops the knight to defend e5, the most natural reply. Black also eyes d4 and keeps every main line open.",
+  "1. e4 e5 2. Nf3 Nc6 3. c4": "An unusual move that clamps down on d5, Botvinnik style. White gains space but leaves a hole on d4 and delays kingside development.",
+  "1. e4 e5 2. Nf3 Nc6 3. c4 Nf6": "Develops with an attack on e4, which now has no pawn or knight on c3 to defend it. Black takes advantage of White's slow third move.",
+  "1. e4 e5 2. Nf3 Nc6 3. c4 Nf6 4. Nxe5": "A speculative sacrifice of the knight for the e5-pawn. After ...Nxe5 White hopes to gain central space with d4 and harass Black's pieces, but is objectively giving up a piece for a pawn."
+}

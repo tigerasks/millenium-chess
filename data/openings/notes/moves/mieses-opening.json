@@ -1,0 +1,10 @@
+{
+  "1. d3": "A modest first move that opens the c1 bishop and prepares e4 without committing the centre. White aims for a flexible, slightly passive set-up.",
+  "1. d3 g6": "Starts a fianchetto, planning ...Bg7 to bear down on d4 and b2. Black commits to a kingside structure early but leaves the centre pawns at home, waiting for White to show how the centre will be handled.",
+  "1. d3 e5": "Takes the centre with a pawn. Black aims for a classical set-up, using the extra space.",
+  "1. d3 c5": "Takes space with the c-pawn and controls d4, a square White's modest first move does little to contest. Black can follow with ...Nc6 and either ...d5 or ...g6, using a Sicilian-type structure against White's slow start.",
+  "1. d3 g6 2. g4": "An eccentric kingside lunge that grabs space and prepares Bg2. White hopes to use the g-pawn against a Black king that castles behind ...g6, but f4 and h4 are weakened and the pawn could be targeted by ...d5 and ...Bxg4.",
+  "1. d3 c5 2. Nc3": "Develops the knight to cover e4 and d5, squares the c5 pawn doesn't reach. With d3 already played, White is aiming for a Closed Sicilian-type set-up with g3, Bg2 and e4 later.",
+  "1. d3 c5 2. Nc3 Nc6": "Brings the knight out to c6, adding a second guard to d4 alongside the c5 pawn. Black can now aim for ...g6 and ...Bg7 to pile onto the long diagonal, or ...e5 for a broad grip on d4.",
+  "1. d3 c5 2. Nc3 Nc6 3. g3": "Prepares Bg2 to aim down the long diagonal at Black's queenside, especially c6 and b7. White's set-up resembles a Closed Sicilian with e4 still to come, though the move slightly loosens f3 and h3."
+}

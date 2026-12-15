@@ -1,0 +1,10 @@
+{
+  "1. d4 g5": "Offers the g-pawn straight away. If White takes it with the bishop, Black hopes to gain time and use the long diagonal with ...Bg7 and ...c5.",
+  "1. e4 g5": "A provocative flank move, the mirror of the Grob. It prepares ...Bg7 and sometimes ...g4, but weakens Black's kingside and leaves g5 loose.",
+  "1. e4 g5 2. d4": "Takes the full centre and opens the c1 bishop's path to g5, attacking the advanced pawn.",
+  "1. e4 g5 2. d4 Bg7": "Develops the bishop to the long diagonal, aiming at d4 and b2. Black ignores the threat to g5, treating it as a gambit.",
+  "1. e4 g5 2. d4 h6": "Protects the g5 pawn so Bxg5 is no longer possible. It costs time and further loosens the kingside.",
+  "1. e4 g5 2. d4 e5": "Strikes at the centre, offering the e-pawn. Black hopes for quick development with ...Bg7 and pressure on d4.",
+  "1. e4 g5 2. d4 h6 3. h4": "Challenges the g5 pawn at once. If Black keeps it with ...g4, the advanced pawns become loose targets, while exchanges on g5 would open the h-file for White's rook.",
+  "1. e4 g5 2. d4 h6 3. h4 g4": "Advances to avoid exchanges, gaining space. The cost is weakened squares, especially f4 and h5, that White can use."
+}

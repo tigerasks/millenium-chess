@@ -1,0 +1,7 @@
+{
+  "1. d4 c6 2. Nf3": "Develops without committing, so that ...d5 can be met with c4 for a Slav and ...e6 with a Queen's Pawn system. The knight controls e5 and stops ...e5 for now, though ...d5 and ...Bf5 or ...Bg4 remain easy for Black.",
+  "1. d4 c6 2. Nf3 Nf6": "Brings the knight to f6, controlling e4 and preparing ...d5 for a Slav set-up. Black keeps the more adventurous ...b5 in reserve against a later c4, though the move shows White less of Black's plan.",
+  "1. d4 Nf6 2. c4 c6": "Supports a later ...d5 and keeps the c8 bishop's diagonal open. Black keeps a flexible, Slav-like set-up.",
+  "1. d4 c6 2. Nf3 Nf6 3. c4": "Claims space and puts pressure on d5, steering towards a Queen's Gambit. Black can reply ...d5 for a Slav or try the sharper ...b5, striking at c4 at once, which loosens Black's own queenside pawns.",
+  "1. d4 c6 2. Nf3 Nf6 3. c4 b5": "A provocative strike at c4 that tries to lure White's c-pawn away from the centre and open the c-file for Black. After cxb5 cxb5 the b5 pawn can become loose, so Black is gambling on quick development with ...Bb7 and ...a6."
+}

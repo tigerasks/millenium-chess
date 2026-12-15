@@ -1,0 +1,9 @@
+{
+  "1. d4 Nf6 2. Nf3 e6 3. Bg5 h6": "Asks the bishop on g5 to decide at once: exchange on f6, giving Black the bishop pair, or retreat to h4 and keep the pin. Black aims to remove the pin's pressure before it becomes annoying.",
+  "1. d4 Nf6 2. Nf3 e6 3. Bg5 c5": "Strikes at d4 straight away, aiming to exploit the fact that White's bishop has left the queenside. Black prepares ...Qb6 to hit b2 and opens the c-file.",
+  "1. d4 Nf6 2. Nf3 e6 3. Bg5 c5 4. e3": "Supports d4 with a pawn and opens the f1-bishop, keeping the solid Torre structure. White is ready to meet ...Qb6 with Nbd2 or Qc1.",
+  "1. d4 Nf6 2. Nf3 e6 3. Bg5 c5 4. e4": "Offers a pawn to build a big centre and open lines. If Black takes on d4 or e4, White hopes for quick development and attacking chances.",
+  "1. d4 Nf6 2. Nf3 e6 3. Bg5 c5 4. e3 b6": "Prepares ...Bb7 to control e4 and the long diagonal, a Queen's Indian-style set-up against White's Torre structure.",
+  "1. d4 Nf6 2. Nf3 g6 3. Bg5 Bg7 4. Nbd2 c5": "Strikes at d4, using the fianchettoed bishop to add pressure on the long diagonal. Black aims to open lines before White completes the c3 and e3 set-up.",
+  "1. d4 Nf6 2. Nf3 e6 3. Bg5 c5 4. e3 b6 5. d5": "Gains space and blocks the long diagonal for Black's bishop, offering a pawn in some lines. White aims to cramp Black's position and exploit the pin on f6."
+}

@@ -1,0 +1,8 @@
+{
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. Bg5": "Declines the pawn and develops the bishop, putting pressure on the f6 knight to weaken Black's control of e4 and d5.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. e4": "Ignores b5 and offers the e-pawn instead, aiming for rapid development and a big centre.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. Nf3": "Develops the king's knight and leaves the b5 pawn alone, declining the gambit for now. White keeps cxb5 in reserve and relies on d5 to cramp Black, who must choose between ...bxc4 and ...g6 or ...Bb7.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. f3": "Declines the pawn and supports e4 with the f-pawn, aiming for a Sämisch-style big centre. If Black takes on c4, e4 and Bxc4 will regain it, but f3 takes the natural square from White's king's knight.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. Nd2": "Defends c4 with the knight, so ...bxc4 can be met by Nxc4, and prepares e4. White declines the gambit pawn quietly, accepting a slightly passive knight on d2 for a solid centre.",
+  "1. d4 Nf6 2. c4 c5 3. d5 b5 4. a4": "Hits the b5 pawn with the a-pawn, forcing Black to decide its fate. If ...bxc4, White regains the pawn with natural development; if ...b4, Black's queenside is fixed and the gambit's open files never appear."
+}

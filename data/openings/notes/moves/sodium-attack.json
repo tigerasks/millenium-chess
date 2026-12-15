@@ -1,0 +1,17 @@
+{
+  "1. Na3": "A rare opening move that puts the knight on the edge, heading for c4 or b5. It doesn't contest the centre, so it is mostly a surprise weapon that gives Black a free choice of set-up.",
+  "1. Na3 e5": "Black takes the centre with a pawn and opens the f8-bishop's diagonal, which already points at the a3-knight. White's offside knight can only bother Black from c4.",
+  "1. Na3 g6": "Black fianchettoes the king's bishop, keeping the centre flexible. It is a calm reply that waits to see what White's odd knight move is aiming for.",
+  "1. Na3 e5 2. d3": "A modest move that opens the c1-bishop's diagonal and supports a later e4. It leaves the a3-knight without support, so Black can capture it with the bishop.",
+  "1. Na3 g6 2. g4": "An aggressive flank thrust that gains kingside space and prepares Bg2. Combined with the knight on a3 it's a very unusual set-up that weakens White's kingside.",
+  "1. Na3 e5 2. Nc4": "The knight comes towards the centre, attacking e5. It's the most natural follow-up, giving the a3-knight a purpose.",
+  "1. Na3 e5 2. d3 Bxa3": "Black gives up the bishop to wreck White's queenside pawns. After bxa3 White gets doubled a-pawns but the bishop pair and an open b-file.",
+  "1. Na3 e5 2. Nc4 Nc6": "Black defends e5 with the knight and develops. Black keeps a solid centre and can later kick the c4-knight with ...d5.",
+  "1. Na3 e5 2. d3 Bxa3 3. bxa3": "White recaptures towards the centre, opening the b-file for a rook. White has the bishop pair in return for the damaged pawn structure.",
+  "1. Na3 e5 2. Nc4 Nc6 3. e4": "White takes a share of the centre and opens the f1-bishop. White aims for normal development with the knight already on c4.",
+  "1. Na3 e5 2. d3 Bxa3 3. bxa3 d5": "Black takes a big centre with pawns on d5 and e5, using the time White spent on the knight. Black aims to exploit White's slow development.",
+  "1. Na3 e5 2. Nc4 Nc6 3. e4 f5": "A gambit-like strike at e4 with the f-pawn, opening the f-file. Black aims to punish White's loose knight and gain the initiative, at the cost of loosening the kingside.",
+  "1. Na3 e5 2. d3 Bxa3 3. bxa3 d5 4. e3": "White supports d4 and opens the f1-bishop's diagonal. White plans Rb1 and pressure along the b-file.",
+  "1. Na3 e5 2. d3 Bxa3 3. bxa3 d5 4. e3 c5": "Adds a third pawn to Black's centre, so that c5, d5 and e5 together deny White the d4 square for good. White has the two bishops and doubled a-pawns, so Black wants a closed, cramped game where those bishops lack open diagonals.",
+  "1. Na3 e5 2. d3 Bxa3 3. bxa3 d5 4. e3 c5 5. Rb1": "The rook takes the open b-file, eyeing b7. White aims to use the half-open file to pressure Black's queenside."
+}

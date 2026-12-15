@@ -1,0 +1,6 @@
+{
+  "1. d4 Nf6 2. c4 Nc6": "Develops the second knight towards the centre, preparing ...e5 to strike at d4. It blocks the c-pawn but aims for quick central play.",
+  "1. d4 Nf6 2. c4 Nc6 3. d5": "Chases the c6 knight with gain of time and seizes central space. The knight can go to b8, b4 or e5, and e5 is especially tempting because White's pawn no longer controls it from d4.",
+  "1. d4 Nf6 2. c4 Nc6 3. d5 Ne5": "Puts the knight on e5, where it eyes d3 and f3 and attacks the unprotected c4 pawn. White can defend c4 or let it go and gain time by hitting the knight with e4 and f4.",
+  "1. d4 Nf6 2. c4 Nc6 3. d5 Ne5 4. f4": "Chases the knight with a pawn, gaining space but loosening White's kingside and the e3 and e4 squares."
+}
