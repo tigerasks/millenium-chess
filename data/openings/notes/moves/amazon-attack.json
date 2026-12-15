@@ -1,0 +1,7 @@
+{
+  "1. d4 d5": "Mirrors White by taking an equal share of the centre and blocking the d-pawn's advance. Black gets a solid pawn on d5, controls e4 and c4, and opens the c8-bishop's diagonal.",
+  "1. d4 Nf6 2. Nc3": "Develops the knight and supports e4, aiming for a quick e4 rather than the usual c4. The knight blocks the c-pawn, so White plays for piece activity rather than a queenside pawn centre.",
+  "1. d4 d5 2. Qd3": "An early queen move that supports e4 and prepares a quick Nc3 and e4 or Bf4. It breaks the principle of developing minor pieces first, and the queen can become a target for ...Nb4 or ...Bf5.",
+  "1. d4 Nf6 2. Nc3 d5": "Takes the centre and stops e4 for now. Black aims for a solid set-up while White's knight on c3 blocks the c-pawn.",
+  "1. d4 Nf6 2. Nc3 d5 3. Qd3": "Brings the queen out to support e4, hoping for an aggressive set-up with Bg5, e4 and possibly 0-0-0. The queen is exposed to ...Nb4 or ...Bf5 gaining time."
+}
