@@ -12,6 +12,7 @@
 - **Duellists:** pick who you play as and against (or Random); each duellist's pieces show their monsters' Japanese card art.
 - **Chess clock:** 10+0 by default; base time and increment are configurable, or Unlimited for no clock.
 - Undo, pause (automatic when the screen locks), resume after reload, move list, PGN export, synthesised sounds.
+- **Opening trainer** (toggle): names the opening and explains what each book move is trying to achieve, above the move list.
 
 **Not in v1:** online multiplayer (the architecture leaves room for it), hints or analysis, accounts. The full list is in `01-product-spec.md` §3.
 
@@ -22,10 +23,10 @@
 | # | File | Contents |
 |---|---|---|
 | 1 | `00-overview.md` | This page |
-| 2 | `01-product-spec.md` | What and why: goals, non-goals, reference tables, functional requirements (FR-1 … FR-39) |
+| 2 | `01-product-spec.md` | What and why: goals, non-goals, reference tables, functional requirements (FR-1 … FR-44) |
 | 3 | `02-technical-design.md` | How: stack and prohibitions, architecture, file layout, interfaces, storage, engine strength table, UI and theme tokens, art pipeline, sounds, edge cases, build/deploy, testing, conventions |
-| 4 | `03-implementation-plan.md` | Build order: milestones M1–M12, each with acceptance criteria. Work through them in order |
+| 4 | `03-implementation-plan.md` | Build order: milestones M1–M14, each with acceptance criteria. Work through them in order |
 | 4a | `04-duellists.md` | Duellist list, picker order and every duellist's piece roster |
-| 5 | `decisions.md` | Why things are the way they are: resolved decisions with rationale, and open questions (currently none) |
+| 5 | `decisions.md` | Why things are the way they are: resolved decisions with rationale, and open questions (O-4 … O-7) |
 
 **Status (13 Dec 2026):** spec complete; ready for review before handoff.
