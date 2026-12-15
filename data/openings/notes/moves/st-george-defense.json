@@ -1,0 +1,15 @@
+{
+  "1. e4 a6": "A provocative first move that prepares ...b5 and ...Bb7, attacking e4 from the flank. Black lets White take the centre, hoping to undermine it later.",
+  "1. e4 a6 2. d4": "Takes the full centre. White wants to use the extra space while Black spends time on the flank.",
+  "1. e4 a6 2. d4 b5": "Gains queenside space and prepares ...Bb7 to pressure e4. Black aims to counterattack the centre from the flank.",
+  "1. e4 a6 2. d4 e5": "A gambit: Black strikes at the centre, offering the e5-pawn. If White takes, Black hopes for activity, though White's centre is solid.",
+  "1. e4 a6 2. d4 b5 3. Nf3": "A sensible reply to Black's queenside pawn moves: the knight covers d4 and e5 and readies kingside castling. White will soon need to protect e4, which Black's coming ...Bb7 will target.",
+  "1. e4 a6 2. d4 b5 3. Nf3 Bb7": "Develops the bishop to the long diagonal, pressuring e4. Black wants to force White to commit in the centre.",
+  "1. e4 a6 2. d4 b5 3. Nf3 Bb7 4. Bd3": "The b7-bishop is staring at e4, and this bishop shields it while also eyeing the b5-pawn. It does stand on the d-file in front of the queen, so d4 leans on the queen and knight for support.",
+  "1. e4 a6 2. d4 b5 3. Nf3 Bb7 4. Bd3 e6": "Opens the f8 bishop and prepares ...c5 or ...Nf6. Black aims for a solid, flexible setup.",
+  "1. e4 a6 2. d4 b5 3. Nf3 Bb7 4. Bd3 d6": "Stops White from gaining space with e5 and frees d7 for the queen's knight. It is a compact choice, but it spends another tempo while White's pieces are already heading for the kingside.",
+  "1. e4 a6 2. d4 b5 3. Nf3 Bb7 4. Bd3 d6 5. O-O": "White tucks the king away and frees f1 for a rook that can later go to e1 to support e4. Next White can choose between a4, prodding the b5-pawn, or c3 to reinforce d4.",
+  "1. e4 a6 2. d4 b5 3. Nf3 Bb7 4. Bd3 d6 5. O-O g6": "Clears g7 so the dark-squared bishop can join the attack on d4 from the long diagonal. It weakens f6 and h6, and Black's king is still in the middle while White is already castled.",
+  "1. e4 a6 2. d4 b5 3. Nf3 Bb7 4. Bd3 d6 5. O-O g6 6. c3": "Bolsters d4 in advance of ...Bg7 and gives the d3-bishop a retreat on c2. It takes c3 away from the b1-knight, which will go via d2, and it offers Black a target with ...b4.",
+  "1. e4 a6 2. d4 b5 3. Nf3 Bb7 4. Bd3 d6 5. O-O g6 6. c3 Bg7": "With one bishop on each long diagonal, Black aims at e4 and d4 from a distance rather than with pawns. The king is still uncastled, though, and White holds a lot more central space."
+}
