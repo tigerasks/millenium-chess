@@ -95,15 +95,42 @@ test.describe('face-to-face', () => {
     await startLocalGame(page, { orientation: 'Face-to-face' });
   });
 
-  test("White stays at the bottom; Black's side is rotated", async ({ page }) => {
+  test('the board stays put while all pieces turn to face the player to move', async ({ page }) => {
+    const rotation = (square: string) =>
+      expect.poll(() =>
+        pieceOn(page, square)
+          .locator('.token__body')
+          .evaluate((el) => getComputedStyle(el).rotate),
+      );
+    await rotation('e2').toBe('none');
+    await rotation('e7').toBe('none');
+
     await tapMoves(page, 'e2e4');
     await expect(page.locator('.board')).not.toHaveClass(/board--turned/);
-    const rotate = await pieceOn(page, 'e7')
-      .locator('.token__body')
-      .evaluate((el) => getComputedStyle(el).rotate);
-    expect(rotate).toBe('180deg');
+    await rotation('e4').toBe('180deg');
+    await rotation('e7').toBe('180deg');
     expect(await transformOf(area(page, 'top'))).toBe(ROTATED);
     await expect(area(page, 'top')).toHaveAttribute('data-color', 'b');
+
+    await tapMoves(page, 'e7e5');
+    await rotation('e4').toBe('none');
+    await rotation('e5').toBe('none');
+    expect(await transformOf(page.locator('.board'))).toBe('none');
+  });
+
+  test('pieces turn instantly with reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await tap(page, 'e2');
+    await tap(page, 'e4');
+    await expect
+      .poll(
+        () =>
+          pieceOn(page, 'e4')
+            .locator('.token__body')
+            .evaluate((el) => getComputedStyle(el).rotate),
+        { timeout: 150, intervals: [10] },
+      )
+      .toBe('180deg');
   });
 
   test("Black's promotion picker appears rotated on the top half", async ({ page }) => {
