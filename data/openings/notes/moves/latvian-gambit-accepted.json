@@ -1,0 +1,18 @@
+{
+  "1. e4 e5 2. Nf3 f5 3. exf5": "Accepts the gambit pawn on f5, opening the h5-e8 diagonal. Black usually replies ...e4 to chase the f3 knight and win back time.",
+  "1. e4 e5 2. Nf3 f5 3. Nxe5": "Takes the e5 pawn instead, centralising the knight and keeping Qh5+ in mind against Black's weakened king.",
+  "1. e4 e5 2. Nf3 f5 3. Nxe5 Qf6": "Counter-attacks the e5 knight and supports ...fxe4, the main way for Black to fight back in the centre.",
+  "1. e4 e5 2. Nf3 f5 3. Nxe5 Qf6 4. d4": "Supports the knight with a pawn and builds a centre. Black's ...d6 will chase the knight.",
+  "1. e4 e5 2. Nf3 f5 3. Nxe5 Qf6 4. Nc4": "Retreats the knight before it can be kicked, keeping it ready to go to e3, and lets Black take on e4.",
+  "1. e4 e5 2. Nf3 f5 3. Nxe5 Qf6 4. d4 d6": "Kicks the e5 knight, gaining time and opening the c8 bishop's diagonal. Black is a pawn down for the moment, but after the knight retreats ...fxe4 can win it back.",
+  "1. e4 e5 2. Nf3 f5 3. Nxe5 Qf6 4. Nc4 fxe4": "Takes on e4 to restore material, also opening the f-file for the queen on f6 against f2. The pawn on e4 is advanced and lacks support, so White will try to attack it with Nc3, d3 or Qe2.",
+  "1. e4 e5 2. Nf3 f5 3. Nxe5 Qf6 4. d4 d6 5. Nc4": "Drops the knight back to c4, where no pawn can hit it and it can later reach e3 to blockade Black's pawns. Black can now regain the pawn with ...fxe4, while the c4 knight keeps an eye on d6 and e5.",
+  "1. e4 e5 2. Nf3 f5 3. Nxe5 Qf6 4. Nc4 fxe4 5. d3": "Strikes at the e4 pawn with the d-pawn at once, also opening the c1 bishop's diagonal. If ...exd3 then Bxd3 gives White quick development against Black's loosened kingside, where the f-file and the e8–h5 diagonal are exposed.",
+  "1. e4 e5 2. Nf3 f5 3. Nxe5 Qf6 4. Nc4 fxe4 5. Nc3": "Develops the queen's knight with a direct attack on the e4 pawn, which has no defender yet. White wants to win it with a lead in development, while Black must find support with the queen or a pawn.",
+  "1. e4 e5 2. Nf3 f5 3. Nxe5 Qf6 4. d4 d6 5. Nc4 fxe4": "Takes on e4, gaining central space but leaving the e8-h5 diagonal to Black's king exposed.",
+  "1. e4 e5 2. Nf3 f5 3. Nxe5 Qf6 4. d4 d6 5. Nc4 fxe4 6. Be2": "Develops calmly and gets ready to castle while keeping the queen on d1 guarding d4. From e2 the bishop can jump to h5 with check along the diagonal ...f5 loosened, and White can later hit e4 with Nc3 or f3.",
+  "1. e4 e5 2. Nf3 f5 3. Nxe5 Qf6 4. d4 d6 5. Nc4 fxe4 6. Qh5+": "Checks along the e8–h5 diagonal that ...f5 loosened, forcing ...g6 or ...Qf7. White wants to provoke ...g6, weakening Black's kingside dark squares, before redeploying the queen.",
+  "1. e4 e5 2. Nf3 f5 3. Nxe5 Qf6 4. d4 d6 5. Nc4 fxe4 6. Ne3": "Places the knight on e3, where it blockades and controls d5 and f5, preparing c4 and Nc3.",
+  "1. e4 e5 2. Nf3 f5 3. Nxe5 Qf6 4. d4 d6 5. Nc4 fxe4 6. Qh5+ g6": "Blocks the check, gaining time on the queen but weakening the dark squares around the king.",
+  "1. e4 e5 2. Nf3 f5 3. Nxe5 Qf6 4. d4 d6 5. Nc4 fxe4 6. Qh5+ g6 7. Qe2": "Pulls the queen back to e2 to attack the e4 pawn now that ...g6 is in. The catch is that d4 no longer has the queen's protection, so Black can grab it with ...Qxd4, which is the pawn offer at the heart of this gambit."
+}
