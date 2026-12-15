@@ -40,7 +40,7 @@ test('export downloads the PGN and Copy PGN copies the same text', async ({ page
 });
 
 test('an in-progress export vs Computer names the players', async ({ page }) => {
-  await startComputerGame(page, { colour: 'Marik (Black)' });
+  await startComputerGame(page, { colour: 'Black' });
   await expect(page.locator('.moves__san')).toHaveCount(1, { timeout: 5000 });
   await page.locator('.actions [data-action="menu"]').click();
   await page.locator('[data-action="export-pgn"]').click();

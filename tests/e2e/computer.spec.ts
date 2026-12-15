@@ -21,7 +21,7 @@ test('setup lists ten ranks with Duelist and Yugi pre-selected', async ({ page }
     'Pharaoh (3200)',
   ]);
   await expect(page.getByLabel('Duelist (900)')).toBeChecked();
-  await expect(page.getByLabel('Yugi (White)')).toBeChecked();
+  await expect(page.getByLabel('White', { exact: true })).toBeChecked();
 });
 
 test('Hobbyist replies to 1. e4 with its clock running', async ({ page }) => {
@@ -35,7 +35,7 @@ test('Hobbyist replies to 1. e4 with its clock running', async ({ page }) => {
 });
 
 test('playing Marik puts Black at the bottom and the computer moves first', async ({ page }) => {
-  await startComputerGame(page, { rank: 'Hobbyist (100)', colour: 'Marik (Black)' });
+  await startComputerGame(page, { rank: 'Hobbyist (100)', colour: 'Black' });
   await expect(page.locator('.board')).toHaveClass(/board--turned/);
   await expect(area(page, 'bottom')).toHaveAttribute('data-color', 'b');
   await expect(area(page, 'top').locator('.player__label')).toHaveText('Marik · Hobbyist (100)');

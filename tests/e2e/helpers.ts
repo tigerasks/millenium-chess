@@ -100,7 +100,7 @@ export async function waitForSession(page: Page): Promise<void> {
 
 export interface ComputerGameOptions {
   rank?: string;
-  colour?: 'Yugi (White)' | 'Random' | 'Marik (Black)';
+  colour?: 'White' | 'Random' | 'Black';
   seed?: number;
 }
 
