@@ -43,11 +43,10 @@ This is the source of truth for what's settled and why. The details live in the 
 | D-35 | Duellist list follows the Battle City opponents of *The Sacred Cards* plus Pegasus, ordered by popularity with Random first. The picker steps through options with arrows or swipes, or opens a grid to pick directly, and shows portraits, not just text | Owner's request (15 Dec 2026) | FR-36, 02 §8.6, 04 §1 |
 | D-36 | Colour choice labels become **White / Random / Black** (were "Yugi (White)" / "Marik (Black)"), since sides are no longer fixed to Yugi and Marik | Follows from D-34 | FR-2 |
 | D-37 | Saved-game schema goes to version 2; version 1 saves are discarded rather than migrated | Simplest; loses at most one in-progress game once | 02 §6 |
+| D-38 | Rosters in `04-duellists.md` approved, with changes: Espa Roba keeps only one Jinzo; Rare Hunter is replaced by Sugoroku (Yugi's grandfather) with Exodia as his queen only; Mokuba is added. Rosters for Pegasus, Mokuba and Sugoroku draw on the anime, the Capsule Monsters arc and other games | Owner's review (15 Dec 2026): too many Jinzo variants, and five Exodia pieces is too much Exodia | 04 §1–2 |
+| D-39 | Names: Japanese for the main cast (Jonouchi, Anzu, Sugoroku), English for minor duellists (Weevil, Rex Raptor) | Owner approved | 04 §1.1 |
+| D-40 | Marik's pawns stay the hooded Ghouls (character image), not a card | Owner's choice | 04 §2 |
 
 ## Open questions
 
-| ID | Question | Proposed default |
-|---|---|---|
-| O-1 | Are the rosters in `04-duellists.md` §2 right? Anzu, Odion and Espa Roba are marked *(to confirm)*; any card can be swapped | Use the draft as written |
-| O-2 | Naming: main cast as the owner writes them (Jonouchi, Anzu), minor duellists by English name (Weevil, Rex Raptor)? Or Japanese names throughout (Insector Haga, Dinosaur Ryuzaki), or English throughout (Joey, Téa)? | Mixed, as drafted |
-| O-3 | Marik's pawns: keep the hooded Ghouls (character image), or use a card (Revival Jam) like everyone else? | Keep the Ghouls |
+None.

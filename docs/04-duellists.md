@@ -1,8 +1,8 @@
 # 04 — Duellists
 
-**Status: draft for the owner's review.** Rosters marked *(to confirm)* are educated guesses;
-every card name below exists in the card database (checked against the YGOPRODeck API on
-15 Dec 2026). Requirements are in `01-product-spec.md` (FR-36 … FR-38); the art pipeline is in
+**Status: approved by the owner (15 Dec 2026).** Every card name below exists in the card
+database (checked against the YGOPRODeck API on 15 Dec 2026). Requirements are in
+`01-product-spec.md` (FR-36 … FR-38); the art pipeline is in
 `02-technical-design.md` §9.
 
 ## 1. Who is in
@@ -40,15 +40,14 @@ order is data (`popularity` in the roster file), so it can be changed without co
 | 17 | `bonz` | Bonz | Ghost Kotsuzuka |
 | 18 | `espa-roba` | Espa Roba | Esper Roba |
 
-**Naming:** the main cast use the names the owner uses (Japanese for Jonouchi and Anzu); minor
-duellists use their English names, as the owner does for Weevil. See `decisions.md` O-2.
+**Naming:** the main cast use their Japanese names (Jonouchi, Anzu, Sugoroku); minor duellists
+use their English names (Weevil, Rex Raptor). Approved by the owner (`decisions.md` D-39).
 
 ### 1.2 Left out (candidates)
 
 From the game's cast, these are not included in v1: Honda/Tristan (no distinctive Battle City
-deck), Strings (a puppet that plays Slifer, which Yami Yugi already
-uses), Lumis & Umbra (a tag team, not one duellist), Arkana (his ace is Dark Magician, already
-Yami Yugi's), Rare Hunter
+deck), Strings (a puppet that plays Slifer, which Yami Yugi already uses), Lumis & Umbra (a tag
+team, not one duellist), Arkana (his ace is Dark Magician, already Yami Yugi's), Rare Hunter
 (an all-Exodia deck; Sugoroku takes Exodia as his queen instead) and Jean-Claude Magnum
 (anime-original). Any of them can be added later as data.
 
@@ -72,20 +71,20 @@ are monsters or faceless groups, never named people.
 | Yami Bakura | Dark Necrofear | Earthbound Spirit | The Earl of Demise | Headless Knight | Morphing Jar |
 | Mai | Harpie's Pet Dragon | Harpie Lady Sisters | Cyber Harpie Lady | Harpie Queen | Harpie Lady |
 | Pegasus | Thousand-Eyes Restrict | Blue-Eyes Toon Dragon | Toon Mermaid | Toon Summoned Skull | Illusionist Faceless Mage |
-| Anzu *(to confirm)* | Dunames Dark Witch | Shining Friendship | Magician of Faith | Spirit of the Harp | Happy Lover |
+| Anzu | Dunames Dark Witch | Shining Friendship | Magician of Faith | Spirit of the Harp | Happy Lover |
 | Ishizu | Exodia Necross | Mudora | Kelbek | Keldo | Agido |
 | Mokuba | Blue-Eyes Ultimate Dragon | Cyber-Stein | Man-Eating Plant | Kanan the Swordmistress | Krokodilus |
 | Sugoroku | Exodia the Forbidden One | Summoned Skull | Curse of Dragon | Celtic Guardian | Beaver Warrior |
-| Odion *(to confirm)* | Mystical Beast of Serket | Embodiment of Apophis | Dark Jeroid | Mystical Knight of Jackal | Dummy Golem |
+| Odion | Mystical Beast of Serket | Embodiment of Apophis | Dark Jeroid | Mystical Knight of Jackal | Dummy Golem |
 | Weevil | Perfectly Ultimate Great Moth | Insect Queen | Great Moth | Killer Needle | Petit Moth |
 | Rex Raptor | Two-Headed King Rex | Serpent Night Dragon | Sword Arm of Dragon | Megazowler | Uraby |
 | Bandit Keith | Barrel Dragon | Blowback Dragon | Slot Machine | Launcher Spider | Robotic Knight |
 | Mako Tsunami | The Legendary Fisherman | Fortress Whale | Kairyu-Shin | Fiend Kraken | Jellyfish |
 | Bonz | Dragon Zombie | Clown Zombie | Armored Zombie | Ryu-Kishin | Skull Servant |
-| Espa Roba *(to confirm)* | Jinzo | Steel Scorpion | Thunder Kid | Swordsman from a Distant Land | Zone Eater |
+| Espa Roba | Jinzo | Steel Scorpion | Thunder Kid | Swordsman from a Distant Land | Zone Eater |
 
 ¹ Marik's pawns stay the hooded Ghouls (a faceless group, so a character image rather than a
-card). The card alternative is Revival Jam. See `decisions.md` O-3.
+card). Approved by the owner (`decisions.md` D-40).
 
 Where the rosters come from, for the less obvious ones:
 

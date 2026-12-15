@@ -168,15 +168,13 @@ If something isn't covered by the documents and would change the architecture, a
 
 **Implements:** FR-37 (rules), FR-38; 02 §5 (types), §6 (schema 2), §9; `04-duellists.md`; D-32, D-34, D-37
 
-Start only after the owner has answered O-1 … O-3 in `decisions.md`.
-
 1. `public/duellists/roster.json` with every duellist and piece from `04-duellists.md`, each with its `source`.
 2. `scripts/fetch-art.mjs` (throttled, skips existing files), then run it and commit the images.
 3. `core/duellists.ts`: types, validation, popularity order, Random resolution (seeded `random()`).
 4. Session, storage (schema 2), labels, outcome headlines and PGN names use the resolved duellists. The game screen loads art for the two duellists in play.
 
 **Acceptance criteria**
-- Unit: the roster file is valid, has 17 duellists with unique ids and popularity values, and every piece's `file` exists in `public/duellists/`.
+- Unit: the roster file is valid, has 18 duellists with unique ids and popularity values, and every piece's `file` exists in `public/duellists/`.
 - Unit: Random never returns the other side's duellist; with both sides Random the two differ; results are deterministic for a seed.
 - Unit: a version-1 save is discarded; a version-2 save round-trips with its duellists.
 - e2e: a Kaiba vs Mai game (local) shows Kaiba's six images on White and Mai's on Black, labels "Kaiba" / "Mai", headline "Kaiba wins" after Black resigns, and PGN `[White "Kaiba"]`.
@@ -191,8 +189,8 @@ Start only after the owner has answered O-1 … O-3 in `decisions.md`.
 **Acceptance criteria**
 - Both setup screens show two duellist pickers (computer: **You play as** / **Opponent**; local: **White** / **Black**), defaulting to Yami Yugi and Marik on a first visit, and remembered after a reload.
 - Each picker shows a portrait and the name; Random shows the Random picture and is first.
-- The arrows and a sideways swipe step through Random, then the 17 duellists in popularity order, wrapping at both ends; Left/Right keys do the same when focused.
-- Tapping the portrait opens the grid with all 18 options in the same order; tapping Mai selects Mai and closes the grid; tapping outside closes it without a change.
+- The arrows and a sideways swipe step through Random, then the 18 duellists in popularity order, wrapping at both ends; Left/Right keys do the same when focused.
+- Tapping the portrait opens the grid with all 19 options in the same order; tapping Mai selects Mai and closes the grid; tapping outside closes it without a change.
 - With Random for both sides and a fixed seed, the game starts with two different duellists, shown on the game screen; Rematch draws again.
 - The colour selector reads **White**, **Random**, **Black**.
 - At 360×640 the pickers fit without horizontal scrolling, and every arrow, portrait and grid item is at least 44×44 px.
