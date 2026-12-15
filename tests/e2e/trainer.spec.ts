@@ -25,6 +25,7 @@ test('the trainer is off by default and loads the book only when turned on', asy
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
   await expect(panel(page).locator('.opening__name')).toHaveText("King's Pawn Game");
   await expect(panel(page).locator('.opening__body')).toContainText('1. e4:');
+  await expect(panel(page).locator('.opening__body')).not.toContainText('A book move in');
   expect(bookRequests).toHaveLength(1);
 });
 
@@ -138,4 +139,30 @@ test.describe('small phone', () => {
       expect(target.height).toBeGreaterThanOrEqual(44);
     }
   });
+});
+
+test("the Najdorf's 5...a6 shows its own note, and book moves have notes", async ({ page }) => {
+  await startLocalGame(page, { orientation: 'Face-to-face' });
+  await page.locator('.actions [data-action="trainer"]').click();
+  await page.evaluate(() => {
+    const moves = ['e2e4', 'c7c5', 'g1f3', 'd7d6', 'd2d4', 'c5d4', 'f3d4', 'g8f6', 'b1c3', 'a7a6'];
+    for (const move of moves) window.__mc?.session?.submitHumanMove(move);
+  });
+  await expect(panel(page).locator('.opening__eco')).toContainText('B90');
+  await expect(panel(page).locator('.opening__name')).toHaveText(
+    'Sicilian Defense: Najdorf Variation',
+  );
+  const body = panel(page).locator('.opening__body');
+  await expect(body).toContainText('5\u2026a6:');
+  await expect(body).not.toContainText('A book move in');
+
+  await panel(page).locator('[data-action="opening-details"]').click();
+  await expect(page.locator('.dialog--opening')).toContainText('About this opening');
+  await page.locator('.dialog--opening [data-action="close"]').click();
+
+  await panel(page).locator('[data-action="book-moves"]').click();
+  await expect(page.locator('.dialog--book-moves .book-moves__note').first()).not.toHaveText(
+    'No note yet.',
+  );
+  await expect(page.locator('.dialog--book-moves')).not.toContainText('No note yet.');
 });
