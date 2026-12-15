@@ -1,0 +1,8 @@
+{
+  "1. Nf3 Nh6": "Develops the knight to the rim, keeping the f-pawn free to advance. It controls f5 and g4 but does nothing for the centre, so White can claim it freely.",
+  "1. Nf3 Na6": "Develops the knight to the edge, heading for c5 or c7. It is an unusual, slow move that cedes the centre to White.",
+  "1. Nf3 Nh6 2. d4": "Takes the centre, using the extra time from Black's odd knight move. White aims for a normal, space-gaining setup.",
+  "1. Nf3 Na6 2. e4": "Takes the centre with a pawn. White uses the time Black spent on the rim to build a strong central position.",
+  "1. Nf3 Nh6 2. d4 g6": "Prepares ...Bg7, where the bishop eyes d4. The h6 knight can later go to f5 to add pressure on d4.",
+  "1. Nf3 Na6 2. e4 c5": "Strikes at d4 Sicilian-style. The knight on a6 can later come to c7 to support ...d5 or ...b5."
+}
