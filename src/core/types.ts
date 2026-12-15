@@ -44,7 +44,7 @@ export interface Outcome {
 
 export interface GameConfig {
   mode: Mode;
-  timeControl: TimeControl;
+  timeControl: ClockSetting;
   computer?: { rank: RankId; humanColor: Color; colourChoice: ColourChoice };
   local?: { orientation: Orientation };
 }

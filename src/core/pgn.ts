@@ -74,7 +74,9 @@ export function buildPgn(input: PgnInput): string {
     ['Result', result],
     [
       'TimeControl',
-      `${config.timeControl.baseMinutes * 60}+${config.timeControl.incrementSeconds}`,
+      config.timeControl === 'unlimited'
+        ? '-'
+        : `${config.timeControl.baseMinutes * 60}+${config.timeControl.incrementSeconds}`,
     ],
     ['Termination', termination(input.outcome)],
   ];

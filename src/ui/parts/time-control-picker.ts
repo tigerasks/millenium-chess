@@ -1,5 +1,6 @@
 import {
   BASE_MINUTES_RANGE,
+  DEFAULT_TIME_CONTROL,
   INCREMENT_SECONDS_RANGE,
   TIME_PRESETS,
   clampBaseMinutes,
@@ -8,24 +9,27 @@ import {
   sameTimeControl,
   timeControlLabel,
 } from '../../core/time-control';
-import type { TimeControl } from '../../core/types';
+import type { ClockSetting, TimeControl } from '../../core/types';
 
 let pickerId = 0;
 
-/** FR-4: preset chips plus Custom, which reveals minute and increment inputs. */
+/** FR-4: preset chips, Unlimited (FR-39), and Custom, which reveals minute and increment inputs. */
 export class TimeControlPicker {
   readonly element: HTMLElement;
   private value: TimeControl;
   private custom: boolean;
+  private unlimited: boolean;
   private readonly chips: HTMLButtonElement[] = [];
+  private readonly unlimitedChip: HTMLButtonElement;
   private readonly customChip: HTMLButtonElement;
   private readonly customFields: HTMLElement;
   private readonly baseInput: HTMLInputElement;
   private readonly incInput: HTMLInputElement;
 
-  constructor(initial: TimeControl) {
-    this.value = { ...initial };
-    this.custom = !isPreset(initial);
+  constructor(initial: ClockSetting) {
+    this.unlimited = initial === 'unlimited';
+    this.value = initial === 'unlimited' ? { ...DEFAULT_TIME_CONTROL } : { ...initial };
+    this.custom = !this.unlimited && !isPreset(this.value);
     const id = ++pickerId;
 
     this.element = document.createElement('fieldset');
@@ -40,6 +44,7 @@ export class TimeControlPicker {
     for (const preset of TIME_PRESETS) {
       const chip = this.chip(timeControlLabel(preset), () => {
         this.custom = false;
+        this.unlimited = false;
         this.value = { ...preset };
         this.render();
       });
@@ -47,8 +52,16 @@ export class TimeControlPicker {
       this.chips.push(chip);
       chips.append(chip);
     }
+    this.unlimitedChip = this.chip('Unlimited', () => {
+      this.custom = false;
+      this.unlimited = true;
+      this.render();
+    });
+    this.unlimitedChip.dataset['timeControl'] = 'unlimited';
+    chips.append(this.unlimitedChip);
     this.customChip = this.chip('Custom', () => {
       this.custom = true;
+      this.unlimited = false;
       this.syncInputs();
       this.render();
     });
@@ -71,7 +84,8 @@ export class TimeControlPicker {
   }
 
   /** The chosen time control, with custom inputs clamped. */
-  get timeControl(): TimeControl {
+  get timeControl(): ClockSetting {
+    if (this.unlimited) return 'unlimited';
     if (this.custom) this.commitInputs();
     return { ...this.value };
   }
@@ -121,9 +135,10 @@ export class TimeControlPicker {
 
   private render(): void {
     TIME_PRESETS.forEach((preset, i) => {
-      const selected = !this.custom && sameTimeControl(preset, this.value);
+      const selected = !this.custom && !this.unlimited && sameTimeControl(preset, this.value);
       this.chips[i]?.setAttribute('aria-pressed', String(selected));
     });
+    this.unlimitedChip.setAttribute('aria-pressed', String(this.unlimited));
     this.customChip.setAttribute('aria-pressed', String(this.custom));
     this.customFields.hidden = !this.custom;
   }

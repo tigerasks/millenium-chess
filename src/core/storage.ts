@@ -1,15 +1,15 @@
 import { Game } from './game';
 import { detectBoardOutcome } from './outcome';
 import { DEFAULT_RANK, isRankId } from './ranks';
-import { DEFAULT_TIME_CONTROL, isTimeControl } from './time-control';
+import { DEFAULT_TIME_CONTROL, isClockSetting } from './time-control';
 import type {
+  ClockSetting,
   ClockSnapshot,
   Color,
   ColourChoice,
   GameConfig,
   Orientation,
   RankId,
-  TimeControl,
   UciMove,
 } from './types';
 
@@ -24,8 +24,8 @@ export const PREFS_KEY = 'millennium-chess/v1/prefs';
 
 export interface Prefs {
   muted: boolean;
-  computerSetup: { rank: RankId; colourChoice: ColourChoice; timeControl: TimeControl };
-  localSetup: { orientation: Orientation; timeControl: TimeControl };
+  computerSetup: { rank: RankId; colourChoice: ColourChoice; timeControl: ClockSetting };
+  localSetup: { orientation: Orientation; timeControl: ClockSetting };
 }
 
 export function defaultPrefs(): Prefs {
@@ -86,6 +86,10 @@ export function removeKey(store: KeyValueStore, key: string): void {
   }
 }
 
+function copySetting(setting: ClockSetting): ClockSetting {
+  return setting === 'unlimited' ? setting : { ...setting };
+}
+
 /** Loads prefs, falling back to defaults field by field for anything missing or invalid. */
 export function loadPrefs(store: KeyValueStore): Prefs {
   const prefs = defaultPrefs();
@@ -100,16 +104,16 @@ export function loadPrefs(store: KeyValueStore): Prefs {
     if (isColourChoice(computer['colourChoice'])) {
       prefs.computerSetup.colourChoice = computer['colourChoice'];
     }
-    if (isTimeControl(computer['timeControl'])) {
-      prefs.computerSetup.timeControl = { ...computer['timeControl'] };
+    if (isClockSetting(computer['timeControl'])) {
+      prefs.computerSetup.timeControl = copySetting(computer['timeControl']);
     }
   }
 
   const local = data['localSetup'];
   if (isRecord(local)) {
     if (isOrientation(local['orientation'])) prefs.localSetup.orientation = local['orientation'];
-    if (isTimeControl(local['timeControl'])) {
-      prefs.localSetup.timeControl = { ...local['timeControl'] };
+    if (isClockSetting(local['timeControl'])) {
+      prefs.localSetup.timeControl = copySetting(local['timeControl']);
     }
   }
   return prefs;
@@ -160,7 +164,7 @@ function isColor(value: unknown): value is Color {
 }
 
 export function isGameConfig(value: unknown): value is GameConfig {
-  if (!isRecord(value) || !isTimeControl(value['timeControl'])) return false;
+  if (!isRecord(value) || !isClockSetting(value['timeControl'])) return false;
   if (value['mode'] === 'computer') {
     const computer = value['computer'];
     return (
