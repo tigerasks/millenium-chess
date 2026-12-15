@@ -388,14 +388,15 @@ export class GameSession {
     return true;
   }
 
-  /** FR-29: the game so far as PGN. */
-  exportPgn(date: Date): string {
+  /** FR-29: the game so far as PGN, with ECO/Opening tags when `opening` is given. */
+  exportPgn(date: Date, opening?: { eco: string; name: string } | null): string {
     return buildPgn({
       config: this.config,
       sans: this.game.history.map((m) => m.san),
       outcome: this.outcome,
       site: this.deps.site ?? '',
       names: this.deps.duellistNames,
+      opening,
       date,
     });
   }
