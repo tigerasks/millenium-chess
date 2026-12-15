@@ -1,0 +1,14 @@
+{
+  "1. e4 d6 2. d4 Nf6": "Develops while attacking e4, forcing White to defend it. Black keeps the choice between a Pirc set-up with ...g6 and a Philidor-style ...Nbd7 and ...e5.",
+  "1. e4 d6 2. d4 Nf6 3. f3": "Supports e4 with a pawn, building a solid centre in Sämisch style. It takes f3 from the knight but prepares Be3 and a possible kingside pawn storm.",
+  "1. e4 d6 2. d4 Nf6 3. Nc3 Nbd7": "Prepares ...e5 so that if White exchanges on e5, Black can recapture with the knight and keep the queens on. Black aims for a solid Philidor-type structure.",
+  "1. e4 d6 2. d4 Nf6 3. Nc3 Nbd7 4. f4": "Grabs space with a big pawn centre, threatening e5 to hit the knight on f6. White aims for a direct attack.",
+  "1. e4 d6 2. d4 Nf6 3. Nc3 Nbd7 4. g4": "An aggressive pawn thrust aiming for g5 to drive the knight from f6 and gain kingside space.",
+  "1. e4 d6 2. d4 Nf6 3. Nc3 Nbd7 4. f4 e5": "Strikes back at once in the centre, challenging White's pawns before they can roll forward. It is sharp, since lines may open around Black's king.",
+  "1. e4 d6 2. d4 Nf6 3. Nc3 Nbd7 4. f4 e5 5. Nf3": "Develops and adds pressure on e5, keeping the central tension. White hopes Black will have to release it with ...exd4.",
+  "1. e4 d6 2. d4 Nf6 3. Nc3 Nbd7 4. f4 e5 5. Nf3 exd4": "Exchanges in the centre, opening lines. Black lets White's queen recapture, hoping to gain time against it.",
+  "1. e4 d6 2. d4 Nf6 3. Nc3 Nbd7 4. f4 e5 5. Nf3 exd4 6. Qxd4": "Recaptures with the queen, centralising it. Black will try to harass it with ...c6, ...Nc5 or ...d5.",
+  "1. e4 d6 2. d4 Nf6 3. Nc3 Nbd7 4. f4 e5 5. Nf3 exd4 6. Qxd4 c6": "Prepares ...d5 to break in the centre and opens the a5–e1 diagonal for the queen. It also takes b5 and d5 from White's pieces.",
+  "1. e4 d6 2. d4 Nf6 3. Nc3 Nbd7 4. f4 e5 5. Nf3 exd4 6. Qxd4 c6 7. Bc4": "Aims at f7 and restrains ...d5, which would now be met with exd5. Black's ...b5 or ...d5 can hit the bishop, so White must keep an eye on these pawn advances.",
+  "1. e4 d6 2. d4 Nf6 3. Nc3 Nbd7 4. f4 e5 5. Nf3 exd4 6. Qxd4 c6 7. Bc4 d5": "A gambit: Black strikes in the centre to open lines while White's queen and king are exposed. Black hopes the activity is worth the pawn."
+}
