@@ -42,7 +42,7 @@ try {
     readFileSync(join(dataDir, 'lichess', `${l}.tsv`), 'utf8'),
   );
   const notes = { families: readJson(join(notesDir, 'families.json')), moves: readMoveNotes() };
-  const { book, report, edges } = compileBook(tsv, notes);
+  const { book, report, edges, families: allFamilies } = compileBook(tsv, notes);
 
   if (worklistMode) {
     const outDir = join(dataDir, 'worklist');
@@ -53,7 +53,7 @@ try {
       if (edge.path in notes.moves) continue;
       byFamily.set(edge.family, [...(byFamily.get(edge.family) ?? []), edge]);
     }
-    const families = new Set([...edges.map((e) => e.family)]);
+    const families = new Set(allFamilies);
     for (const family of families) {
       const todo = byFamily.get(family) ?? [];
       const needsFamilyNote = !(family in notes.families);

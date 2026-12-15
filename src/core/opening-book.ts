@@ -39,6 +39,8 @@ export interface CompiledBook {
   book: BookJson;
   report: CompileReport;
   edges: BookEdge[];
+  /** Every family in the dataset, in file order, including those owning no moves. */
+  families: string[];
 }
 
 /** "Sicilian Defense" → "sicilian-defense": the notes file name of a family. */
@@ -200,5 +202,6 @@ export function compileBook(tsvFiles: readonly string[], notes: OpeningNotes): C
     book: { version: 1, names, families: familyNotes, notes: noteTexts, positions: bookPositions },
     report,
     edges: bookEdges,
+    families: [...families],
   };
 }
