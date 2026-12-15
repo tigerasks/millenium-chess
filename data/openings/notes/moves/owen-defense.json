@@ -1,0 +1,22 @@
+{
+  "1. e4 b6": "Prepares ...Bb7 to attack e4 from the long diagonal instead of contesting the centre with pawns. It lets White build a big centre, which Black hopes to undermine later.",
+  "1. e4 b6 2. d4": "Takes the full centre, using the time Black spends on the fianchetto. White now has to keep e4 well protected against the coming ...Bb7.",
+  "1. e4 b6 2. d4 Ba6": "Puts the bishop on a6 to offer a trade of light-squared bishops. Black hopes to rid White of the bishop that would defend the light squares.",
+  "1. e4 b6 2. d4 c5": "A gambit that strikes at d4 straight away. If White takes on c5, Black hopes for quick development and play on the dark squares.",
+  "1. e4 b6 2. d4 Bb7": "Develops the bishop to the long diagonal, putting pressure on e4. Black aims to make White commit to defending the centre.",
+  "1. e4 f6 2. d4 b6": "An odd set-up that combines ...f6 and ...b6, hoping to use the pawns to restrain White's centre later. It does nothing for development or king safety.",
+  "1. e4 b6 2. d4 c5 3. dxc5": "Accepts the offered pawn and opens the d-file. White must accept that the c5-pawn will be awkward to keep, while Black hopes to recapture with ...bxc5 or use the time for ...Bb7 against e4.",
+  "1. e4 b6 2. d4 Bb7 3. Bd3": "Guards the e4-pawn that the fianchettoed bishop is attacking, keeping White's ideal pawn centre. The bishop also points towards h7, which matters if Black loosens the kingside with ...f5.",
+  "1. e4 b6 2. d4 Bb7 3. Bg5": "Develops the bishop actively, eyeing e7 and d8. White leaves e4 hanging as a gambit.",
+  "1. e4 b6 2. d4 Bb7 3. Nf3": "Develops naturally and leaves e4 en prise as a gambit. White hopes for quick development if Black takes.",
+  "1. e4 f6 2. d4 b6 3. c4": "Gains space and adds control of d5. White aims to exploit Black's slow set-up with a broad centre.",
+  "1. e4 b6 2. d4 Bb7 3. f3": "Supports e4 with a pawn, blunting the bishop on b7. It weakens the kingside slightly.",
+  "1. e4 b6 2. d4 c5 3. dxc5 Nc6": "Rather than recapture at once, Black develops and eyes d4 and e5. If White holds on with cxb6, then ...axb6 opens the a-file for the rook; otherwise ...bxc5 can come later with a pawn in the centre.",
+  "1. e4 b6 2. d4 Bb7 3. Bd3 f5": "A gambit that strikes at e4. Black hopes to open the long diagonal towards g2 if White takes on f5.",
+  "1. e4 f6 2. d4 b6 3. c4 Bb7": "Develops the bishop to the long diagonal, pressuring e4. Black aims to undermine White's centre.",
+  "1. e4 b6 2. d4 Bb7 3. f3 e5": "Strikes at d4, aiming to exploit the weakened dark squares. Black hopes for quick development.",
+  "1. e4 b6 2. d4 Bb7 3. Bd3 f5 4. exf5": "Takes the pawn, opening the e8–h5 diagonal towards Black's king. The g2 pawn is now exposed to the bishop on b7.",
+  "1. e4 b6 2. d4 Bb7 3. Bd3 f5 4. exf5 Bxg2": "Grabs the g2 pawn and attacks the rook on h1. It is greedy, because Black's king is now exposed to a check on h5.",
+  "1. e4 b6 2. d4 Bb7 3. Bd3 f5 4. exf5 Bxg2 5. Qh5+": "Black's dubious gambit has grabbed g2 and threatens the h1-rook, but the ...f5 advance opened the diagonal to e8. White ignores the rook and checks; after ...g6, fxg6 brings a violent attack on h7 and the black king.",
+  "1. e4 b6 2. d4 Bb7 3. Bd3 f5 4. exf5 Bxg2 5. Qh5+ g6": "Blocks the check with the pawn. The f5 pawn can now take on g6, opening lines towards h7 and the rook on h8."
+}
