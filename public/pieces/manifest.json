@@ -1,7 +1,7 @@
 {
   "wK": {
     "name": "Yami Yugi",
-    "file": "spirit-of-the-pharaoh.jpg"
+    "file": "yami-yugi.jpg"
   },
   "wQ": {
     "name": "Slifer the Sky Dragon",
@@ -25,7 +25,7 @@
   },
   "bK": {
     "name": "Marik",
-    "file": "gravekeepers-chief.jpg"
+    "file": "yami-marik.jpg"
   },
   "bQ": {
     "name": "The Winged Dragon of Ra",
@@ -45,6 +45,6 @@
   },
   "bP": {
     "name": "Ghoul",
-    "file": "gravekeepers-spy.jpg"
+    "file": "ghoul.jpg"
   }
 }
