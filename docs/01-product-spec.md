@@ -209,7 +209,7 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
     - `Termination` — `normal`, `time forfeit`, or `unterminated`
     - `ECO` and `Opening` — the code and full name of the last named opening the game reached (FR-42), e.g. `ECO "B90"`, `Opening "Sicilian Defense: Najdorf Variation"`. Omitted when the game never reached a named opening (or started from a test-hook position), or when the opening book can't be loaded (FR-44).
   - Player names: in local games, each side's duellist name (e.g. `Yami Yugi`, `Marik`). Vs Computer, the human is `Player` and the computer is `Computer (<Rank> <rating>)`, e.g. `Computer (Duelist 900)`.
-  - Delivery: where the browser can share files (the Web Share API), the device share sheet opens with the file. Otherwise the file downloads. A **Copy PGN** option is always offered as well.
+  - Delivery: **Download** saves the file (on every device; there is no share sheet). A **Copy PGN** option is always offered as well.
   - Filename: `millennium-chess-YYYYMMDD-HHMM.pgn` (local time).
 - **FR-30 Sound.**
   - Sounds play for: move, capture, check, castling, promotion, game end, and low time (FR-16).
