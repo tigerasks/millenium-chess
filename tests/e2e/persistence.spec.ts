@@ -100,20 +100,15 @@ test('a finished game is not resumable', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Resume game' })).toHaveCount(0);
 });
 
-test('New game on Home abandons the saved game', async ({ page }) => {
+test('Home offers only Resume game and the two ways to play', async ({ page }) => {
   await startLocalGame(page);
   await tapMoves(page, 'e2e4');
   await page.reload();
-  const abandon = page.getByRole('button', { name: 'New game', exact: true });
-  await abandon.click();
-  await page.locator('.dialog--abandon [data-action="cancel"]').click();
-  await expect(page.getByRole('button', { name: 'Resume game' })).toBeVisible();
-
-  await abandon.click();
-  await page.locator('.dialog--abandon [data-action="abandon"]').click();
-  await expect(page.getByRole('button', { name: 'Resume game' })).toHaveCount(0);
-  await expect(abandon).toHaveCount(0);
-  expect(await page.evaluate((key) => localStorage.getItem(key), GAME_KEY)).toBeNull();
+  await expect(page.locator('.home__menu button')).toHaveText([
+    'Resume game',
+    'Play vs Computer',
+    'Play a Friend',
+  ]);
 });
 
 test('a computer game that cannot resume can be abandoned', async ({ page }) => {
