@@ -5,13 +5,6 @@ import { startComputerGame, startLocalGame, tapMoves } from './helpers';
 test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
 
 test.beforeEach(async ({ page }) => {
-  // Desktop Chromium without file sharing: export falls back to a download.
-  await page.addInitScript(() => {
-    Object.defineProperty(Navigator.prototype, 'canShare', {
-      value: undefined,
-      configurable: true,
-    });
-  });
   await page.goto('./');
 });
 
