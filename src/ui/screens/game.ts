@@ -267,6 +267,17 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
         title: names[color],
         ...placementFor(color),
         items: [
+          // Face-to-face, Black's Undo lives here; White's is on the action bar (D-50).
+          ...(faceToFace && color === 'b'
+            ? [
+                {
+                  id: 'undo',
+                  label: 'Undo',
+                  disabled: !session.canUndo(),
+                  onSelect: () => session.undo(),
+                },
+              ]
+            : []),
           {
             id: 'resign',
             label: 'Resign',
@@ -420,12 +431,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
         );
       } else {
         const controls: HTMLElement[] = [];
-        // FR-27: the far player gets its own compact controls in face-to-face mode.
-        if (faceToFace && color === 'b') {
-          const undo = iconButton('undo', 'Undo', '\u21B6', () => session.undo());
-          (undo as HTMLButtonElement).disabled = !session.canUndo();
-          controls.push(undo);
-        }
+        // FR-27: each player's ⋯ menu (Resign, Offer draw; face-to-face, Black's Undo too).
         controls.push(
           iconButton('player-menu', `${names[color]} menu`, '\u22EF', () => openPlayerMenu(color)),
         );
