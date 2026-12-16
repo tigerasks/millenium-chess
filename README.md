@@ -88,7 +88,7 @@ For the owner to tick on real hardware:
 - [ ] Pass-and-play (the board turns after each move)
 - [ ] Locking the screen pauses the game
 - [ ] Reloading offers Resume game and restores the game paused
-- [ ] PGN export opens the share sheet
+- [ ] PGN export downloads the file (Download) and Copy PGN works
 - [ ] Sounds play after the first tap; mute is remembered
 
 ## Implementation notes
@@ -125,8 +125,7 @@ Choices made during the build that the documents left open:
 - **Engine.** Each computer player keeps one listener on the engine, so output from a search
   that was cancelled (undo, pause, new game) is discarded even if it arrives between moves.
 - **Engine failure** shows the FR-33 message with Play a Friend and a Close button.
-- **PGN sharing** uses the share sheet only where the browser accepts `.pgn` files; otherwise
-  the file downloads. Copy PGN is always offered.
+- **PGN export** always downloads the file; the share sheet was dropped at the owner's request.
 - **Test hooks.** Games started with the `loadPosition` hook can't be resumed after a reload:
   saves replay moves from the standard start position.
 
