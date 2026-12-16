@@ -57,10 +57,13 @@ Everything lives in `public/duellists/`:
 - `roster.json` lists the duellists in popularity order, their pieces' names and image files, and
   where each image came from (`source`).
 - `<duellist-id>/k.jpg … p.jpg` are the pieces (320×320) and `avatar.jpg` the 96×96 portrait.
+- `<duellist-id>/happy.png` and `upset.png` are the game-over portraits (192×192, transparent),
+  listed under `moods`, with their sources under `moodSources`.
 
 The images come from [Yugipedia](https://yugipedia.com/): for monsters the card's original
 (Japanese/OCG) artwork without the card frame, or Master Duel's artwork where Yugipedia has no
-original-artwork file; for duellists (and Marik's Ghouls) an anime still, cropped to the face.
+original-artwork file; for duellists (and Marik's Ghouls) an anime still, cropped to the face;
+for the game-over portraits, Duel Links' expression art (`<Name>-DULI-Expression-<n>.png`).
 
 **Changing a roster or an image:**
 
