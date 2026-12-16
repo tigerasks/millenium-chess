@@ -75,7 +75,7 @@ test('undo is disabled after the game ends', async ({ page }) => {
 test('pause hides the board and freezes the clocks', async ({ page }) => {
   await startLocalGame(page, { orientation: 'Face-to-face' });
   await tapMoves(page, 'e2e4');
-  await page.locator('.actions [data-action="pause"]').click();
+  await page.locator('.player__clock-controls [data-action="pause"]').first().click();
   await expect(page.locator('.dialog--pause')).toBeVisible();
   await expect(page.locator('.board')).toBeHidden();
   const before = (await sessionState(page)).clock;

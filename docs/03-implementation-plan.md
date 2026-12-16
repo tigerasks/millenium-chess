@@ -238,3 +238,14 @@ If something isn't covered by the documents and would change the architecture, a
 - e2e: after stepping back to 1. e4, playing 2. Nf3 keeps the panel on 1. e4; › then shows 1…c5, then 2. Nf3, and the panel follows the next move again.
 - e2e: undoing the move being viewed returns the panel to the latest move.
 - At 360×640 the arrows are at least 44×44 px and nothing scrolls sideways.
+
+## M16 — Capture animations
+
+**Implements:** FR-24 (pause beside the clocks), FR-45, FR-46; 02 §8.2, §8.8; D-49, D-50
+
+**Acceptance criteria**
+- e2e: a capture shows the battle with both pieces' art and names (e.g. 2. exd5 shows Kuriboh against Ghoul); it is gone after about 1.5 s; tapping it removes it at once.
+- e2e: with the ⚔ toggle off no battle appears; the choice survives a reload; with reduced motion emulated no battle appears.
+- e2e: each player area has a Pause button next to its clock, the action bar has none, and pausing from either works; face-to-face, Black's ⋯ menu offers Undo.
+- The board and clocks keep updating during the battle (the computer's reply arrives underneath).
+

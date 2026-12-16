@@ -27,6 +27,8 @@ export interface Prefs {
   muted: boolean;
   /** FR-40: the opening trainer panel is shown. */
   openingTrainer: boolean;
+  /** FR-46: captures play a short battle animation. */
+  captureAnimations: boolean;
   computerSetup: {
     rank: RankId;
     colourChoice: ColourChoice;
@@ -46,6 +48,7 @@ export function defaultPrefs(): Prefs {
   return {
     muted: false,
     openingTrainer: false,
+    captureAnimations: true,
     computerSetup: {
       rank: DEFAULT_RANK,
       colourChoice: 'w',
@@ -131,6 +134,9 @@ export function loadPrefs(store: KeyValueStore): Prefs {
 
   if (typeof data['muted'] === 'boolean') prefs.muted = data['muted'];
   if (typeof data['openingTrainer'] === 'boolean') prefs.openingTrainer = data['openingTrainer'];
+  if (typeof data['captureAnimations'] === 'boolean') {
+    prefs.captureAnimations = data['captureAnimations'];
+  }
 
   const computer = data['computerSetup'];
   if (isRecord(computer)) {

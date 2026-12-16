@@ -14,7 +14,7 @@ test('an unlimited game shows no clock and survives a reload', async ({ page }) 
   await expect(clock(page, 'b')).toHaveText('∞');
   await expect(clock(page, 'b')).not.toHaveClass(/player__clock--running/);
 
-  await page.locator('.actions [data-action="pause"]').click();
+  await page.locator('.player__clock-controls [data-action="pause"]').first().click();
   await page.locator('[data-action="resume"]').click();
   await page.locator('.actions [data-action="undo"]').click();
   await expect(page.locator('.moves__san')).toHaveCount(0);

@@ -169,7 +169,7 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
   - **Clocks:** both clocks go back to the values they showed when the restored position was reached. If the restored position is the starting position, no clock runs. Otherwise the side to move's clock runs (unless the game is paused).
   - Any pending draw offer is withdrawn.
 - **FR-24 Pause.**
-  - A **Pause** button freezes both clocks, cancels any computer search, disables input, and covers the board with an overlay so the position can't be studied for free. The overlay has a **Resume** button.
+  - A **Pause** button next to each player's clock (in both player areas, in every mode) freezes both clocks, cancels any computer search, disables input, and covers the board with an overlay so the position can't be studied for free. The overlay has a **Resume** button.
   - The game pauses automatically when the page becomes hidden (screen locked, tab switched, app backgrounded).
   - On resume, the side to move's clock continues. If the computer is to move, it starts a fresh search.
 - **FR-25 Persistence.**
@@ -289,3 +289,15 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
 - **FR-44 Opening data loading.**
   - The book loads only when the trainer is first turned on, or when the PGN export dialog opens (for the `ECO`/`Opening` tags, FR-29); it never delays starting the app or a game, and is loaded at most once per visit.
   - While loading, the panel shows "Loading openings…". If loading fails, it shows "The opening book couldn't load." and the game is unaffected; toggling the trainer off and on retries.
+
+### Capture animations
+
+- **FR-45 Capture animation.**
+  - When a piece is captured (including en passant and capturing while promoting), a short battle plays over the board, in the spirit of the GBA *Sacred Cards* duels: the capturing piece's art and the captured piece's art slide in from opposite sides with their names; the attacker lunges, there is an impact flash and shake, and the captured piece shatters and fades. About 1.4 s in all.
+  - The move has already been made: the game, the clocks and the computer carry on underneath. Tapping the animation skips it; a new capture replaces one still playing.
+  - Face-to-face, the battle faces the player to move, like the pieces (FR-27).
+  - Pieces without art fall back to their placeholder tokens, which shrink and fade instead of shattering.
+- **FR-46 Animation toggle.**
+  - A **⚔** button in the action bar turns capture animations on or off at any time; the choice is remembered. On by default.
+  - With `prefers-reduced-motion` set, capture animations never play.
+

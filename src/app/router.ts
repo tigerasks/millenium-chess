@@ -15,7 +15,12 @@ import type { Color, GameConfig } from '../core/types';
 import type { EngineClient } from '../engine/worker-client';
 import { DuellistArt } from '../ui/board/art';
 import { showDialog, type DialogAction } from '../ui/parts/dialogs';
-import { mount as mountGame, type SoundControl, type TrainerControl } from '../ui/screens/game';
+import {
+  mount as mountGame,
+  type SoundControl,
+  type TrainerControl,
+  type AnimationsControl,
+} from '../ui/screens/game';
 import { mount as mountHome } from '../ui/screens/home';
 import { mount as mountSetupComputer } from '../ui/screens/setup-computer';
 import { mount as mountSetupLocal } from '../ui/screens/setup-local';
@@ -51,6 +56,7 @@ export class App {
   private engine: EngineClient | null = null;
   private readonly soundControl: SoundControl;
   private readonly trainerControl: TrainerControl;
+  private readonly animationsControl: AnimationsControl;
   screen: ScreenName = 'home';
 
   constructor(private readonly deps: AppDeps) {
@@ -75,6 +81,12 @@ export class App {
       },
       setEnabled: (enabled) => this.updatePrefs({ ...this.prefs, openingTrainer: enabled }),
       loader,
+    };
+    this.animationsControl = {
+      get enabled() {
+        return currentPrefs().captureAnimations;
+      },
+      setEnabled: (enabled) => this.updatePrefs({ ...this.prefs, captureAnimations: enabled }),
     };
   }
 
@@ -324,6 +336,7 @@ export class App {
         names,
         sound: this.soundControl,
         trainer: this.trainerControl,
+        animations: this.animationsControl,
         onRematch: () => {
           const choices = config.duellistChoices;
           if (computer) {

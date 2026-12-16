@@ -54,6 +54,8 @@ This is the source of truth for what's settled and why. The details live in the 
 | D-46 | PGN exports carry `ECO` and `Opening` tags for the last named opening reached, whether or not the trainer is on; export loads the book if needed and omits the tags if it can't | Owner's choice | FR-29, FR-44 |
 | D-47 | The opening panel can step back and forward through the explanations of moves already played; once stepped back it stays put while the game continues | Owner's request (16 Dec 2026): a quick reply shouldn't stop a player reading the note on their own move | FR-41, 02 §8.7 |
 | D-48 | PGN export: the save button reads **Download** and always downloads the file; the share sheet is dropped. Amends D-16 | Owner's request (16 Dec 2026) | FR-29 |
+| D-49 | Capture animations: a short Sacred Cards-style battle over the board for every capture; non-blocking, skippable, toggleable (remembered, on by default), never with reduced motion | Owner's request (16 Dec 2026) | FR-45, FR-46, 02 §8.8 |
+| D-50 | Pause moves next to each player's clock; its action-bar slot goes to the animation toggle. In face-to-face, Black's Undo moves into Black's ⋯ menu so Black's name still fits | Owner's suggestion (16 Dec 2026) | FR-24, FR-27, 02 §8.2 |
 
 ## Open questions
 

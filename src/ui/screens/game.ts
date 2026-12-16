@@ -23,6 +23,7 @@ import {
 import { MoveList } from '../parts/move-list';
 import { describeOutcome, sideNames } from '../parts/outcome-text';
 import { showExportDialog } from '../parts/pgn-export';
+import { CaptureBattle } from '../parts/capture-battle';
 import { OpeningPanel } from '../parts/opening-panel';
 import { PlayerArea } from '../parts/player-area';
 
@@ -40,9 +41,16 @@ export interface GameScreenDeps {
   names?: Record<Color, string>;
   sound?: SoundControl;
   trainer?: TrainerControl;
+  animations?: AnimationsControl;
   onRematch: () => void;
   onNewGame: () => void;
   onHome: () => void;
+}
+
+/** The remembered on/off choice for capture animations (FR-46). */
+export interface AnimationsControl {
+  readonly enabled: boolean;
+  setEnabled(enabled: boolean): void;
 }
 
 /** The opening trainer's remembered on/off choice and its book (FR-40, FR-44). */
@@ -117,6 +125,14 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     areas.b.setUnlimited();
   }
 
+  // FR-24: a Pause button next to each player's clock.
+  const pauseButtons = {} as Record<Color, HTMLButtonElement>;
+  for (const color of ['w', 'b'] as const) {
+    const button = iconButton('pause', 'Pause', '\u275A\u275A', () => session.pause());
+    pauseButtons[color] = button as HTMLButtonElement;
+    areas[color].clockControls.append(button);
+  }
+
   const topSlot = document.createElement('div');
   topSlot.className = 'game__slot game__slot--top';
   const bottomSlot = document.createElement('div');
@@ -133,7 +149,16 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     ...(computer
       ? [{ id: 'flip', label: 'Flip board', icon: '\u21C5', onClick: () => session.flip() }]
       : []),
-    { id: 'pause', label: 'Pause', icon: '\u275A\u275A', onClick: () => session.pause() },
+    ...(deps.animations
+      ? [
+          {
+            id: 'animations',
+            label: 'Capture animations',
+            icon: '\u2694',
+            onClick: () => toggleAnimations(),
+          },
+        ]
+      : []),
     { id: 'sound', label: 'Sound', icon: '\u266A', onClick: () => toggleMute() },
     ...(deps.trainer
       ? [
@@ -260,6 +285,17 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
         title: names[color],
         ...placementFor(color),
         items: [
+          // Face-to-face, Black's Undo lives here; White's is on the action bar (D-50).
+          ...(faceToFace && color === 'b'
+            ? [
+                {
+                  id: 'undo',
+                  label: 'Undo',
+                  disabled: !session.canUndo(),
+                  onSelect: () => session.undo(),
+                },
+              ]
+            : []),
           {
             id: 'resign',
             label: 'Resign',
@@ -310,6 +346,16 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
         ...(ready ? { ready } : {}),
       }),
     );
+  }
+
+  // --- Capture animations (FR-45, FR-46) ---
+  const battle = new CaptureBattle(boardWrap, art);
+
+  function toggleAnimations(): void {
+    if (!deps.animations) return;
+    deps.animations.setEnabled(!deps.animations.enabled);
+    if (!deps.animations.enabled) battle.stop();
+    render(session.state);
   }
 
   // --- Opening trainer (FR-40 … FR-44) ---
@@ -413,15 +459,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
         );
       } else {
         const controls: HTMLElement[] = [];
-        // FR-27: the far player gets its own compact controls in face-to-face mode.
-        if (faceToFace && color === 'b') {
-          const undo = iconButton('undo', 'Undo', '\u21B6', () => session.undo());
-          (undo as HTMLButtonElement).disabled = !session.canUndo();
-          const pause = iconButton('pause', 'Pause', '\u275A\u275A', () => session.pause());
-          (pause as HTMLButtonElement).disabled = !session.canPause();
-          // Mute is device-wide, so it stays on the main action bar only.
-          controls.push(undo, pause);
-        }
+        // FR-27: each player's ⋯ menu (Resign, Offer draw; face-to-face, Black's Undo too).
         controls.push(
           iconButton('player-menu', `${names[color]} menu`, '\u22EF', () => openPlayerMenu(color)),
         );
@@ -474,7 +512,13 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     renderPlayers(state);
     renderExtras(state);
     actionBar.setDisabled('undo', !session.canUndo());
-    actionBar.setDisabled('pause', !session.canPause());
+    for (const button of Object.values(pauseButtons)) button.disabled = !session.canPause();
+    const animationsOn = deps.animations?.enabled ?? false;
+    actionBar.setPressed(
+      'animations',
+      animationsOn,
+      animationsOn ? 'Capture animations on' : 'Capture animations off',
+    );
     actionBar.setPressed('sound', !isMuted(), isMuted() ? 'Sound off' : 'Sound on');
     renderPause(state);
     moveList.update(state.history);
@@ -595,6 +639,14 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     session.on('move', (move) => {
       const event = soundForMove(move);
       if (event) deps.sound?.play(event);
+      // FR-45: a short battle for every capture, unless turned off or motion is reduced.
+      if (move.isCapture && deps.animations?.enabled && !prefersReducedMotion()) {
+        battle.play(
+          { color: move.color, type: move.piece },
+          { color: opposite(move.color), type: move.captured ?? 'p' },
+          faceToFace && session.state.turn === 'b',
+        );
+      }
     }),
     session.on('gameOver', () => deps.sound?.play('gameEnd')),
     session.on('lowTime', () => deps.sound?.play('lowTime')),
@@ -613,6 +665,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   if (initialOutcome) showGameOver(initialOutcome);
 
   return () => {
+    battle.stop();
     panel?.dispose();
     for (const off of unsubscribers) off();
     document.removeEventListener('visibilitychange', pauseIfHidden);

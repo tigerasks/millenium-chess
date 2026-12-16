@@ -209,6 +209,7 @@ Everything is kept in `localStorage`. Wrap every access in try/catch; if storage
 interface Prefs {
   muted: boolean;
   openingTrainer: boolean;                               // FR-40; default false
+  captureAnimations: boolean;                            // FR-46; default true
   computerSetup: {
     rank: RankId; colourChoice: ColourChoice; timeControl: ClockSetting;
     you: DuellistChoice; opponent: DuellistChoice;        // defaults 'yami-yugi', 'marik'
@@ -307,7 +308,7 @@ These are starting values for later tuning; ratings for ranks 1–5 are approxim
 3. The bottom player's area.
 4. The opening panel (FR-41), only while the trainer is on: heading plus up to three lines.
 5. The move list: one line that scrolls sideways.
-6. The action bar: Undo, Flip (computer mode only), Pause, Sound on/off, Opening trainer on/off, Menu (⋯).
+6. The action bar: Undo, Flip (computer mode only), Capture animations on/off (⚔), Sound on/off, Opening trainer on/off, Menu (⋯). Pause sits next to each clock in the player areas (FR-24).
 
 The ⋯ menu holds: Resign, Offer draw (local only), Export PGN, New game, Home.
 
@@ -316,7 +317,7 @@ Size the board with `min(100vw - 16px, 100dvh - <sum of the other rows>)`. The o
 **Wide landscape** (FR-31): the board is on the left; the right-hand panel stacks the opponent area, opening panel (when on, full text, no truncation), move list, bottom area and action bar.
 
 **Face-to-face** (FR-27):
-- The top player area becomes a full rotated mirror of the bottom one, including its own compact action bar (Undo, Pause, Sound, ⋯ with Resign/Offer draw for Black).
+- The top player area is rotated for Black: its own Pause next to the clock and a ⋯ menu with Undo, Resign and Offer draw for Black (Sound and the other toggles stay on the shared action bar).
 - The move list is shown only under the bottom area.
 - The board doesn't turn. On Black's turn the board gets `board--pieces-flipped`, which turns every piece token's body `rotate: 180deg` (400 ms transition), after the move animation, as in pass-and-play.
 
@@ -383,6 +384,13 @@ Size the board with `min(100vw - 16px, 100dvh - <sum of the other rows>)`. The o
 - Browsing (FR-41): the game screen keeps the viewed ply, or `null` to follow the latest, and passes `describe(movesUci.slice(0, ply))` to the panel; ‹/› are 44×44 px icon buttons (`aria-label` "Previous explanation" / "Next explanation") either side of the summary, disabled at the ends.
 - **Book moves (n)** is a 44 px text button at the panel's foot; it opens `showDialog` (with the face-to-face placement of the player to move) listing the moves. Nothing about the moves is rendered until it is tapped.
 - Face-to-face: the panel gets the same 180° turn as the pieces while Black is to move (`board--pieces-flipped` state, FR-27).
+
+### 8.8 Capture animation (`parts/capture-battle.ts`, FR-45)
+
+- A `.battle` overlay inside `.game__board` (above the pieces, outside the rotating board, so it is always upright on screen; turned 180° in face-to-face on Black's turn). Tapping it removes it.
+- Two cards (40 % of the board each) with the pieces' art in their gold/bronze rings and their names; the attacker enters from the left, the defender from the right.
+- One 1,400 ms CSS timeline: slide-in (0–20 %), lunge (25–40 %), impact flash and shake (40–50 %), the defender split into four quarter fragments that fly apart and fade (50–85 %), overlay fade-out (85–100 %). Transform and opacity only.
+- Triggered from the session's `move` event when `isCapture` is set, animations are on and reduced motion is off. It never touches game state.
 
 ## 9. Duellist art pipeline
 

@@ -17,6 +17,8 @@ export class PlayerArea {
   readonly element: HTMLElement;
   /** Slot for per-player controls (menus, draw-offer answers) added by the screen. */
   readonly extra: HTMLElement;
+  /** Slot right before the clock, for the Pause button (FR-24). */
+  readonly clockControls: HTMLElement;
   private readonly labelEl: HTMLElement;
   private readonly capturedEl: HTMLElement;
   private readonly leadEl: HTMLElement;
@@ -65,7 +67,10 @@ export class PlayerArea {
     this.clockEl.setAttribute('role', 'timer');
     this.clockEl.dataset['clock'] = color;
 
-    this.element.append(avatar, info, this.extra, this.clockEl);
+    this.clockControls = document.createElement('div');
+    this.clockControls.className = 'player__clock-controls';
+
+    this.element.append(avatar, info, this.extra, this.clockControls, this.clockEl);
     this.setLabel(label);
   }
 
