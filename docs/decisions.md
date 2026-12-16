@@ -57,6 +57,7 @@ This is the source of truth for what's settled and why. The details live in the 
 | D-49 | Capture animations: a short Sacred Cards-style battle over the board for every capture; non-blocking, skippable, toggleable (remembered, on by default), never with reduced motion | Owner's request (16 Dec 2026) | FR-45, FR-46, 02 §8.8 |
 | D-50 | Pause moves next to each player's clock; its action-bar slot goes to the animation toggle. In face-to-face, Black's Undo moves into Black's ⋯ menu so Black's name still fits | Owner's suggestion (16 Dec 2026) | FR-24, FR-27, 02 §8.2 |
 | D-51 | Game-over portraits: each duellist shown happy (winner) or unhappy (loser, and both after a draw), from the Duel Links expression art for one consistent style | Owner's request (16 Dec 2026); Duel Links has expression sets for all 18 duellists, anime stills don't | FR-20, 02 §8.9 |
+| D-52 | Home shows only **Resume game** (when a game is saved), **Play vs Computer** and **Play a Friend**; the **New game** link is dropped, since starting a game already asks before discarding the saved one (FR-6). Supersedes D-31 | Owner's request (17 Dec 2026) | FR-1 |
 
 ## Open questions
 
