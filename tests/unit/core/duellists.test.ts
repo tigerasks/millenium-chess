@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
@@ -44,6 +44,18 @@ describe('shipped roster', () => {
     }
   });
 
+  it('gives every duellist both game-over portraits (FR-20)', () => {
+    for (const duellist of duellists) {
+      expect(duellist.moods, duellist.id).toEqual({
+        happy: `${duellist.id}/happy.png`,
+        upset: `${duellist.id}/upset.png`,
+      });
+      for (const file of Object.values(duellist.moods ?? {})) {
+        expect(existsSync(resolve(ROSTER_FILE, '..', file)), file).toBe(true);
+      }
+    }
+  });
+
   it('keeps the default match intact', () => {
     const marik = duellists.find((d) => d.id === 'marik');
     expect(marik?.pieces.q.name).toBe('The Winged Dragon of Ra');
@@ -81,6 +93,18 @@ describe('parseRoster', () => {
     bad.pieces['q'] = { name: 'q', file: '../escape.png' } as never;
     const parsed = parseRoster({ duellists: [bad, entry('d', 2)] });
     expect(parsed.duellists[0]?.pieces.q.file).toBeNull();
+  });
+
+  it('keeps both mood portraits or neither', () => {
+    const withMoods = { ...entry('e', 1), moods: { happy: 'e/happy.png', upset: 'e/upset.png' } };
+    const halfMoods = { ...entry('f', 2), moods: { happy: 'f/happy.png' } };
+    const unsafe = { ...entry('g', 3), moods: { happy: '../x.png', upset: 'g/upset.png' } };
+    const parsed = parseRoster({ duellists: [withMoods, halfMoods, unsafe] });
+    expect(parsed.duellists.map((d) => d.moods)).toEqual([
+      { happy: 'e/happy.png', upset: 'e/upset.png' },
+      null,
+      null,
+    ]);
   });
 
   it('falls back to the default match when the data is unusable', () => {

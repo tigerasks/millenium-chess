@@ -19,6 +19,7 @@ const USER_AGENT = 'millennium-chess-asset-fetch/1.0 (personal fan project)';
 const PAUSE_MS = 1500;
 const PIECE_SIZE = 320;
 const AVATAR_SIZE = 96;
+const PORTRAIT_SIZE = 192;
 
 const args = process.argv.slice(2);
 const force = args.includes('--force');
@@ -67,8 +68,11 @@ function dimensions(file) {
   return { width, height };
 }
 
-/** Crops a square (given, or centred) and writes a JPEG of `size`×`size`. */
-function render(source, target, size, crop) {
+/**
+ * Crops a square (given, or centred) and writes a `size`×`size` image: JPEG, or PNG (which keeps
+ * the transparency of the game-over portraits, FR-20).
+ */
+function render(source, target, size, crop, format = 'jpeg') {
   const { width, height } = dimensions(source);
   const side = crop?.size ?? Math.min(width, height);
   const x = crop?.x ?? Math.floor((width - side) / 2);
@@ -98,10 +102,8 @@ function render(source, target, size, crop) {
     [
       '-s',
       'format',
-      'jpeg',
-      '-s',
-      'formatOptions',
-      '85',
+      format,
+      ...(format === 'jpeg' ? ['-s', 'formatOptions', '85'] : []),
       '-z',
       String(size),
       String(size),
@@ -121,6 +123,13 @@ for (const duellist of roster.duellists) {
     if (!piece.file || !piece.source?.file) continue;
     jobs.push({ duellist, type, piece, target: join(outDir, piece.file) });
   }
+  // FR-20: the game-over portraits, listed under `moodSources`.
+  for (const [mood, source] of Object.entries(duellist.moodSources ?? {})) {
+    const file = duellist.moods?.[mood];
+    if (!file) continue;
+    const piece = { name: `${mood} portrait`, source };
+    jobs.push({ duellist, type: mood, piece, target: join(outDir, file), portrait: true });
+  }
 }
 const todo = jobs.filter((job) => force || !existsSync(job.target));
 mkdirSync(cacheDir, { recursive: true });
@@ -128,7 +137,7 @@ const missing = todo.map((j) => j.piece.source.file).filter((f) => !existsSync(j
 const urls = missing.length > 0 ? await resolveUrls(missing) : new Map();
 
 let failures = 0;
-for (const { duellist, type, piece, target } of todo) {
+for (const { duellist, type, piece, target, portrait } of todo) {
   const cached = join(cacheDir, piece.source.file);
   try {
     if (!existsSync(cached)) {
@@ -137,7 +146,8 @@ for (const { duellist, type, piece, target } of todo) {
       writeFileSync(cached, Buffer.from(await (await get(url)).arrayBuffer()));
       await sleep(PAUSE_MS);
     }
-    render(cached, target, PIECE_SIZE, piece.source.crop);
+    if (portrait) render(cached, target, PORTRAIT_SIZE, piece.source.crop, 'png');
+    else render(cached, target, PIECE_SIZE, piece.source.crop);
     if (type === 'k' && duellist.avatar) {
       render(target, join(outDir, duellist.avatar), AVATAR_SIZE);
     }

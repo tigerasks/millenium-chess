@@ -24,6 +24,7 @@ import { MoveList } from '../parts/move-list';
 import { describeOutcome, sideNames } from '../parts/outcome-text';
 import { showExportDialog } from '../parts/pgn-export';
 import { CaptureBattle } from '../parts/capture-battle';
+import { addGameOverPortraits } from '../parts/game-over-portraits';
 import { OpeningPanel } from '../parts/opening-panel';
 import { PlayerArea } from '../parts/player-area';
 
@@ -615,6 +616,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
         showBanner();
       }),
     });
+    addGameOverPortraits(gameOverDialog.element, outcome, art, names, faceToFace);
   }
 
   function showBanner(): void {
