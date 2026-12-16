@@ -276,6 +276,7 @@
 
 .game__slot {
   height: var(--area-h);
+  container-type: inline-size;
 }
 
 .player--rotated {
@@ -1207,8 +1208,9 @@
   }
 }
 
-/* Narrow phones: Pause beside the clock (D-50) leaves less room for the name. */
-@media (max-width: 400px) {
+/* Narrow player rows (phones, the landscape side panel): Pause beside the clock (D-50) leaves
+   less room for the name. */
+@container (max-width: 400px) {
   .player {
     gap: 4px;
     padding: 6px;
@@ -1304,5 +1306,23 @@
 @media (max-height: 700px) {
   .portrait {
     --portrait: 72px;
+  }
+}
+
+/* Very narrow rows (a phone held sideways): the avatar repeats the king on the board, so the
+   name gets its room. */
+@container (max-width: 340px) {
+  .player__avatar {
+    display: none;
+  }
+
+  .player__label {
+    font-size: 13px;
+  }
+
+  .player__clock {
+    min-width: 0;
+    padding: 4px;
+    font-size: 20px;
   }
 }
