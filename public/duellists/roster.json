@@ -5,6 +5,28 @@
       "name": "Yami Yugi",
       "popularity": 1,
       "avatar": "yami-yugi/avatar.jpg",
+      "moods": {
+        "happy": "yami-yugi/happy.png",
+        "upset": "yami-yugi/upset.png"
+      },
+      "moodSources": {
+        "happy": {
+          "file": "YamiYugi-DULI-Expression-9.png",
+          "crop": {
+            "x": 35,
+            "y": 70,
+            "size": 170
+          }
+        },
+        "upset": {
+          "file": "YamiYugi-DULI-Expression-4.png",
+          "crop": {
+            "x": 35,
+            "y": 70,
+            "size": 170
+          }
+        }
+      },
       "pieces": {
         "k": {
           "name": "Yami Yugi",
@@ -60,6 +82,28 @@
       "name": "Kaiba",
       "popularity": 2,
       "avatar": "kaiba/avatar.jpg",
+      "moods": {
+        "happy": "kaiba/happy.png",
+        "upset": "kaiba/upset.png"
+      },
+      "moodSources": {
+        "happy": {
+          "file": "SetoKaiba-DULI-Expression-2.png",
+          "crop": {
+            "x": 30,
+            "y": 62,
+            "size": 148
+          }
+        },
+        "upset": {
+          "file": "SetoKaiba-DULI-Expression-4.png",
+          "crop": {
+            "x": 30,
+            "y": 62,
+            "size": 148
+          }
+        }
+      },
       "pieces": {
         "k": {
           "name": "Kaiba",
@@ -115,6 +159,28 @@
       "name": "Jonouchi",
       "popularity": 3,
       "avatar": "jonouchi/avatar.jpg",
+      "moods": {
+        "happy": "jonouchi/happy.png",
+        "upset": "jonouchi/upset.png"
+      },
+      "moodSources": {
+        "happy": {
+          "file": "JoeyWheeler-DULI-Expression-4.png",
+          "crop": {
+            "x": 40,
+            "y": 79,
+            "size": 200
+          }
+        },
+        "upset": {
+          "file": "JoeyWheeler-DULI-Expression-7.png",
+          "crop": {
+            "x": 40,
+            "y": 79,
+            "size": 200
+          }
+        }
+      },
       "pieces": {
         "k": {
           "name": "Jonouchi",
@@ -170,6 +236,28 @@
       "name": "Marik",
       "popularity": 4,
       "avatar": "marik/avatar.jpg",
+      "moods": {
+        "happy": "marik/happy.png",
+        "upset": "marik/upset.png"
+      },
+      "moodSources": {
+        "happy": {
+          "file": "YamiMarik-DULI-Expression-2.png",
+          "crop": {
+            "x": 35,
+            "y": 70,
+            "size": 170
+          }
+        },
+        "upset": {
+          "file": "YamiMarik-DULI-Expression-8.png",
+          "crop": {
+            "x": 35,
+            "y": 70,
+            "size": 170
+          }
+        }
+      },
       "pieces": {
         "k": {
           "name": "Marik",
@@ -230,6 +318,28 @@
       "name": "Yami Bakura",
       "popularity": 5,
       "avatar": "yami-bakura/avatar.jpg",
+      "moods": {
+        "happy": "yami-bakura/happy.png",
+        "upset": "yami-bakura/upset.png"
+      },
+      "moodSources": {
+        "happy": {
+          "file": "YamiBakura-DULI-Expression-2.png",
+          "crop": {
+            "x": 35,
+            "y": 65,
+            "size": 170
+          }
+        },
+        "upset": {
+          "file": "YamiBakura-DULI-Expression-7.png",
+          "crop": {
+            "x": 35,
+            "y": 65,
+            "size": 170
+          }
+        }
+      },
       "pieces": {
         "k": {
           "name": "Yami Bakura",
@@ -285,6 +395,28 @@
       "name": "Mai",
       "popularity": 6,
       "avatar": "mai/avatar.jpg",
+      "moods": {
+        "happy": "mai/happy.png",
+        "upset": "mai/upset.png"
+      },
+      "moodSources": {
+        "happy": {
+          "file": "MaiValentine-DULI-Expression-2.png",
+          "crop": {
+            "x": 35,
+            "y": 69,
+            "size": 170
+          }
+        },
+        "upset": {
+          "file": "MaiValentine-DULI-Expression-8.png",
+          "crop": {
+            "x": 35,
+            "y": 69,
+            "size": 170
+          }
+        }
+      },
       "pieces": {
         "k": {
           "name": "Mai",
@@ -340,6 +472,28 @@
       "name": "Pegasus",
       "popularity": 7,
       "avatar": "pegasus/avatar.jpg",
+      "moods": {
+        "happy": "pegasus/happy.png",
+        "upset": "pegasus/upset.png"
+      },
+      "moodSources": {
+        "happy": {
+          "file": "MaximillionPegasus-DULI-Expression-2.png",
+          "crop": {
+            "x": 32,
+            "y": 43,
+            "size": 160
+          }
+        },
+        "upset": {
+          "file": "MaximillionPegasus-DULI-Expression-4.png",
+          "crop": {
+            "x": 32,
+            "y": 43,
+            "size": 160
+          }
+        }
+      },
       "pieces": {
         "k": {
           "name": "Pegasus",
@@ -395,6 +549,28 @@
       "name": "Anzu",
       "popularity": 8,
       "avatar": "anzu/avatar.jpg",
+      "moods": {
+        "happy": "anzu/happy.png",
+        "upset": "anzu/upset.png"
+      },
+      "moodSources": {
+        "happy": {
+          "file": "TéaGardner-DULI-Expression-2.png",
+          "crop": {
+            "x": 30,
+            "y": 46,
+            "size": 150
+          }
+        },
+        "upset": {
+          "file": "TéaGardner-DULI-Expression-7.png",
+          "crop": {
+            "x": 30,
+            "y": 46,
+            "size": 150
+          }
+        }
+      },
       "pieces": {
         "k": {
           "name": "Anzu",
@@ -450,6 +626,28 @@
       "name": "Ishizu",
       "popularity": 9,
       "avatar": "ishizu/avatar.jpg",
+      "moods": {
+        "happy": "ishizu/happy.png",
+        "upset": "ishizu/upset.png"
+      },
+      "moodSources": {
+        "happy": {
+          "file": "IshizuIshtar-DULI-Expression-2.png",
+          "crop": {
+            "x": 30,
+            "y": 58,
+            "size": 151
+          }
+        },
+        "upset": {
+          "file": "IshizuIshtar-DULI-Expression-7.png",
+          "crop": {
+            "x": 30,
+            "y": 58,
+            "size": 151
+          }
+        }
+      },
       "pieces": {
         "k": {
           "name": "Ishizu",
@@ -510,6 +708,28 @@
       "name": "Mokuba",
       "popularity": 10,
       "avatar": "mokuba/avatar.jpg",
+      "moods": {
+        "happy": "mokuba/happy.png",
+        "upset": "mokuba/upset.png"
+      },
+      "moodSources": {
+        "happy": {
+          "file": "MokubaKaiba-DULI-Expression-2.png",
+          "crop": {
+            "x": 35,
+            "y": 46,
+            "size": 170
+          }
+        },
+        "upset": {
+          "file": "MokubaKaiba-DULI-Expression-7.png",
+          "crop": {
+            "x": 35,
+            "y": 46,
+            "size": 170
+          }
+        }
+      },
       "pieces": {
         "k": {
           "name": "Mokuba",
@@ -565,6 +785,28 @@
       "name": "Sugoroku",
       "popularity": 11,
       "avatar": "sugoroku/avatar.jpg",
+      "moods": {
+        "happy": "sugoroku/happy.png",
+        "upset": "sugoroku/upset.png"
+      },
+      "moodSources": {
+        "happy": {
+          "file": "SolomonMuto-DULI-Expression-2.png",
+          "crop": {
+            "x": 35,
+            "y": 34,
+            "size": 170
+          }
+        },
+        "upset": {
+          "file": "SolomonMuto-DULI-Expression-5.png",
+          "crop": {
+            "x": 35,
+            "y": 34,
+            "size": 170
+          }
+        }
+      },
       "pieces": {
         "k": {
           "name": "Sugoroku",
@@ -620,6 +862,28 @@
       "name": "Odion",
       "popularity": 12,
       "avatar": "odion/avatar.jpg",
+      "moods": {
+        "happy": "odion/happy.png",
+        "upset": "odion/upset.png"
+      },
+      "moodSources": {
+        "happy": {
+          "file": "Odion-DULI-Expression-2.png",
+          "crop": {
+            "x": 35,
+            "y": 28,
+            "size": 170
+          }
+        },
+        "upset": {
+          "file": "Odion-DULI-Expression-3.png",
+          "crop": {
+            "x": 35,
+            "y": 28,
+            "size": 170
+          }
+        }
+      },
       "pieces": {
         "k": {
           "name": "Odion",
@@ -675,6 +939,28 @@
       "name": "Weevil",
       "popularity": 13,
       "avatar": "weevil/avatar.jpg",
+      "moods": {
+        "happy": "weevil/happy.png",
+        "upset": "weevil/upset.png"
+      },
+      "moodSources": {
+        "happy": {
+          "file": "WeevilUnderwood-DULI-Expression-1.png",
+          "crop": {
+            "x": 31,
+            "y": 60,
+            "size": 153
+          }
+        },
+        "upset": {
+          "file": "WeevilUnderwood-DULI-Expression-4.png",
+          "crop": {
+            "x": 31,
+            "y": 60,
+            "size": 153
+          }
+        }
+      },
       "pieces": {
         "k": {
           "name": "Weevil",
@@ -730,6 +1016,28 @@
       "name": "Rex Raptor",
       "popularity": 14,
       "avatar": "rex-raptor/avatar.jpg",
+      "moods": {
+        "happy": "rex-raptor/happy.png",
+        "upset": "rex-raptor/upset.png"
+      },
+      "moodSources": {
+        "happy": {
+          "file": "RexRaptor-DULI-Expression-2.png",
+          "crop": {
+            "x": 34,
+            "y": 71,
+            "size": 168
+          }
+        },
+        "upset": {
+          "file": "RexRaptor-DULI-Expression-4.png",
+          "crop": {
+            "x": 34,
+            "y": 71,
+            "size": 168
+          }
+        }
+      },
       "pieces": {
         "k": {
           "name": "Rex Raptor",
@@ -785,6 +1093,28 @@
       "name": "Bandit Keith",
       "popularity": 15,
       "avatar": "bandit-keith/avatar.jpg",
+      "moods": {
+        "happy": "bandit-keith/happy.png",
+        "upset": "bandit-keith/upset.png"
+      },
+      "moodSources": {
+        "happy": {
+          "file": "BanditKeith-DULI-Expression-2.png",
+          "crop": {
+            "x": 35,
+            "y": 51,
+            "size": 170
+          }
+        },
+        "upset": {
+          "file": "BanditKeith-DULI-Expression-4.png",
+          "crop": {
+            "x": 35,
+            "y": 51,
+            "size": 170
+          }
+        }
+      },
       "pieces": {
         "k": {
           "name": "Bandit Keith",
@@ -840,6 +1170,28 @@
       "name": "Mako Tsunami",
       "popularity": 16,
       "avatar": "mako/avatar.jpg",
+      "moods": {
+        "happy": "mako/happy.png",
+        "upset": "mako/upset.png"
+      },
+      "moodSources": {
+        "happy": {
+          "file": "MakoTsunami-DULI-Expression-2.png",
+          "crop": {
+            "x": 35,
+            "y": 70,
+            "size": 170
+          }
+        },
+        "upset": {
+          "file": "MakoTsunami-DULI-Expression-4.png",
+          "crop": {
+            "x": 35,
+            "y": 70,
+            "size": 170
+          }
+        }
+      },
       "pieces": {
         "k": {
           "name": "Mako Tsunami",
@@ -895,6 +1247,28 @@
       "name": "Bonz",
       "popularity": 17,
       "avatar": "bonz/avatar.jpg",
+      "moods": {
+        "happy": "bonz/happy.png",
+        "upset": "bonz/upset.png"
+      },
+      "moodSources": {
+        "happy": {
+          "file": "Bonz-DULI-Expression-1.png",
+          "crop": {
+            "x": 35,
+            "y": 70,
+            "size": 170
+          }
+        },
+        "upset": {
+          "file": "Bonz-DULI-Expression-4.png",
+          "crop": {
+            "x": 35,
+            "y": 70,
+            "size": 170
+          }
+        }
+      },
       "pieces": {
         "k": {
           "name": "Bonz",
@@ -950,6 +1324,28 @@
       "name": "Espa Roba",
       "popularity": 18,
       "avatar": "espa-roba/avatar.jpg",
+      "moods": {
+        "happy": "espa-roba/happy.png",
+        "upset": "espa-roba/upset.png"
+      },
+      "moodSources": {
+        "happy": {
+          "file": "EspaRoba-DULI-Expression-2.png",
+          "crop": {
+            "x": 35,
+            "y": 47,
+            "size": 170
+          }
+        },
+        "upset": {
+          "file": "EspaRoba-DULI-Expression-4.png",
+          "crop": {
+            "x": 35,
+            "y": 47,
+            "size": 170
+          }
+        }
+      },
       "pieces": {
         "k": {
           "name": "Espa Roba",

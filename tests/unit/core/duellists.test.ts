@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
@@ -41,6 +41,18 @@ describe('shipped roster', () => {
         expect(piece.file).toBe(`${duellist.id}/${type}.jpg`);
       }
       expect(duellist.pieces.k.name).toBe(duellist.name);
+    }
+  });
+
+  it('gives every duellist both game-over portraits (FR-20)', () => {
+    for (const duellist of duellists) {
+      expect(duellist.moods, duellist.id).toEqual({
+        happy: `${duellist.id}/happy.png`,
+        upset: `${duellist.id}/upset.png`,
+      });
+      for (const file of Object.values(duellist.moods ?? {})) {
+        expect(existsSync(resolve(ROSTER_FILE, '..', file)), file).toBe(true);
+      }
     }
   });
 
