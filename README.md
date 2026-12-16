@@ -3,8 +3,8 @@
 A fan-made, Yu-Gi-Oh!-themed chess game for the browser: Yugi's side (White) vs Marik's side
 (Black), standard FIDE rules, built phone-first. Play the computer at one of ten ranks, from
 Hobbyist (≈100) to Pharaoh (≈3200), or play a friend on the same device, face-to-face or
-pass-and-play. Includes a chess clock, undo, pause, resume after reload, PGN export and
-synthesised sounds.
+pass-and-play. Includes a chess clock, undo, pause, resume after reload, PGN export,
+synthesised sounds, an opening trainer and Sacred Cards-style capture battles (⚔ turns them off).
 
 The design documents are in [`docs/`](docs/00-overview.md).
 
@@ -102,9 +102,9 @@ Choices made during the build that the documents left open:
 - **Menus in local games.** Each player area has its own ⋯ menu with Resign and Offer draw for
   that side, so a side can act when it isn't its turn. The action bar's ⋯ menu holds Export
   PGN, New game and Home, plus Resign in games against the computer.
-- **Face-to-face controls.** Black's compact controls (Undo, Pause, ⋯) sit inside its rotated
-  player area at the top. Sound is device-wide, so its toggle is only on the main action bar;
-  with it there, Black's label no longer fits on a phone.
+- **Pause beside the clocks.** Each player area has its own Pause next to its clock, which
+  frees the action-bar slot for the ⚔ capture-animation toggle. Face-to-face, Black's Undo is
+  in Black's ⋯ menu so Black's name still fits on a 360 px phone.
 - **Landscape layout from 600 px.** The board-left, panel-right layout applies whenever the
   viewport is wider than it is tall and at least 600 px wide, not only from 900 px. Phones held
   sideways (e.g. 844×390) would otherwise get a 150 px board.
