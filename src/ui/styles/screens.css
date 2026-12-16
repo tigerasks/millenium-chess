@@ -107,6 +107,11 @@
   display: none;
 }
 
+.player__clock-controls {
+  display: flex;
+  flex: none;
+}
+
 .player__clock {
   flex: none;
   min-width: 88px;
