@@ -527,7 +527,8 @@
   background: var(--panel);
 }
 
-[data-action='sound'][aria-pressed='false'] {
+[data-action='sound'][aria-pressed='false'],
+[data-action='animations'][aria-pressed='false'] {
   color: var(--text-muted);
   text-decoration: line-through;
 }

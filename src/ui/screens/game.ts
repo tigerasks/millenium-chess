@@ -149,6 +149,16 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     ...(computer
       ? [{ id: 'flip', label: 'Flip board', icon: '\u21C5', onClick: () => session.flip() }]
       : []),
+    ...(deps.animations
+      ? [
+          {
+            id: 'animations',
+            label: 'Capture animations',
+            icon: '\u2694',
+            onClick: () => toggleAnimations(),
+          },
+        ]
+      : []),
     { id: 'sound', label: 'Sound', icon: '\u266A', onClick: () => toggleMute() },
     ...(deps.trainer
       ? [
@@ -341,6 +351,13 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   // --- Capture animations (FR-45, FR-46) ---
   const battle = new CaptureBattle(boardWrap, art);
 
+  function toggleAnimations(): void {
+    if (!deps.animations) return;
+    deps.animations.setEnabled(!deps.animations.enabled);
+    if (!deps.animations.enabled) battle.stop();
+    render(session.state);
+  }
+
   // --- Opening trainer (FR-40 … FR-44) ---
   let panel: OpeningPanel | null = null;
   let trainerFailed = false;
@@ -496,6 +513,12 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     renderExtras(state);
     actionBar.setDisabled('undo', !session.canUndo());
     for (const button of Object.values(pauseButtons)) button.disabled = !session.canPause();
+    const animationsOn = deps.animations?.enabled ?? false;
+    actionBar.setPressed(
+      'animations',
+      animationsOn,
+      animationsOn ? 'Capture animations on' : 'Capture animations off',
+    );
     actionBar.setPressed('sound', !isMuted(), isMuted() ? 'Sound off' : 'Sound on');
     renderPause(state);
     moveList.update(state.history);
