@@ -315,6 +315,15 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   // --- Opening trainer (FR-40 … FR-44) ---
   let panel: OpeningPanel | null = null;
   let trainerFailed = false;
+  /** The ply whose explanation is shown, or null to follow the latest move (FR-41). */
+  let trainerPly: number | null = null;
+
+  function browseExplanations(direction: -1 | 1): void {
+    const total = session.position.plyCount;
+    const next = Math.min(total, Math.max(0, (trainerPly ?? total) + direction));
+    trainerPly = next >= total ? null : next;
+    renderTrainer();
+  }
 
   function toggleTrainer(): void {
     if (!deps.trainer) return;
@@ -338,15 +347,20 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
       return;
     }
     if (!panel) {
-      panel = new OpeningPanel(screen, () => placementFor(session.state.turn));
+      panel = new OpeningPanel(screen, () => placementFor(session.state.turn), browseExplanations);
       moveList.element.before(panel.element);
     }
     panel.setFlipped(faceToFace && piecesFacing === 'b');
     const book = trainer.loader.current;
+    const moves = session.position.movesUci;
+    // An undo that removes the viewed move returns to following the game.
+    if (trainerPly !== null && trainerPly >= moves.length) trainerPly = null;
+    const viewed = trainerPly ?? moves.length;
+    panel.setNavigation(book !== null && viewed > 0, book !== null && viewed < moves.length);
     if (session.position.startFen !== START_FEN) {
       panel.update({ kind: 'custom-start' });
     } else if (book) {
-      panel.update(describeOpening(session.position.movesUci, book));
+      panel.update(describeOpening(moves.slice(0, viewed), book));
     } else if (trainerFailed) {
       panel.update({ kind: 'error' });
     } else {

@@ -265,6 +265,10 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
   - **Body:** what the last move played is trying to achieve (FR-43). At the start position: "White chooses an opening. Tap a piece to begin."
   - Both sides' moves are explained, including the computer's.
   - Undo updates the panel to the new last move; a resumed game shows the panel for its current position.
+  - **Browsing explanations:** **‹** and **›** arrows on either side of the explanation step back and forward through the explanations of the moves played so far, from the starting position to the latest move, so a player can finish reading a note even if the opponent replies quickly. Each arrow is greyed out (disabled) when there is nothing further in its direction.
+    - At the latest move the panel follows the game. After stepping back it stays on the chosen move while further moves are played; stepping forward to the latest move makes it follow the game again.
+    - Only the panel changes: heading, explanation, full-text dialog and **Book moves (n)** all describe the move being viewed. The board and move list stay on the current position.
+    - If an undo removes the move being viewed, the panel returns to the latest move.
   - The body shows at most three lines (two on short screens); longer text ends with "…" and tapping the panel opens the full text in a dialog.
   - Face-to-face: the panel turns to face the player to move, like the pieces (FR-27).
   - **Book moves (revealable):** when the current position is in the book and has book continuations, the panel shows a small **Book moves (n)** button. The moves themselves are hidden until it is tapped; tapping opens a dialog listing every book move for the side to move, each in SAN with its move note, most common first (by the number of named lines passing through it). The list is display-only: tapping a move doesn't play it. It closes with a tap outside or after the next move, and stays hidden by default in every new position. In face-to-face the dialog appears on the half of the player to move (FR-27).

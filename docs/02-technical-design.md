@@ -380,6 +380,7 @@ Size the board with `min(100vw - 16px, 100dvh - <sum of the other rows>)`. The o
 - A `section` with `aria-live="polite"`: heading (ECO in the gold accent, then the name) and body.
 - Body clamped to two lines, or three from 760 px tall (`-webkit-line-clamp`); the panel is a button that opens `showDialog` with the full heading, body and "About this opening".
 - The action-bar toggle is an icon button (open-book glyph) with `aria-pressed`, like Sound.
+- Browsing (FR-41): the game screen keeps the viewed ply, or `null` to follow the latest, and passes `describe(movesUci.slice(0, ply))` to the panel; ‹/› are 44×44 px icon buttons (`aria-label` "Previous explanation" / "Next explanation") either side of the summary, disabled at the ends.
 - **Book moves (n)** is a 44 px text button at the panel's foot; it opens `showDialog` (with the face-to-face placement of the player to move) listing the moves. Nothing about the moves is rendered until it is tapped.
 - Face-to-face: the panel gets the same 180° turn as the pieces while Black is to move (`board--pieces-flipped` state, FR-27).
 

@@ -71,6 +71,8 @@ export class OpeningPanel {
   private readonly headingEl: HTMLElement;
   private readonly bodyEl: HTMLElement;
   private readonly bookButton: HTMLButtonElement;
+  private readonly prevButton: HTMLButtonElement;
+  private readonly nextButton: HTMLButtonElement;
   private current: PanelText = text({ kind: 'loading' });
   private dialog: DialogHandle | null = null;
 
@@ -78,6 +80,8 @@ export class OpeningPanel {
     private readonly host: HTMLElement,
     /** Where a dialog for the player to move appears (FR-27 face-to-face). */
     private readonly placement: () => { placement: DialogPlacement; rotated: boolean },
+    /** Step through the explanations of earlier or later moves (FR-41). */
+    navigate: (direction: -1 | 1) => void = () => {},
   ) {
     this.element = document.createElement('section');
     this.element.className = 'opening';
@@ -108,9 +112,31 @@ export class OpeningPanel {
     this.bookButton.dataset['action'] = 'book-moves';
     this.bookButton.addEventListener('click', () => this.openBookMoves());
 
-    top.append(this.summary, this.bookButton);
+    const main = document.createElement('div');
+    main.className = 'opening__main';
+    main.append(this.summary, this.bookButton);
+    this.prevButton = this.arrow('prev', 'Previous explanation', '\u2039', () => navigate(-1));
+    this.nextButton = this.arrow('next', 'Next explanation', '\u203A', () => navigate(1));
+    top.append(this.prevButton, main, this.nextButton);
     this.element.append(top);
     this.render();
+  }
+
+  private arrow(name: string, label: string, icon: string, onClick: () => void): HTMLButtonElement {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `btn btn--icon opening__nav opening__nav--${name}`;
+    button.dataset['action'] = `explanation-${name}`;
+    button.setAttribute('aria-label', label);
+    button.textContent = icon;
+    button.addEventListener('click', onClick);
+    return button;
+  }
+
+  /** Enables the arrows that lead somewhere (FR-41). */
+  setNavigation(canPrev: boolean, canNext: boolean): void {
+    this.prevButton.disabled = !canPrev;
+    this.nextButton.disabled = !canNext;
   }
 
   update(state: PanelState): void {

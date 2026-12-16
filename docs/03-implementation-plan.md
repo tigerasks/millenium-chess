@@ -228,3 +228,13 @@ If something isn't covered by the documents and would change the architecture, a
 **Acceptance criteria**
 - Unit: all 8,192 book moves have a move note; the build reports 100 % coverage.
 - e2e: after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 the panel shows 5…a6's own note (not the fallback).
+
+## M15 — Browsing trainer explanations
+
+**Implements:** FR-41 (browsing explanations); 02 §8.7; D-47
+
+**Acceptance criteria**
+- e2e: at the start both arrows are disabled; after 1. e4 c5, ‹ shows 1. e4's explanation and › is enabled; ‹ again reaches the start and is then disabled; › twice returns to 1…c5 and › is disabled.
+- e2e: after stepping back to 1. e4, playing 2. Nf3 keeps the panel on 1. e4; › then shows 1…c5, then 2. Nf3, and the panel follows the next move again.
+- e2e: undoing the move being viewed returns the panel to the latest move.
+- At 360×640 the arrows are at least 44×44 px and nothing scrolls sideways.
