@@ -36,7 +36,7 @@ export function mount(root: HTMLElement, deps: HomeScreenDeps): () => void {
 
   const subtitle = document.createElement('p');
   subtitle.className = 'home__subtitle';
-  subtitle.textContent = 'Yugi vs Marik';
+  subtitle.textContent = "It's time to duel!";
 
   const menu = document.createElement('nav');
   menu.className = 'home__menu';
