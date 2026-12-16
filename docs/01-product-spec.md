@@ -94,7 +94,7 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
 
 ### Setup and navigation
 
-- **FR-1 Home screen.** Shows the app title with the subtitle "It's time to duel!" (it names no duellists, since players pick their own) and the buttons **Play vs Computer** and **Play a Friend**. When a saved in-progress game exists (FR-25), it also shows **Resume game**, listed first, with a smaller **New game** link under it. **New game** asks "Abandon the current game?" (**Abandon** / **Cancel**); Abandon discards the saved game and leaves Home showing only **Play vs Computer** and **Play a Friend**, Cancel just closes the question.
+- **FR-1 Home screen.** Shows the app title with the subtitle "It's time to duel!" (it names no duellists, since players pick their own) and the buttons **Play vs Computer** and **Play a Friend**. When a saved in-progress game exists (FR-25), it also shows **Resume game**, listed first. Nothing else: a new game goes through **Play vs Computer** or **Play a Friend**, which asks before discarding the saved one (FR-6).
 - **FR-2 Computer setup screen.** Shows:
   - a **You play as** duellist picker and an **Opponent** duellist picker (FR-36);
   - the 10 ranks from §5.2 as a selectable list, each row showing the rank name and its rating in brackets;
