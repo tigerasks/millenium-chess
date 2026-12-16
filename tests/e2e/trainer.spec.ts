@@ -166,3 +166,84 @@ test("the Najdorf's 5...a6 shows its own note, and book moves have notes", async
   );
   await expect(page.locator('.dialog--book-moves')).not.toContainText('No note yet.');
 });
+
+test.describe('browsing explanations', () => {
+  const prev = (page: import('@playwright/test').Page) =>
+    panel(page).locator('[data-action="explanation-prev"]');
+  const next = (page: import('@playwright/test').Page) =>
+    panel(page).locator('[data-action="explanation-next"]');
+  const body = (page: import('@playwright/test').Page) => panel(page).locator('.opening__body');
+
+  test.beforeEach(async ({ page }) => {
+    await startLocalGame(page, { orientation: 'Face-to-face' });
+    await page.locator('.actions [data-action="trainer"]').click();
+    await expect(body(page)).toContainText('White chooses an opening');
+  });
+
+  test('arrows step through the moves played, disabled at the ends', async ({ page }) => {
+    await expect(prev(page)).toBeDisabled();
+    await expect(next(page)).toBeDisabled();
+    await tapMoves(page, 'e2e4', 'c7c5');
+    await expect(body(page)).toContainText('1…c5:');
+    await expect(next(page)).toBeDisabled();
+
+    await prev(page).click();
+    await expect(body(page)).toContainText('1. e4:');
+    await expect(next(page)).toBeEnabled();
+    await prev(page).click();
+    await expect(body(page)).toContainText('White chooses an opening');
+    await expect(prev(page)).toBeDisabled();
+
+    await next(page).click();
+    await next(page).click();
+    await expect(body(page)).toContainText('1…c5:');
+    await expect(next(page)).toBeDisabled();
+    // The board and move list never left the current position.
+    await expect(page.locator('.moves__san')).toHaveText(['e4', 'c5']);
+  });
+
+  test('a browsed explanation stays put while the game goes on', async ({ page }) => {
+    await tapMoves(page, 'e2e4', 'c7c5');
+    await prev(page).click();
+    await expect(body(page)).toContainText('1. e4:');
+    await tapMoves(page, 'g1f3');
+    await expect(body(page)).toContainText('1. e4:');
+
+    await next(page).click();
+    await expect(body(page)).toContainText('1…c5:');
+    await next(page).click();
+    await expect(body(page)).toContainText('2. Nf3:');
+    await expect(next(page)).toBeDisabled();
+    await tapMoves(page, 'd7d6');
+    await expect(body(page)).toContainText('2…d6:');
+  });
+
+  test('undoing the viewed move returns to the latest', async ({ page }) => {
+    await tapMoves(page, 'e2e4', 'c7c5', 'g1f3');
+    await prev(page).click();
+    await expect(body(page)).toContainText('1…c5:');
+    await page.locator('.actions [data-action="undo"]').click();
+    await page.locator('.actions [data-action="undo"]').click();
+    await expect(body(page)).toContainText('1. e4:');
+    await expect(next(page)).toBeDisabled();
+  });
+});
+
+test.describe('browsing on a small phone', () => {
+  test.use({ viewport: { width: 360, height: 640 } });
+
+  test('the arrows are full touch targets', async ({ page }) => {
+    await startLocalGame(page, { orientation: 'Face-to-face' });
+    await page.locator('.actions [data-action="trainer"]').click();
+    await tapMoves(page, 'e2e4');
+    for (const box of await panel(page)
+      .locator('.opening__nav')
+      .evaluateAll((els) => els.map((el) => el.getBoundingClientRect()))) {
+      expect(box.width).toBeGreaterThanOrEqual(44);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(
+      false,
+    );
+  });
+});
