@@ -26,6 +26,7 @@ describe('prefs storage', () => {
     expect(prefs).toEqual({
       muted: false,
       openingTrainer: false,
+      captureAnimations: true,
       computerSetup: {
         rank: 4,
         colourChoice: 'w',
