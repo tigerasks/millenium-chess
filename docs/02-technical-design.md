@@ -392,6 +392,12 @@ Size the board with `min(100vw - 16px, 100dvh - <sum of the other rows>)`. The o
 - One 1,400 ms CSS timeline: slide-in (0–20 %), lunge (25–40 %), impact flash and shake (40–50 %), the defender split into four quarter fragments that fly apart and fade (50–85 %), overlay fade-out (85–100 %). Transform and opacity only.
 - Triggered from the session's `move` event when `isCapture` is set, animations are on and reduced motion is off. It never touches game state.
 
+### 8.9 Game-over portraits (FR-20)
+
+- `roster.json` entries may carry `"moods": { "happy": "<id>/happy.jpg", "upset": "<id>/upset.jpg" }`; `parseRoster` keeps them when both are valid paths, otherwise `moods` is null. `ArtSource.portrait(color, mood)` returns the URL or null.
+- The game-over overlay gets the class `overlay--game-over` and two `.portrait` figures as siblings of the dialog, laid out with grid areas: narrow `"w b" "d d"`, face-to-face `"b" "d" "w"` (Black's rotated 180°), ≥ 600 px wide `"w d b"`. Images are 192×192 JPEG, shown at 96 px (72 px under 700 px tall).
+- Source art: the Duel Links expression sets on Yugipedia (`<Name>-DULI-Expression-<n>.png`, `-Lose.png`), cropped to the face and flattened onto the panel colour by `scripts/fetch-art.mjs`.
+
 ## 9. Duellist art pipeline
 
 The duellists (01 FR-36 … FR-38, `04-duellists.md`) are data in `public/duellists/roster.json`,

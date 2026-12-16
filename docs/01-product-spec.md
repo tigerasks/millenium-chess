@@ -151,6 +151,9 @@ Each requirement has a stable ID. Other documents refer to these IDs; they do no
   - A dialog shows the result headline and the reason. Headlines: "<duellist> wins" (e.g. "Kaiba wins"), "Draw", or, vs Computer, "You win" / "You lose" / "Draw". Reasons: "by checkmate", "on time", "by resignation", "by stalemate", "by repetition", "by the fifty-move rule", "by insufficient material", "by agreement", "timeout vs insufficient material".
   - Buttons: **Rematch** (same settings; a Random colour or duellist is re-drawn), **New game** (to that mode's setup screen), **Export PGN** (FR-29), **View board**.
   - **View board** closes the dialog and leaves a small "Game over" banner with the same buttons.
+  - **Duellist portraits:** both duellists appear beside the dialog, each with their name: the winner happy, the loser sad or angry; after a draw both look unhappy.
+    - Phone, portrait: both side by side above the dialog, White's on the left. Face-to-face: each player's portrait on their own side of the dialog, Black's turned to face Black. From 600 px wide: one on each side of the dialog.
+    - The portraits are decorative (the headline already says who won). A duellist without mood portraits shows their king token instead.
 - **FR-21 Resign.** Available in both modes; always asks for confirmation.
   - Vs Computer: one Resign action for the human.
   - Local: each side's own menu has Resign for that side only.
