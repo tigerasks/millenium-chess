@@ -14,6 +14,9 @@ export interface DuellistPiece {
   file: string | null;
 }
 
+/** FR-20: the game-over portraits; a loser and both sides of a draw are upset. */
+export type Mood = 'happy' | 'upset';
+
 export interface Duellist {
   id: DuellistId;
   name: string;
@@ -21,6 +24,8 @@ export interface Duellist {
   popularity: number;
   /** Small portrait under public/duellists/, or null. */
   avatar: string | null;
+  /** Game-over portraits under public/duellists/, or null (FR-20). */
+  moods: Readonly<Record<Mood, string>> | null;
   pieces: Readonly<Record<PieceType, DuellistPiece>>;
 }
 
@@ -43,9 +48,17 @@ export const FALLBACK_ROSTER: readonly Duellist[] = [
     name: 'Yami Yugi',
     popularity: 1,
     avatar: null,
+    moods: null,
     pieces: placeholderPieces('Yami Yugi'),
   },
-  { id: 'marik', name: 'Marik', popularity: 2, avatar: null, pieces: placeholderPieces('Marik') },
+  {
+    id: 'marik',
+    name: 'Marik',
+    popularity: 2,
+    avatar: null,
+    moods: null,
+    pieces: placeholderPieces('Marik'),
+  },
 ];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -56,9 +69,17 @@ function parseFile(value: unknown): string | null {
   return typeof value === 'string' && FILE.test(value) && !value.includes('..') ? value : null;
 }
 
+/** Both mood portraits, or null when either is missing or unsafe. */
+function parseMoods(value: unknown): Record<Mood, string> | null {
+  if (!isRecord(value)) return null;
+  const happy = parseFile(value['happy']);
+  const upset = parseFile(value['upset']);
+  return happy && upset ? { happy, upset } : null;
+}
+
 function parseDuellist(value: unknown): Duellist | null {
   if (!isRecord(value)) return null;
-  const { id, name, popularity, avatar, pieces } = value;
+  const { id, name, popularity, avatar, moods, pieces } = value;
   if (typeof id !== 'string' || !ID.test(id) || id === 'random') return null;
   if (typeof name !== 'string' || name.trim() === '') return null;
   if (typeof popularity !== 'number' || !Number.isFinite(popularity)) return null;
@@ -69,7 +90,14 @@ function parseDuellist(value: unknown): Duellist | null {
     if (!isRecord(piece) || typeof piece['name'] !== 'string') return null;
     parsed[type] = { name: piece['name'], file: parseFile(piece['file']) };
   }
-  return { id, name, popularity, avatar: parseFile(avatar), pieces: parsed };
+  return {
+    id,
+    name,
+    popularity,
+    avatar: parseFile(avatar),
+    moods: parseMoods(moods),
+    pieces: parsed,
+  };
 }
 
 export interface ParsedRoster {

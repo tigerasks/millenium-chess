@@ -83,6 +83,18 @@ describe('parseRoster', () => {
     expect(parsed.duellists[0]?.pieces.q.file).toBeNull();
   });
 
+  it('keeps both mood portraits or neither', () => {
+    const withMoods = { ...entry('e', 1), moods: { happy: 'e/happy.png', upset: 'e/upset.png' } };
+    const halfMoods = { ...entry('f', 2), moods: { happy: 'f/happy.png' } };
+    const unsafe = { ...entry('g', 3), moods: { happy: '../x.png', upset: 'g/upset.png' } };
+    const parsed = parseRoster({ duellists: [withMoods, halfMoods, unsafe] });
+    expect(parsed.duellists.map((d) => d.moods)).toEqual([
+      { happy: 'e/happy.png', upset: 'e/upset.png' },
+      null,
+      null,
+    ]);
+  });
+
   it('falls back to the default match when the data is unusable', () => {
     expect(parseRoster(null).duellists).toEqual(FALLBACK_ROSTER);
     expect(parseRoster({ duellists: [entry('solo', 1)] }).duellists).toEqual(FALLBACK_ROSTER);
