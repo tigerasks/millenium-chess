@@ -23,6 +23,7 @@ import {
 import { MoveList } from '../parts/move-list';
 import { describeOutcome, sideNames } from '../parts/outcome-text';
 import { showExportDialog } from '../parts/pgn-export';
+import { CaptureBattle } from '../parts/capture-battle';
 import { OpeningPanel } from '../parts/opening-panel';
 import { PlayerArea } from '../parts/player-area';
 
@@ -40,9 +41,16 @@ export interface GameScreenDeps {
   names?: Record<Color, string>;
   sound?: SoundControl;
   trainer?: TrainerControl;
+  animations?: AnimationsControl;
   onRematch: () => void;
   onNewGame: () => void;
   onHome: () => void;
+}
+
+/** The remembered on/off choice for capture animations (FR-46). */
+export interface AnimationsControl {
+  readonly enabled: boolean;
+  setEnabled(enabled: boolean): void;
 }
 
 /** The opening trainer's remembered on/off choice and its book (FR-40, FR-44). */
@@ -330,6 +338,9 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     );
   }
 
+  // --- Capture animations (FR-45, FR-46) ---
+  const battle = new CaptureBattle(boardWrap, art);
+
   // --- Opening trainer (FR-40 … FR-44) ---
   let panel: OpeningPanel | null = null;
   let trainerFailed = false;
@@ -605,6 +616,14 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     session.on('move', (move) => {
       const event = soundForMove(move);
       if (event) deps.sound?.play(event);
+      // FR-45: a short battle for every capture, unless turned off or motion is reduced.
+      if (move.isCapture && deps.animations?.enabled && !prefersReducedMotion()) {
+        battle.play(
+          { color: move.color, type: move.piece },
+          { color: opposite(move.color), type: move.captured ?? 'p' },
+          faceToFace && session.state.turn === 'b',
+        );
+      }
     }),
     session.on('gameOver', () => deps.sound?.play('gameEnd')),
     session.on('lowTime', () => deps.sound?.play('lowTime')),
@@ -623,6 +642,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
   if (initialOutcome) showGameOver(initialOutcome);
 
   return () => {
+    battle.stop();
     panel?.dispose();
     for (const off of unsubscribers) off();
     document.removeEventListener('visibilitychange', pauseIfHidden);
