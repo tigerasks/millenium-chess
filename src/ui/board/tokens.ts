@@ -1,3 +1,4 @@
+import type { Mood } from '../../core/duellists';
 import { COLOR_NAMES, PIECE_TYPE_NAMES, ROSTER } from '../../core/roster';
 import type { Color, Piece, PieceType, Square } from '../../core/types';
 
@@ -22,6 +23,10 @@ export interface ArtSource {
   name(color: Color, type: PieceType): string;
   /** Called when an image fails to load, so later tokens use the placeholder. */
   markBroken(color: Color, type: PieceType): void;
+  /** FR-20: the duellist's game-over portrait, or null to show the king token. */
+  portrait?(color: Color, mood: Mood): string | null;
+  /** The duellist's name, e.g. "Kaiba". */
+  duellistName?(color: Color): string;
 }
 
 export const NO_ART: ArtSource = {

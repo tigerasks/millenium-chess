@@ -1,4 +1,4 @@
-import { parseRoster, type Duellist, type ParsedRoster } from '../../core/duellists';
+import { parseRoster, type Duellist, type Mood, type ParsedRoster } from '../../core/duellists';
 import { pieceKey } from '../../core/roster';
 import type { Color, PieceType } from '../../core/types';
 import type { ArtSource } from './tokens';
@@ -45,6 +45,15 @@ export class DuellistArt implements ArtSource {
 
   name(color: Color, type: PieceType): string {
     return this.duellists[color].pieces[type].name;
+  }
+
+  portrait(color: Color, mood: Mood): string | null {
+    const file = this.duellists[color].moods?.[mood];
+    return file ? `${this.baseUrl}duellists/${file}` : null;
+  }
+
+  duellistName(color: Color): string {
+    return this.duellists[color].name;
   }
 
   markBroken(color: Color, type: PieceType): void {
