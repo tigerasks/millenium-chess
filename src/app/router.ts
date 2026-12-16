@@ -100,7 +100,6 @@ export class App {
       mountHome(root, {
         hasSavedGame: loadGame(this.deps.store, this.duellistIds) !== null,
         onResume: () => void this.resumeGame(),
-        onAbandon: () => this.abandonFromHome(),
         onPlayComputer: () => void this.openComputer(),
         onPlayFriend: () => this.showSetupLocal(),
       }),
@@ -203,7 +202,7 @@ export class App {
     this.startGame(saved.config, saved);
   }
 
-  /** Discards the saved game from Home, after confirmation. */
+  /** Discards the saved game after confirmation, then returns Home (FR-35 engine failure). */
   private abandonFromHome(): void {
     const handle = showDialog({
       host: this.deps.root,
