@@ -917,6 +917,295 @@
   font-size: 14px;
 }
 
+/* Capture battle (FR-45, 02 §8.8): one 1.4 s timeline, transform and opacity only. */
+
+.battle {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 4px;
+  background: radial-gradient(circle, var(--scrim) 0%, var(--bg-deep) 100%);
+  animation: battle-overlay 1400ms ease-in-out forwards;
+  cursor: pointer;
+}
+
+.battle--flipped {
+  transform: rotate(180deg);
+}
+
+.battle__stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 92%;
+}
+
+.battle__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 42%;
+}
+
+.battle__card--attacker {
+  animation: battle-attacker 1400ms ease-in-out forwards;
+}
+
+.battle__card--defender {
+  animation: battle-defender 1400ms ease-in-out forwards;
+}
+
+.battle__figure {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 4px solid var(--gold);
+  box-shadow: 0 0 18px var(--gold-soft);
+}
+
+.battle__card--b .battle__figure {
+  border-color: var(--bronze-edge);
+  box-shadow: 0 0 18px var(--shadow);
+}
+
+.battle__token {
+  width: 100%;
+  height: 100%;
+}
+
+.battle__token .token__disc {
+  border-width: 0;
+}
+
+.battle__shard {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  background-size: 200% 200%;
+}
+
+.battle__shard--tl {
+  top: 0;
+  left: 0;
+  background-position: 0 0;
+  border-top-left-radius: 100% 100%;
+  animation: battle-shard-tl 1400ms ease-in forwards;
+}
+
+.battle__shard--tr {
+  top: 0;
+  right: 0;
+  background-position: 100% 0;
+  border-top-right-radius: 100% 100%;
+  animation: battle-shard-tr 1400ms ease-in forwards;
+}
+
+.battle__shard--bl {
+  bottom: 0;
+  left: 0;
+  background-position: 0 100%;
+  border-bottom-left-radius: 100% 100%;
+  animation: battle-shard-bl 1400ms ease-in forwards;
+}
+
+.battle__shard--br {
+  bottom: 0;
+  right: 0;
+  background-position: 100% 100%;
+  border-bottom-right-radius: 100% 100%;
+  animation: battle-shard-br 1400ms ease-in forwards;
+}
+
+.battle__figure--fade {
+  animation: battle-fade 1400ms ease-in forwards;
+}
+
+.battle__name {
+  max-width: 100%;
+  overflow: hidden;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--gold);
+}
+
+.battle__flash {
+  position: absolute;
+  inset: 0;
+  background: var(--ivory);
+  opacity: 0;
+  pointer-events: none;
+  animation: battle-flash 1400ms ease-out forwards;
+}
+
+@keyframes battle-overlay {
+  0% {
+    opacity: 0;
+  }
+  8%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes battle-attacker {
+  0% {
+    transform: translateX(-130%);
+  }
+  20%,
+  25% {
+    transform: translateX(0);
+  }
+  38% {
+    transform: translateX(45%) scale(1.08);
+  }
+  50%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes battle-defender {
+  0% {
+    transform: translateX(130%);
+  }
+  20%,
+  40% {
+    transform: translateX(0);
+  }
+  43% {
+    transform: translateX(6%);
+  }
+  46% {
+    transform: translateX(-5%);
+  }
+  49%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes battle-flash {
+  0%,
+  37% {
+    opacity: 0;
+  }
+  41% {
+    opacity: 0.55;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes battle-shard-tl {
+  0%,
+  50% {
+    transform: none;
+    opacity: 1;
+  }
+  85%,
+  100% {
+    transform: translate(-60%, -60%) rotate(-35deg);
+    opacity: 0;
+  }
+}
+
+@keyframes battle-shard-tr {
+  0%,
+  50% {
+    transform: none;
+    opacity: 1;
+  }
+  85%,
+  100% {
+    transform: translate(60%, -70%) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+@keyframes battle-shard-bl {
+  0%,
+  50% {
+    transform: none;
+    opacity: 1;
+  }
+  85%,
+  100% {
+    transform: translate(-70%, 60%) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+@keyframes battle-shard-br {
+  0%,
+  50% {
+    transform: none;
+    opacity: 1;
+  }
+  85%,
+  100% {
+    transform: translate(60%, 65%) rotate(-30deg);
+    opacity: 0;
+  }
+}
+
+@keyframes battle-fade {
+  0%,
+  50% {
+    transform: none;
+    opacity: 1;
+  }
+  85%,
+  100% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+}
+
+.battle__card .battle__figure--shatter {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.battle__ring {
+  position: absolute;
+  inset: -4px;
+  border: 4px solid var(--bronze-edge);
+  border-radius: 50%;
+  animation: battle-ring 1400ms ease-in forwards;
+}
+
+.battle__card--w .battle__ring {
+  border-color: var(--gold);
+}
+
+.battle__card--defender .battle__name {
+  animation: battle-ring 1400ms ease-in forwards;
+}
+
+@keyframes battle-ring {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+
 /* Narrow phones: Pause beside the clock (D-50) leaves less room for the name. */
 @media (max-width: 400px) {
   .player {
