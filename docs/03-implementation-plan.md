@@ -254,7 +254,7 @@ If something isn't covered by the documents and would change the architecture, a
 **Implements:** FR-20 (duellist portraits); 02 §8.9; D-51
 
 **Acceptance criteria**
-- e2e: after a checkmate the winner's portrait shows `happy.jpg` and the loser's `upset.jpg`; after a draw both show `upset.jpg`; both names are shown.
+- e2e: after a checkmate the winner's portrait shows `happy.png` and the loser's `upset.png`; after a draw both show `upset.png`; both names are shown.
 - e2e: at 360×640 both portraits sit above the dialog; face-to-face, Black's is above and rotated and White's below; at 1024×768 they flank the dialog. Nothing scrolls, and the dialog's buttons stay visible.
 - Unit: `parseRoster` keeps valid moods and drops invalid ones; every roster duellist has both mood files.
 

@@ -394,9 +394,9 @@ Size the board with `min(100vw - 16px, 100dvh - <sum of the other rows>)`. The o
 
 ### 8.9 Game-over portraits (FR-20)
 
-- `roster.json` entries may carry `"moods": { "happy": "<id>/happy.jpg", "upset": "<id>/upset.jpg" }`; `parseRoster` keeps them when both are valid paths, otherwise `moods` is null. `ArtSource.portrait(color, mood)` returns the URL or null.
-- The game-over overlay gets the class `overlay--game-over` and two `.portrait` figures as siblings of the dialog, laid out with grid areas: narrow `"w b" "d d"`, face-to-face `"b" "d" "w"` (Black's rotated 180°), ≥ 600 px wide `"w d b"`. Images are 192×192 JPEG, shown at 96 px (72 px under 700 px tall).
-- Source art: the Duel Links expression sets on Yugipedia (`<Name>-DULI-Expression-<n>.png`, `-Lose.png`), cropped to the face and flattened onto the panel colour by `scripts/fetch-art.mjs`.
+- `roster.json` entries may carry `"moods": { "happy": "<id>/happy.png", "upset": "<id>/upset.png" }`; `parseRoster` keeps them when both are valid paths, otherwise `moods` is null. `ArtSource.portrait(color, mood)` returns the URL or null.
+- The game-over overlay gets the class `overlay--game-over` and two `.portrait` figures as siblings of the dialog, laid out with grid areas: narrow `"w b" "d d"`, face-to-face `"b" "d" "w"` (Black's rotated 180°), ≥ 600 px wide `"w d b"`. Images are 192×192 transparent PNGs over the ring's panel-coloured background, shown at 96 px (72 px under 700 px tall).
+- Source art: the Duel Links expression sets on Yugipedia (`<Name>-DULI-Expression-<n>.png`, `-Lose.png`), listed per duellist under `moodSources` (file and crop) and cropped to the face by `scripts/fetch-art.mjs`.
 
 ## 9. Duellist art pipeline
 
