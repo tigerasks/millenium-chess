@@ -101,6 +101,8 @@ test('all assets come from the site itself and headings use Cinzel', async ({ pa
   expect(await title.evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/^Cinzel/);
   expect(await page.evaluate(() => document.fonts.check('700 34px Cinzel'))).toBe(true);
   await expect(page.locator('img.home__emblem')).toHaveAttribute('src', /favicon\.svg$/);
+  // The subtitle names no duellists: players pick their own (FR-1).
+  await expect(page.locator('.home__subtitle')).toHaveText("It's time to duel!");
 
   const favicon = await page.locator('link[rel="icon"]').getAttribute('href');
   expect(favicon).toMatch(/favicon\.svg$/);
