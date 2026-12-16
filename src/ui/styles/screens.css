@@ -916,3 +916,21 @@
 .book-moves__note {
   font-size: 14px;
 }
+
+/* Narrow phones: Pause beside the clock (D-50) leaves less room for the name. */
+@media (max-width: 400px) {
+  .player {
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .player__label {
+    font-size: 14px;
+  }
+
+  .player__clock {
+    min-width: 76px;
+    padding: 4px 6px;
+    font-size: 24px;
+  }
+}

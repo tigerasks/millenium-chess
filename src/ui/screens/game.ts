@@ -117,6 +117,14 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     areas.b.setUnlimited();
   }
 
+  // FR-24: a Pause button next to each player's clock.
+  const pauseButtons = {} as Record<Color, HTMLButtonElement>;
+  for (const color of ['w', 'b'] as const) {
+    const button = iconButton('pause', 'Pause', '\u275A\u275A', () => session.pause());
+    pauseButtons[color] = button as HTMLButtonElement;
+    areas[color].clockControls.append(button);
+  }
+
   const topSlot = document.createElement('div');
   topSlot.className = 'game__slot game__slot--top';
   const bottomSlot = document.createElement('div');
@@ -133,7 +141,6 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     ...(computer
       ? [{ id: 'flip', label: 'Flip board', icon: '\u21C5', onClick: () => session.flip() }]
       : []),
-    { id: 'pause', label: 'Pause', icon: '\u275A\u275A', onClick: () => session.pause() },
     { id: 'sound', label: 'Sound', icon: '\u266A', onClick: () => toggleMute() },
     ...(deps.trainer
       ? [
@@ -417,10 +424,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
         if (faceToFace && color === 'b') {
           const undo = iconButton('undo', 'Undo', '\u21B6', () => session.undo());
           (undo as HTMLButtonElement).disabled = !session.canUndo();
-          const pause = iconButton('pause', 'Pause', '\u275A\u275A', () => session.pause());
-          (pause as HTMLButtonElement).disabled = !session.canPause();
-          // Mute is device-wide, so it stays on the main action bar only.
-          controls.push(undo, pause);
+          controls.push(undo);
         }
         controls.push(
           iconButton('player-menu', `${names[color]} menu`, '\u22EF', () => openPlayerMenu(color)),
@@ -474,7 +478,7 @@ export function mount(root: HTMLElement, deps: GameScreenDeps): () => void {
     renderPlayers(state);
     renderExtras(state);
     actionBar.setDisabled('undo', !session.canUndo());
-    actionBar.setDisabled('pause', !session.canPause());
+    for (const button of Object.values(pauseButtons)) button.disabled = !session.canPause();
     actionBar.setPressed('sound', !isMuted(), isMuted() ? 'Sound off' : 'Sound on');
     renderPause(state);
     moveList.update(state.history);
